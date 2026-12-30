@@ -1,0 +1,162 @@
+# Przeglądarka C128
+
+Przeglądarka stron WWW na Commodore 128: 80 kolumn, polskie litery i internet przez kartę Ultimate II+ albo II+L.
+Napisana w asemblerze 6502. Strony HTTPS otwiera przez dołączony pośrednik w PHP.
+
+![Witryna C128 NET w przeglądarce](docs/c128-net.png)
+
+| Ekran startowy (40 kolumn) | Grafika PETSCII na stronie |
+|---|---|
+| ![Ziemia połączona z C128](docs/ekran-40-kolumn.png) | ![Dziewczyna z perłą w PETSCII](docs/petscii.png) |
+
+Pomysł wziął się z przeglądarki karty TeensyROM. Program rozumie te same znaczniki, także `<petscii%xx…>`,
+więc otwiera strony przygotowane dla niej.
+
+Repozytorium zawiera trzy części:
+
+- `src/` – program na C128,
+- `posrednik/` – skrypt PHP, który pobiera strony HTTPS i upraszcza je dla C128,
+- `strona/` – przykładowa witryna „C128 NET”, dostępna też pod adresem http://jasonek.pl/c128net/
+
+## Co jest potrzebne
+
+- Commodore 128 z 64 KB pamięci VDC, np. C128 DCR
+- monitor 80-kolumnowy (RGBI)
+- Ultimate II+ albo II+L podłączony do sieci
+- do stron HTTPS: komputer albo serwer z PHP 8.1 lub nowszym
+
+Karty WiC64 i TeensyROM nie są jeszcze obsługiwane.
+
+## Uruchomienie
+
+1. W ustawieniach Ultimate włącz **Command Interface** i zapisz ustawienia.
+2. Zamontuj dyskietkę D64 opcją **Mount Disk**. Nie używaj Run Disk, bo przełącza C128 w tryb 64.
+3. W trybie 128 wpisz `RUN"PRZEGLADARKA"` i przełącz monitor na 80 kolumn.
+
+Dyskietki nie ma w plikach repozytorium. Zbudujesz ją według opisu w części [Budowanie](#budowanie).
+
+| Klawisz | Działanie |
+|---|---|
+| kursor w dół, w górę | przewijanie o wiersz |
+| spacja albo F7, F1 | następny, poprzedni ekran |
+| HOME, CLR | początek, koniec |
+| kursor w prawo, w lewo | następny, poprzedni odsyłacz |
+| RETURN | otwórz zaznaczony odsyłacz |
+| numer i RETURN | otwórz odsyłacz o tym numerze |
+| L | pokaż albo ukryj numery odsyłaczy |
+| D | dodaj stronę do zakładek |
+| Z | lista zakładek |
+| K | usuń zakładkę zaznaczoną na liście |
+| B, DEL, ← | wstecz (12 ostatnich adresów) |
+| U | wpisz adres |
+| H, R | strona startowa, odśwież |
+| N, P | następna, poprzednia część długiej strony |
+| F | szerokość strony: 80 albo 40 kolumn |
+| STOP | przerwij pobieranie |
+| ? albo HELP | pomoc |
+| X | reset |
+
+## Co działa
+
+- `br p b strong a ul ol li tr td th h1-h6 hr div center dl pre img(alt) title petscii`; reszta jest pomijana.
+- Polskie litery (UTF-8) i encje, zwykłe pliki tekstowe, przekierowania.
+- Kolory jak w TeensyROM: `<b>` jest żółte, a po `</b>` i `</a>` tekst jest biały.
+- Wiersze z samą grafiką PETSCII (do 40 znaków) są wyśrodkowane.
+- Jedna część strony ma 320 wierszy. Klawisz N pobiera stronę od nowa i pokazuje następne.
+
+
+Nie ma jeszcze formularzy, pobierania plików ani obrazków (zamiast nich widać opis z `alt`). JavaScript nie działa.
+
+## Zakładki
+
+Najwyżej 16, w pliku SEQ `ZAKLADKI` na dyskietce, z której uruchomiono program. Dyskietka (plik D64) nie może być zabezpieczona przed zapisem.
+Podmiana dyskietki na nową kasuje zakładki, ale `buduj.php` sam przenosi je z poprzedniej dyskietki o tej samej nazwie.
+Format pliku: bajt 1 (wersja), potem na przemian tytuł (kody ekranowe) i adres (ASCII), każdy zakończony zerem.
+
+## Pośrednik HTTPS
+
+Karta Ultimate nie obsługuje szyfrowania, dlatego strony `https://` pobiera skrypt PHP z folderu `posrednik`.
+Usuwa z nich menu, reklamy i skrypty, a wynik oddaje jako prosty HTML po zwykłym http.
+Program przechodzi do niego sam, więc wystarczy nacisnąć U i wpisać np. `pl.wikipedia.org`.
+
+![Strona HTTPS otwarta przez pośrednika](docs/posrednik.png)
+
+### Instalacja
+
+1. Wgraj folder `posrednik` na komputer lub serwer z PHP 8.1 lub nowszym, z rozszerzeniami curl, dom, mbstring, iconv i intl.
+2. Skopiuj `ustawienia.przyklad.php` jako `ustawienia.php`.
+3. Na serwerze w internecie wpisz w `ustawienia.php` własny `klucz` (hasło z liter i cyfr). Pusty klucz oznacza, że pośrednik odpowiada tylko komputerom z sieci lokalnej.
+4. Otwórz adres pośrednika w przeglądarce na PC: `http://serwer/posrednik/`, a z hasłem `http://serwer/posrednik/index.php/HASLO/`.
+5. [Zbuduj dyskietkę](#budowanie) z tym adresem.
+
+Serwer musi odpowiadać po zwykłym `http://`, bez przekierowania na `https://`.
+
+Hasło jest zapisane na dyskietce i przesyłane bez szyfrowania. Nie używaj go nigdzie indziej i nie rozdawaj dyskietki, na której jest.
+Dla innych osób ustaw osobne hasło `goscie` z limitem pobrań (domyślnie 60 na godzinę z jednego adresu IP i 2000 dziennie razem) i zbuduj dla nich drugą dyskietkę.
+
+### Działanie
+
+- Adres `...posrednik/?adres` otwiera dowolną stronę.
+- Długie strony są podzielone na części. Odsyłacz do następnej jest na dole, razem z odsyłaczem do całej strony z menu.
+- Strona jest pamiętana 10 minut, więc następna część otwiera się od razu.
+- Strony z `<petscii...>` i adresy z listy `bezposrednio` w ustawieniach nie są upraszczane.
+- Nie zadziałają strony oparte na JavaScripcie, logowanie i strony, które blokują programy inne niż zwykłe przeglądarki.
+- Pośrednik nie otwiera adresów z sieci lokalnej.
+
+| Plik w `posrednik` | Zawartość |
+|---|---|
+| `index.php` | adresy, dostęp, pamięć podręczna, odpowiedź |
+| `Pobieranie.php` | pobieranie strony, limity czasu i rozmiaru |
+| `Upraszczanie.php` | zamiana strony na znaczniki przeglądarki, podział na części |
+| `Adres.php`, `Znaki.php` | adresy względne, kodowanie i obce alfabety |
+| `ustawienia.przyklad.php` | klucz, polecane strony, wyjątki |
+
+## Budowanie
+
+Potrzebne: PHP, [64tass](https://sourceforge.net/projects/tass64/) i `c1541` z emulatora [VICE](https://vice-emu.sourceforge.io/).
+
+1. Skopiuj `buduj-lokalne.przyklad.php` jako `buduj-lokalne.php`. Wpisz w nim adres swojego pośrednika i, jeśli programów nie ma w PATH, ich ścieżki.
+2. Uruchom `php buduj.php`. Powstanie `przegladarka.d64`.
+
+Wszystko można też podać w wierszu poleceń: `php buduj.php [strona startowa] [adres pośrednika] [nazwa dyskietki]`, np.
+
+```
+php buduj.php http://jasonek.pl/c128net/ "http://serwer.pl/posrednik/index.php/HASLO/?" moja-dyskietka
+```
+
+Ścieżki narzędzi można podać również w zmiennych środowiskowych `TASS` i `C1541`.
+Pliki `ustawienia.php`, `buduj-lokalne.php` i dyskietki są w `.gitignore`, bo mogą zawierać hasło.
+
+| Plik w `src` | Zawartość |
+|---|---|
+| `przegladarka.asm` | mapa pamięci, główna pętla, historia, otwieranie stron |
+| `siec.asm` | Command Interface, HTTP |
+| `adres.asm` | składanie adresów względnych |
+| `html.asm` | znaczniki, UTF-8, PETSCII, łamanie wierszy |
+| `ekran.asm` | VDC, paski, pomoc |
+| `nawigacja.asm` | przewijanie, odsyłacze, wpisywanie adresu |
+| `zakladki.asm` | zakładki, zapis na dyskietce, numery odsyłaczy |
+| `teksty.asm`, `znaki.asm`, `kodowanie.asm` | napisy, tablice i kształty znaków |
+
+Obrazek na ekran 40 kolumn (`src/ekran40.bin`: bitmapa hires 8000 bajtów, od 8192 kolory) robi `narzedzia-testowe/ekran40.py`.
+W programie leży pod `$5000`, gdzie po starcie są bufory, a `ekran40` kopiuje go pod ROM (`$c000`, `$e000`).
+
+## Własne strony dla C128
+
+Wystarczy zwykły plik HTML w UTF-8 na serwerze, który odpowiada po `http://`. Folder `strona/` to gotowy przykład:
+`test-znaczniki.html` pokazuje obsługiwane znaczniki, a `test-petscii.html` kolory i grafikę PETSCII.
+
+## Pochodzenie
+
+- Obsługa Ultimate II+ (`src/siec.asm`) wyrosła z projektu [teletext-pl-c128](https://github.com/jasonj2333/teletext-pl-c128).
+  Jest napisana w asemblerze według dokumentacji i źródeł projektów
+  [1541ultimate](https://github.com/GideonZ/1541ultimate) (Gideon Zweijtzer) i
+  [ultimateii-dos-lib](https://github.com/xlar54/ultimateii-dos-lib) (Scott Hutter, Francesco Sblendorio). Oba są na licencji GNU GPL 3.
+- Zestaw znaczników jest zgodny z przeglądarką karty [TeensyROM](https://github.com/SensoriumEmbedded/TeensyROM) (Travis Smith, licencja MIT).
+- `narzedzia-testowe/digimax.c` to zmieniony plik emulatora VICE na licencji GNU GPL 2 lub nowszej. Nie wchodzi w skład programu.
+
+Program powstał z pomocą Claude Code.
+
+## Licencja
+
+BSD 2-Clause (plik `LICENSE`), z wyjątkiem `narzedzia-testowe/digimax.c`.

@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Jak działa przeglądarka</title>
+</head>
+<body>
+<a href="index.html">Strona główna</a> &nbsp;<a href="przegladarka.html">Przeglądarka C128</a> &nbsp;<a href="testy.html">Strony testowe &gt;</a>
+<hr>
+<h1>JAK DZIAŁA PRZEGLĄDARKA</h1>
+<pre><petscii%96%12> 1 ADRES     <petscii%92%05>   Wybierasz odsyłacz albo wpisujesz adres.
+
+<petscii%9e%12> 2 KARTA     <petscii%92%05>   Ultimate II+ łączy się z serwerem przez sieć.
+
+<petscii%99%12> 3 POBRANIE  <petscii%92%05>   Serwer odsyła stronę, czyli zwykły tekst HTML.
+
+<petscii%9f%12> 4 ZNACZNIKI <petscii%92%05>   C128 czyta znaczniki i składa z nich gotowe wiersze.
+
+<petscii%9c%12> 5 EKRAN     <petscii%92%05>   Układ VDC pokazuje wiersze w 80 kolumnach.
+</pre>
+<h2>Gdzie mieści się strona</h2>
+<p>Gotowa strona leży w pamięci układu VDC. Dlatego potrzebne są 64 KB, a przewijanie nie wymaga ponownego pobierania.</p>
+<p>W pamięci mieści się 320 wierszy. Jeśli strona jest dłuższa, klawisz <b>N</b> pobiera ją jeszcze raz i pokazuje następną część.</p>
+<h2>Skąd polskie litery</h2>
+<p>C128 nie ma polskich liter, więc program rysuje własne kształty znaków i wpisuje je do pamięci VDC.</p>
+<h2>Strony https</h2>
+<p>Adres https oznacza szyfrowane połączenie. Karta go nie obsługuje, więc takie strony pobiera i upraszcza pośrednik, czyli skrypt PHP na komputerze w domu.</p>
+<hr>
+<a href="index.html">Strona główna</a> &nbsp;<a href="przegladarka.html">Przeglądarka C128</a> &nbsp;<a href="testy.html">Strony testowe &gt;</a>
+</body>
+</html>

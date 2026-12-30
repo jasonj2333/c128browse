@@ -1,0 +1,12 @@
+# Ustawienia z hasłami i adresami jednego komputera (wzory: *.przyklad.php)
+/posrednik/ustawienia.php
+/buduj-lokalne.php
+
+# Wyniki budowania. Adres pośrednika na dyskietce może zawierać hasło,
+# więc dyskietki publikuj w Releases, a nie w repozytorium.
+/build/
+/src/adres_start.asm
+*.d64
+
+/zrzut-*.png
+__pycache__/

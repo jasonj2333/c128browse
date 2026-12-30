@@ -1,0 +1,58 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Trzy carty, trzy drogi</title>
+</head>
+<body>
+<a href="index.html">Strona główna</a> &nbsp;<a href="porownanie.html">Porównanie &gt;</a>
+<hr>
+<h1>TRZY CARTY, TRZY DROGI</h1>
+<p>Strona jest zawsze ta sama. Różni się to, ile pracy bierze na siebie cart.</p>
+<h1>WiC64</h1>
+<p>Moduł w porcie użytkownika (user port), z własnym procesorem i WiFi.</p>
+<h2>Jak pobiera stronę</h2>
+<p>1. Program wysyła polecenie "pobierz" i pełny adres strony.</p>
+<p>2. WiC64 łączy się z serwerem i sam załatwia całą rozmowę.</p>
+<p>3. C128 dostaje samą treść strony.</p>
+<h2>Co warto wiedzieć</h2>
+<ul>
+<li>Najprostszy sposób dla programu.</li>
+<li>Działa także z adresem https.</li>
+<li>Potrzebne nowe firmware (2.x).</li>
+<li>Program szuka go jako pierwszego.</li>
+</ul>
+<p><a href="wic64.html">Więcej o WiC64</a></p>
+<h1>Ultimate II+</h1>
+<p>Cart z wirtualną stacją dysków, który ma też dostęp do sieci.</p>
+<h2>Jak pobiera stronę</h2>
+<p>1. Program prosi o połączenie z serwerem.</p>
+<p>2. Sam wysyła zapytanie HTTP.</p>
+<p>3. Odbiera dane porcjami i odcina nagłówki, zostawiając stronę.</p>
+<h2>Co ustawić</h2>
+<ul>
+<li>Włącz Command Interface.</li>
+<li>Wybierz Mount Disk. Run Disk przełącza C128 w tryb 64.</li>
+<li>Adres musi zaczynać się od http://</li>
+<li>Klawisz U zmienia moduł.</li>
+</ul>
+<p>Wersja dla trybu 64: na stronie <a href="c64.html">o wersji na C64</a></p>
+<p><a href="ultimate.html">Więcej o Ultimate II+</a></p>
+<h1>TeensyROM</h1>
+<p>Cart z pamięcią na programy i siecią Ethernet. Dla C128 wygląda jak modem.</p>
+<h2>Jak pobiera stronę</h2>
+<p>1. Program wybiera "numer", czyli adres serwera: polecenie ATDT.</p>
+<p>2. Po słowie CONNECT wysyła zapytanie HTTP.</p>
+<p>3. Odbiera stronę bajt po bajcie.</p>
+<h2>Co ustawić</h2>
+<ul>
+<li>Special IO: Swift-Turbo/Modem.</li>
+<li>Firmware 0.9.1 albo nowsze.</li>
+<li>Adres musi zaczynać się od http://</li>
+<li>Osobny plik telegazeta-teensy.prg, uruchamiany z menu karty.</li>
+</ul>
+<p><a href="teensyrom.html">Więcej o TeensyROM</a></p>
+<hr>
+<a href="index.html">Strona główna</a> &nbsp;<a href="porownanie.html">Porównanie &gt;</a>
+</body>
+</html>

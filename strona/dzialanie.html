@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Jak to działa</title>
+</head>
+<body>
+<a href="index.html">Strona główna</a> &nbsp;<a href="c64.html">Wersja na C64 &gt;</a>
+<hr>
+<h1>JAK TO DZIAŁA</h1>
+<pre><petscii%96%12> 1 NADAWCA   <petscii%92%05>   Strona telegazety leży w internecie jako obrazek.
+<petscii%9e>      |
+<petscii%99%12> 2 KONWERTER <petscii%92%05>   Program w PHP rozpoznaje na obrazku litery, kolory i grafikę.
+<petscii%9e>      |<petscii%05>         Składa z nich pakiet dla C128.
+<petscii%9f%12> 3 CART      <petscii%92%05>   Pobiera pakiet z sieci: zawsze 6656 bajtów.
+<petscii%9e>      |
+<petscii%9e%12> 4 C128      <petscii%92%05>   Wgrywa znaki do układu VDC i rysuje stronę.
+</pre>
+<h2>Po co konwerter?</h2>
+<p>Rozpoznawanie obrazka byłoby dla C128 bardzo powolne. Serwer robi to za niego i dla każdej strony przygotowuje osobny zestaw 256 znaków.</p>
+<h2>A w tej przeglądarce?</h2>
+<p>Tu serwer wysyła zwykłą stronę HTML, a znaczniki, kolory i łamanie wierszy opracowuje sam C128.</p>
+<hr>
+<a href="index.html">Strona główna</a> &nbsp;<a href="c64.html">Wersja na C64 &gt;</a>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Wszystko o cartach</title>
+</head>
+<body>
+<a href="index.html">Strona główna</a> &nbsp;<a href="carty.html">Carty</a>
+<hr>
+<h1>WSZYSTKO O CARTACH</h1>
+<p>Ta strona jest celowo bardzo długa. Klawisze N i P przełączają jej części, a CLR przechodzi na koniec bieżącej części.</p>
+<h1>WiC64</h1>
+<p>Moduł w porcie użytkownika (user port), z własnym procesorem i WiFi.</p>
+<h2>Jak pobiera stronę</h2>
+<p>1. Program wysyła polecenie "pobierz" i pełny adres strony.</p>
+<p>2. WiC64 łączy się z serwerem i sam załatwia całą rozmowę.</p>
+<p>3. C128 dostaje samą treść strony.</p>
+<h2>Co warto wiedzieć</h2>
+<ul>
+<li>Najprostszy sposób dla programu.</li>
+<li>Działa także z adresem https.</li>
+<li>Potrzebne nowe firmware (2.x).</li>
+<li>Program szuka go jako pierwszego.</li>
+</ul>
+<h1>WiC64: CO TO JEST</h1>
+<p>Moduł WiFi do user portu. Pasuje do C64, C128, SX-64 i VIC-20.</p>
+<h2>Budowa</h2>
+<ul>
+<li>Układ ESP32: dwa rdzenie i WiFi</li>
+<li>Mały ekran OLED: adres IP, sieć, ostatnie polecenie</li>
+<li>Przycisk RESET komputera</li>
+<li>Zasilanie z portu, bez zasilacza</li>
+</ul>
+<h2>Skąd ta szybkość</h2>
+<p>Zwykły modem wysyła dane bit po bicie. WiC64 wysyła od razu cały bajt, przez osiem linii. Według autorów 50 KB trafia do C64 w około 2,5 sekundy.</p>
+<h2>Otwarty projekt</h2>
+<p>Oprogramowanie i schemat są jawne, można go zbudować samemu.</p>
+<h1>WiC64: CO POTRAFI</h1>
+<ul>
+<li>Uruchamia programy prosto z internetu, bez dyskietki</li>
+<li>Portal WiC64: programy, czat, wiadomości, gry dla wielu osób</li>
+<li>Radio z muzyką SID</li>
+<li>Mapy Google ze zdjęciami satelitarnymi i Street View</li>
+<li>Baza CSDb: programy i dema pobierane od razu na C64</li>
+<li>Telegazeta, także polska</li>
+<li>Dokładna godzina z sieci</li>
+</ul>
+<h2>Zmieniony KERNAL</h2>
+<p>Po wymianie KERNAL-a na wersję WiC64 zwykłe LOAD wczytuje program z adresu w internecie.</p>
+<h1>WiC64: FIRMWARE</h1>
+<p>Są dwie osobne linie oprogramowania.</p>
+<p>Firmware 2.x - wic64.net</p>
+<ul>
+<li>Rozwija je WiC64 Team</li>
+<li>Kod źródłowy na GitHubie</li>
+</ul>
+<p>Firmware 4.0 - wic64.de</p>
+<ul>
+<li>Napisał je od nowa KiWi</li>
+<li>Gry sieciowe do 4 osób z lobby i listą najlepszych</li>
+<li>Zapamiętuje do 5 sieci WiFi</li>
+<li>Ustawienia przez przeglądarkę</li>
+<li>Obrazy D64 z sieci zapisuje na prawdziwej dyskietce</li>
+<li>Telnet: BBS-y w 80 znakach</li>
+</ul>
+<p>Przejście z 2.x na 4.0 wymaga wgrania przez USB z komputera PC.</p>
+<h1>WiC64: DLA PROGRAMISTY</h1>
+<p>Program wysyła krótkie polecenie, a moduł odsyła odpowiedź:</p>
+<ul>
+<li>pobierz stronę HTTP lub HTTPS</li>
+<li>wyślij dane na serwer (POST)</li>
+<li>otwórz połączenie TCP</li>
+<li>podaj godzinę, adres IP, sieci</li>
+</ul>
+<h2>Na co uważać</h2>
+<ul>
+<li>Tylko WiFi 2,4 GHz.</li>
+<li>SX-64 wymaga przeróbki portu.</li>
+<li>Przed podłączeniem USB, gdy moduł tkwi w C64, sprawdź diodę na płytce ESP32. Bez niej można uszkodzić komputer.</li>
+<li>Wiele programów działa na C128 tylko w trybie 64.</li>
+<li>Nie emuluje stacji dysków ani cartridge'y.</li>
+</ul>
+<h1>Ultimate II+</h1>
+<p>Cart z wirtualną stacją dysków, który ma też dostęp do sieci.</p>
+<h2>Jak pobiera stronę</h2>
+<p>1. Program prosi o połączenie z serwerem.</p>
+<p>2. Sam wysyła zapytanie HTTP.</p>
+<p>3. Odbiera dane porcjami i odcina nagłówki, zostawiając stronę.</p>
+<h2>Co ustawić</h2>
+<ul>
+<li>Włącz Command Interface.</li>
+<li>Wybierz Mount Disk. Run Disk przełącza C128 w tryb 64.</li>
+<li>Adres musi zaczynać się od http://</li>
+<li>Klawisz U zmienia moduł.</li>
+</ul>
+<p>Wersja dla trybu 64: na stronie <a href="c64.html">o wersji na C64</a></p>
+<h1>ULTIMATE II+: CO TO JEST</h1>
+<p>Cartridge, który zastępuje całą półkę sprzętu. Konstruktor: Gideon Zweijtzer z Holandii.</p>
+<h2>Budowa</h2>
+<ul>
+<li>Układ FPGA: naśladuje sprzęt, a nie tylko program</li>
+<li>Trzy gniazda USB</li>
+<li>Sieć Ethernet 100 Mbit</li>
+<li>Wejście i wyjście dźwięku stereo, mały głośnik</li>
+<li>Zegar z podtrzymaniem bateryjnym</li>
+<li>Trzy przyciski: freezer, menu, reset</li>
+</ul>
+<h2>Wersja II+L</h2>
+<p>Nowsza, z układem firmy Lattice. Może mieć moduł WiFi.</p>
+<h1>ULTIMATE II+: DYSKI, TAŚMY</h1>
+<h2>Dwie stacje dysków</h2>
+<ul>
+<li>Dokładne kopie 1541, 1571 i 1581</li>
+<li>Obrazy D64, G64, D71, G71, D81</li>
+<li>Zapis trafia do pliku obrazu</li>
+<li>Działają też trudne dema i gry z zabezpieczeniami</li>
+<li>Zmiana dyskietki przyciskiem</li>
+<li>Głośnik gra dźwięki stacji</li>
+</ul>
+<h2>Magnetofon</h2>
+<ul>
+<li>Odtwarza i nagrywa pliki TAP</li>
+<li>Zapisze TAP na prawdziwą kasetę</li>
+<li>Potrzebna osobna przejściówka</li>
+</ul>
+<h2>Szybkie wczytywanie</h2>
+<p>Pojedyncze programy PRG trafiają wprost do pamięci, także z wnętrza D64 i T64.</p>
+<h1>ULTIMATE II+: ROZSZERZENIA</h1>
+<h2>Cartridge z plików CRT</h2>
+<p>Action Replay, Final Cartridge III, Retro Replay, Super Snapshot, Epyx, EasyFlash, KCS Power i wiele innych</p>
+<h2>Pamięć REU</h2>
+<p>Od 128 KB do 16 MB, razem z częścią cartridge'y</p>
+<h2>Dźwięk</h2>
+<ul>
+<li>Dwa dodatkowe układy SID</li>
+<li>Odtwarzacz plików SID i MOD</li>
+<li>Próbki do 16 bitów i 48 kHz</li>
+</ul>
+<h2>Drukarka</h2>
+<p>Wydruk z C64 zapisuje jako obrazek PNG.</p>
+<h2>Inne</h2>
+<p>Własny KERNAL i ROM stacji, zegar, wbudowany monitor kodu maszynowego</p>
+<h1>ULTIMATE II+: SIEĆ</h1>
+<ul>
+<li>FTP: pliki z komputera PC prosto na pendrive w carcie</li>
+<li>Telnet: menu carta na ekranie PC, zmiana dyskietki w trakcie gry</li>
+<li>Sterowanie przez przeglądarkę i własne programy (REST API)</li>
+<li>Klient FTP: pliki z obcych serwerów</li>
+<li>Modem: BBS-y w programach takich jak CCGMS, także odbieranie połączeń</li>
+</ul>
+<h2>Command Interface</h2>
+<p>Program na C64 może sam zlecać cartowi pracę: czytać pliki, ładować REU i łączyć się z siecią. Od firmware 3.15 cart sam obsługuje też zapytania HTTP.</p>
+<h1>ULTIMATE II+ W C128</h1>
+<h2>W trybie 128 działają</h2>
+<ul>
+<li>wirtualne stacje dysków</li>
+<li>pamięć REU</li>
+<li>dźwięk</li>
+<li>sieć i Command Interface</li>
+</ul>
+<h2>Na co uważać</h2>
+<ul>
+<li>Run, Load i DMA z menu zawsze przełączają w tryb 64. W trybie 128 używaj Mount Disk.</li>
+<li>Podmiana KERNAL-a nie działa poprawnie w C128.</li>
+<li>W C128D wbudowana stacja może przeszkadzać niektórym demom.</li>
+<li>Gdy C128D nie startuje w trybie 128, naciśnij reset na carcie.</li>
+</ul>
+<p>Źródło uwag o C128: bartsplace.net</p>
+<h1>TeensyROM</h1>
+<p>Cart z pamięcią na programy i siecią Ethernet. Dla C128 wygląda jak modem.</p>
+<h2>Jak pobiera stronę</h2>
+<p>1. Program wybiera "numer", czyli adres serwera: polecenie ATDT.</p>
+<p>2. Po słowie CONNECT wysyła zapytanie HTTP.</p>
+<p>3. Odbiera stronę bajt po bajcie.</p>
+<h2>Co ustawić</h2>
+<ul>
+<li>Special IO: Swift-Turbo/Modem.</li>
+<li>Firmware 0.9.1 albo nowsze.</li>
+<li>Adres musi zaczynać się od http://</li>
+<li>Osobny plik telegazeta-teensy.prg, uruchamiany z menu karty.</li>
+</ul>
+<h1>TEENSYROM: CO TO JEST</h1>
+<p>Cartridge do C64 i C128 na bazie płytki Teensy 4.1. Autor: Travis Smith. Projekt jest otwarty.</p>
+<h2>Budowa</h2>
+<ul>
+<li>Procesor taktowany 816 MHz</li>
+<li>Gniazdo karty SD</li>
+<li>USB na pendrive i urządzenia</li>
+<li>Drugie USB do połączenia z PC</li>
+<li>Sieć Ethernet</li>
+<li>Przycisk powrotu do menu</li>
+</ul>
+<h2>Dwie wersje</h2>
+<p><b>TeensyROM</b> - pierwsza, można ją zlutować samemu. <b>TeensyROM+</b> - nowsza, umie więcej. Co dokładnie, jest w części o wersji z plusem.</p>
+<h1>TEENSYROM: PLIKI</h1>
+<h2>Programy</h2>
+<ul>
+<li>PRG i P00: wczytanie w mgnieniu oka i start</li>
+<li>Programy C128 same uruchamiają tryb 128</li>
+<li>D64, D71, D81: tylko pojedynczy program z obrazu</li>
+</ul>
+<h2>Cartridge CRT</h2>
+<p>EasyFlash, Magic Desk, Ocean, GMod2, Epyx Fast Load, zwykłe 8 i 16 KB</p>
+<h2>Do oglądania i słuchania</h2>
+<p>Pliki SID, obrazki Koala i Art Studio, teksty i grafika PETSCII</p>
+<h2>Dodatki</h2>
+<p>Rozpakowuje ZIP, startuje wybrany program po włączeniu, ma w pamięci własne gry i narzędzia.</p>
+<h1>TEENSYROM: MUZYKA, STEROWANIE</h1>
+<h2>MIDI</h2>
+<ul>
+<li>Klawiatura MIDI na USB gra na układzie SID</li>
+<li>Udaje cztery znane interfejsy MIDI, działa z Cynthcartem</li>
+<li>PC może grać na SID-zie C64 na żywo (ASID)</li>
+</ul>
+<h2>Karty NFC</h2>
+<p>Przykładasz kartę do czytnika i gra się uruchamia. Czytnik kupuje się osobno.</p>
+<h2>Zdalnie z komputera</h2>
+<p>TeensyROM Suite wysyła i uruchamia pliki z PC, przez USB albo sieć.</p>
+<h2>Nowe polecenia w Basicu</h2>
+<p>TLOAD, TSAVE i TDIR: szybki odczyt i zapis na karcie SD lub pendrive</p>
+<h1>TEENSYROM: SIEĆ I GEOS</h1>
+<h2>Modem</h2>
+<p>Udaje cartridge SwiftLink i Turbo232. Działa z programami CCGMS, StrikeTerm i DesTerm128. CCGMS jest w zestawie.</p>
+<h2>Przeglądarka stron</h2>
+<p>Tekstowa, z wyszukiwarką, zakładkami i pobieraniem plików na SD lub USB. Strony https tylko przez FrogFind.</p>
+<h2>Zegar</h2>
+<p>Ustawia godzinę z internetu.</p>
+<h2>GEOS 64 i GEOS 128</h2>
+<p>Uruchamia GEOS z obrazu D81 na karcie SD, bez stacji dysków. Dodaje myszkę USB i pamięć GeoRAM do 512 KB. Obraz GEOS trzeba mieć własny.</p>
+<h1>TEENSYROM: WERSJA Z PLUSEM</h1>
+<h2>Tylko TeensyROM+</h2>
+<ul>
+<li>Pamięć REU 512 KB, a z kartą SD nawet do 16 MB</li>
+<li>Action Replay, Retro Replay, Final Cartridge III i inne</li>
+<li>Własny KERNAL bez przeróbek</li>
+<li>Zegar z baterią</li>
+<li>Rozszerzenia, np. gry z NES, Game Boy i Doom</li>
+</ul>
+<h2>Na co uważać</h2>
+<ul>
+<li>To nie stacja dysków: gry z kilku plików na D64 nie ruszą.</li>
+<li>Pliki CRT ponad 850 KB nie działają na większości C128.</li>
+<li>Naraz działa jedna funkcja Special IO, np. modem albo MIDI.</li>
+</ul>
+<h1>VERMEER PO POLSKU</h1>
+<p>Ariolasoft, 1987. Autor: Ralf Glau</p>
+<p>Rok 1918. Zaginęła wielka kolekcja sztuki bogatego przedsiębiorcy, a obrazy wypływają na aukcjach w całym świecie.</p>
+<p>Zarób na plantacjach i giełdzie, odkup 40 obrazów i nie daj się fałszerzowi, który nazywa się Vico Vermeer.</p>
+<p>Są trzy wersje po polsku: na C64, na C64 z pamięcią REU i na Commodore 128. Ich opisy są niżej.</p>
+<p>Do pobrania: vermeer.jasonek.pl</p>
+<h1>JAK SIĘ GRA</h1>
+<p>Strategia ekonomiczna dla 1-4 graczy. Gra dla jednej osoby to trening.</p>
+<p>1. Podróżuj po 18 miastach świata.</p>
+<p>2. Kup ziemię, zatrudnij ludzi i siej kawę, herbatę, tytoń lub kakao.</p>
+<p>3. Sprzedawaj plony w Londynie i Nowym Jorku.</p>
+<p>4. Graj na giełdzie i kursie dolara.</p>
+<p>5. Kupuj obrazy na aukcjach.</p>
+<p>6. Sprawdzaj, czy to nie falsyfikaty.</p>
+<p>Gra kończy się, gdy gracze mają wszystkie 40 obrazów. Zwycięzcę wskazuje testament.</p>
+<p>Sterowanie: joystick w porcie 2 albo klawiatura</p>
+<h1>VERMEER: WERSJA NA C64</h1>
+<h2>Potrzebne</h2>
+<p>C64 i stacja 1541. Działa także z prawdziwej dyskietki 5,25 cala.</p>
+<h2>Co jest po polsku</h2>
+<ul>
+<li>menu, komunikaty i raporty</li>
+<li>wiadomości z gazet i nazwy miast</li>
+<li>testament</li>
+<li>instrukcja w grze, 16 stron</li>
+</ul>
+<p>Zasady gry są takie jak w oryginale. Napisy nie mają polskich liter. Ta wersja nie ma galerii obrazów.</p>
+<p>Podstawą jest angielskie tłumaczenie Goat/Laxity z 2014 roku.</p>
+<p>Plik: Vermeer_PL.d64</p>
+<p>Start: LOAD"*",8,1 i RUN</p>
+<h1>VERMEER: C64 Z REU</h1>
+<p>To samo co wersja na C64, a do tego <b>galeria wszystkich 40 obrazów</b>.</p>
+<h2>Potrzebne</h2>
+<ul>
+<li>C64 z pamięcią REU 512 KB, także z Ultimate lub Kung Fu Flash 2</li>
+<li>stacja 1581 albo jej emulacja</li>
+</ul>
+<p>Bez REU gra działa bez galerii.</p>
+<h2>Jak działa galeria</h2>
+<p>W dziale kolekcji wybierz GALERIA. Twoje obrazy wiszą na ścianach sali. Joystick w bok wybiera obraz, a FIRE go powiększa.</p>
+<p>Obrazy mają 160x200 punktów i 16 kolorów.</p>
+<p>Plik: Vermeer_PL_REU.d81</p>
+<p>Start: LOAD"*",8,1 i RUN</p>
+<h1>VERMEER: C128</h1>
+<p>Gra toczy się w trybie C64, ale korzysta z dodatków C128.</p>
+<ul>
+<li>Galeria bez REU: obrazy z dyskietki przechowuje pamięć układu VDC.</li>
+<li>Panel na monitorze 80 kolumn: pieniądze i obrazy graczy, ostatnie zakupy, wiadomości z gazet.</li>
+<li>Ekran startowy 80 kolumn z "Dziewczyną z perłą".</li>
+</ul>
+<p>Potrzebne: stacja 1571 albo 1581</p>
+<p>Plik: Vermeer_PL_C128.d71 lub .d81</p>
+<p>Start: włącz C128 z dyskietką w stacji albo wpisz BOOT</p>
+<p>Jest też polska wersja na Amigę. Do pobrania: vermeer.jasonek.pl</p>
+<h1>O PROJEKCIE</h1>
+<p>Prawdziwa telegazeta na C128</p>
+<p>Ten program pokazuje aktualne strony polskich telegazet na zwykłym Commodore 128, na ekranie 80 kolumn.</p>
+<p>Zaczęło się od projektu teletext-c128, który wyświetla niemiecki ARD-Text. Autorem jest The8BitTheory.</p>
+<p>Nasza wersja ma polskie stacje, polskie litery i własny konwerter napisany w PHP. Program na C128 powstał od nowa w asemblerze 6502, z pomocą Claude Code.</p>
+<h2>Co jest potrzebne</h2>
+<ul>
+<li>Commodore 128 z 64 KB pamięci VDC</li>
+<li>monitor 80-kolumnowy (RGBI)</li>
+<li>WiC64, Ultimate II+ lub TeensyROM</li>
+<li>konwerter na serwerze z PHP</li>
+</ul>
+<h2>Dwa monitory</h2>
+<p>Na ekranie 40 kolumn widać listę klawiszy i adres konwertera.</p>
+<h2>Mam tylko C64</h2>
+<p>Jest wersja dla Ultimate: na stronie <a href="c64.html">o wersji na C64</a></p>
+<h2>Skąd wziąć program</h2>
+<p>Kod, dyskietki i opis są za darmo: github.com/jasonj2333/teletext-pl-c128</p>
+<h1>WERSJA NA C64</h1>
+<p>Te strony także na zwykłym C64</p>
+<p>Osobny program pokazuje tylko tę telegazetę, bez stacji telewizyjnych. Wystarczy ekran 40 kolumn.</p>
+<h2>Co jest potrzebne</h2>
+<ul>
+<li>Ultimate 64, C64 Ultimate albo C64 lub C128 z Ultimate II+</li>
+<li>sieć i włączony Command Interface</li>
+<li>dyskietka telegazeta-c64.d64, uruchamiana opcją Run Disk</li>
+</ul>
+<h2>Czym się różni od wersji na C128</h2>
+<ul>
+<li>Serwer wysyła gotowy obraz strony.</li>
+<li>Litery mają 8x8 punktów, według font8x8 (Daniel Hepper).</li>
+<li>Nie działa z WiC64 i TeensyROM.</li>
+</ul>
+<h1>NA CZYM SIĘ OPIERA</h1>
+<h2>teletext-c128</h2>
+<p>The8BitTheory (Martin Goodwell)<br>Pomysł, czcionka i ustawienia VDC</p>
+<h2>wic64-library</h2>
+<p>Henning Liebenau<br>Obsługa WiC64</p>
+<h2>1541ultimate, ultimateii-dos-lib</h2>
+<p>Gideon Zweijtzer, Scott Hutter, Francesco Sblendorio<br>Obsługa sieci w Ultimate II+</p>
+<h2>TeensyROM</h2>
+<p>Travis Smith<br>Modem i sieć w TeensyROM</p>
+<p><b>Dziękujemy!</b></p>
+<p><b>To już naprawdę koniec.</b></p>
+<hr>
+<a href="index.html">Strona główna</a> &nbsp;<a href="carty.html">Carty</a>
+</body>
+</html>

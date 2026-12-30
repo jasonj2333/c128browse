@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Test: znaczniki</title>
+</head>
+<body>
+<a href="index.html">Strona główna</a> &nbsp;<a href="testy.html">Strony testowe</a> &nbsp;<a href="test-petscii.html">PETSCII &gt;</a>
+<hr>
+<h1>Nagłówek h1</h1>
+<h3>Nagłówek h3</h3>
+<p>Zwykły akapit. <b>Tekst w znaczniku b</b> i <strong>w znaczniku strong</strong>, a potem znowu zwykły.</p>
+<p>Małe litery: ą ć ę ł ń ó ś ź ż. Wielkie: Ą Ć Ę Ł Ń Ó Ś Ź Ż.<br>
+Zażółć gęślą jaźń. PCHNĄĆ W TĘ ŁÓDŹ JEŻA LUB OŚM SKRZYŃ FIG.</p>
+<p>Encje: &lt; &gt; &amp; &quot; &copy; &deg; &hellip; &bdquo;cudzysłów&rdquo; &ndash; myślnik, &#261; &#x142;. Znaki: @ # $ % ^ * ( ) [ ] { } \ | ~ ` _</p>
+<hr>
+<h2>Listy</h2>
+<ul>
+<li>krótki punkt</li>
+<li>punkt tak długi, że nie mieści się w jednym wierszu na ekranie, więc jego dalszy ciąg powinien się zacząć równo pod pierwszym słowem, a nie pod gwiazdką</li>
+<li>punkt z <a href="index.html">odsyłaczem</a> w środku</li>
+</ul>
+<h2>Tabela</h2>
+<table>
+<tr><th>Komputer</th><th>Rok</th></tr>
+<tr><td>C64</td><td>1982</td></tr>
+<tr><td>C128</td><td>1985</td></tr>
+</table>
+<h2>Program w znaczniku pre</h2>
+<pre>10 FOR I=1 TO 10
+20   PRINT "C128",I
+30 NEXT I</pre>
+<h2>Obrazek i bardzo długie słowo</h2>
+<img src="brak.png" alt="tu byłby obrazek">
+<p>KonstantynopolitańczykowianeczkaKonstantynopolitańczykowianeczkaKonstantynopolitańczykowianeczka</p>
+<script>if (1 < 2) document.write("<b>Tego nie powinno być widać</b>");</script>
+<style>b { color: red }</style>
+<!-- tego też nie widać -->
+<p>Powyżej jest jeszcze skrypt, arkusz stylów i komentarz. Nie powinno być po nich śladu.</p>
+<hr>
+<a href="index.html">Strona główna</a> &nbsp;<a href="testy.html">Strony testowe</a> &nbsp;<a href="test-petscii.html">PETSCII &gt;</a>
+</body>
+</html>

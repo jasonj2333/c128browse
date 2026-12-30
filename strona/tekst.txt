@@ -1,0 +1,11 @@
+ZWYKŁY PLIK TEKSTOWY
+
+Przeglądarka pokazuje go bez żadnych zmian: ze spacjami   w środku,
+    z wcięciami i ze znakami < > & zamiast znaczników.
+
+Kolumna A       Kolumna B       Kolumna C
+---------       ---------       ---------
+C64             1982            40 kolumn
+C128            1985            80 kolumn
+
+Klawisz B wraca do poprzedniej strony.

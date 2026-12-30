@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Test: odsyłacze</title>
+</head>
+<body>
+<a href="index.html">Strona główna</a> &nbsp;<a href="testy.html">Strony testowe</a>
+<hr>
+<h1>Rodzaje odsyłaczy</h1>
+<ul>
+<li><a href="index.html">zwykły względny</a></li>
+<li><a href="./index.html">z kropką</a></li>
+<li><a href="../strona/index.html">przez katalog wyżej</a></li>
+<li><a href="index.html?k=1&amp;s=100">z parametrami</a></li>
+<li><a href="http://teensy.jasonek.pl/c128.html">na inny serwer</a></li>
+</ul>
+<h2>Te powinny skończyć się komunikatem</h2>
+<ul>
+<li><a href="nie-ma-takiej.html">strona, której nie ma</a> (kod 404)</li>
+<li><a href="http://nie-ma-takiego-serwera.invalid/">serwer, którego nie ma</a></li>
+<li><a href="mailto:ktos@example.com">adres e-mail</a></li>
+<li><a href="https://github.com/">strona tylko z HTTPS</a></li>
+</ul>
+<hr>
+<a href="index.html">Strona główna</a> &nbsp;<a href="testy.html">Strony testowe</a>
+</body>
+</html>
