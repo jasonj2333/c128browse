@@ -159,4 +159,10 @@ Program powstał z pomocą Claude Code.
 
 ## Licencja
 
-BSD 2-Clause (plik `LICENSE`), z wyjątkiem `narzedzia-testowe/digimax.c`.
+Copyright (C) 2026 Jerzy Jasonek
+
+Projekt jest na licencji GNU GPL w wersji 3 (pełny tekst: plik `LICENSE`). Możesz go używać, zmieniać i rozpowszechniać.
+Jeśli udostępniasz program albo jego przeróbkę, także jako samą dyskietkę D64, udostępnij też kod źródłowy na tej samej licencji.
+Program jest udostępniany bez żadnej gwarancji.
+
+`narzedzia-testowe/digimax.c` pozostaje na licencji GNU GPL 2 lub nowszej.
