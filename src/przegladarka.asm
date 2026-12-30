@@ -1,6 +1,6 @@
-; Przegladarka C128 - strony WWW w 80 kolumnach (VDC 64 KB) przez siec Ultimate II+
+; Przegladarka C128 - strony WWW w 80 kolumnach (VDC 64 KB) przez siec Ultimate II+ albo WiC64
 ; Skladnia 64tass, pliki w UTF-8 (opcja -a). Budowanie: php buduj.php
-; Obsluga karty (siec.asm) wyrosla z projektu telegazeta-c128, ktory opiera sie na dokumentacji
+; Obsluga Ultimate (ultimate.asm) wyrosla z projektu telegazeta-c128, ktory opiera sie na dokumentacji
 ; i zrodlach 1541ultimate (Gideon Zweijtzer) oraz ultimateii-dos-lib (S. Hutter, F. Sblendorio).
 ; Znaczniki sa zgodne z przegladarka karty TeensyROM (Travis Smith).
 
@@ -8,14 +8,14 @@
 
 ; --- pamiec -------------------------------------------------------------
 ; $1c01  program
-; $5000  zakladki: 16 rekordow po 256 bajtow
-; $6000  zmienne i bufory
-; $7000  historia: 12 adresow po 256 bajtow
+; $5400  zakladki: 16 rekordow po 256 bajtow
+; $6400  zmienne i bufory
+; $7400  historia: 12 adresow po 256 bajtow
 ; $8000  adresy odsylaczy z pokazanej czesci strony
-ZAKL    = $5000
+ZAKL    = $5400
 ZAKLILE = 16
-DANE    = $6000
-HIST    = $7000
+DANE    = $6400
+HIST    = $7400
 HISTILE = 12
 ODNPULA    = $8000
 PULAKON = $bf                   ; od tej strony pamieci pula jest pelna
@@ -182,9 +182,9 @@ klawisze
         .byte 17, 145, 29, 157, 13
         .byte 32, $85, $88, 19, 147
         .byte $55, $52, $42, 20, $5f
-        .byte $48, $4e, $50, $46, $58
+        .byte $48, $4e, $50, $46, $58, $57
         .byte 132, $3f, $4c, $5a, $44, $4b, 0
-akcjelista = [w_dol, w_gore, nast_odn, poprz_odn, otworz_odn, str_dol, str_gore, str_dol, na_poczatek, na_koniec, edytuj_adres, odswiez_r, wstecz, wstecz, wstecz, strona_startowa, nast_czesc, poprz_czesc, zmien_szer, wyjscie, pomoc, pomoc, zmien_num, zakl_lista, zakl_dodaj, zakl_usun]
+akcjelista = [w_dol, w_gore, nast_odn, poprz_odn, otworz_odn, str_dol, str_gore, str_dol, na_poczatek, na_koniec, edytuj_adres, odswiez_r, wstecz, wstecz, wstecz, strona_startowa, nast_czesc, poprz_czesc, zmien_szer, wyjscie, zmien_karte, pomoc, pomoc, zmien_num, zakl_lista, zakl_dodaj, zakl_usun]
 akcjel  .byte <akcjelista
 akcjeh  .byte >akcjelista
 fkody   .byte $85, $89, $86, $8a, $87, $8b, $88, $8c
@@ -340,8 +340,7 @@ pobierz2
         cmp #'!'
         bne +
         jmp pokaz_zakl
-+       #kom t_lacze, SZARY
-        jsr polacz
++       jsr polacz
         bcs pobblad
         #kom t_pobieram, SZARY
         jsr naglowki
@@ -392,7 +391,7 @@ pobblad pha
         ldy bledy+1,x
         ldx #CZERW
         jmp komunikat
-bledy   .word t_uszk, t_czas, t_siec, t_brakk, t_zlyadr, t_stop, t_host
+bledy   .word t_uszk, t_czas, t_siec, t_brakk, t_zlyadr, t_stop, t_host, t_wicsrv, t_wicsiec
 
 ; "nowy" = https://... -> ten sam adres otwierany przez posrednik (posrednik/index.php).
 ; C=1: calosc nie zmiesci sie w buforze
@@ -420,6 +419,8 @@ przez_posred
         .include "nawigacja.asm"
         .include "ekran.asm"
         .include "siec.asm"
+        .include "ultimate.asm"
+        .include "wic64.asm"
         .include "adres.asm"
         .include "html.asm"
         .include "zakladki.asm"
@@ -461,6 +462,24 @@ hwart   .fill 16
 ustat   .fill 2
 uport   .fill 2
 ugniazdo .byte ?
+karta   .byte ?                 ; K_ULT, K_WIC albo 0
+zapkarta .byte ?                ; wybor zapisany na dyskietce: ZWERSJA albo ZWERSJAW
+wstan   .byte ?                 ; WiC64: stan i dlugosc odpowiedzi (w tej kolejnosci)
+wile    .word ?
+wpol    .byte ?                 ; polecenie
+wdl     .word ?                 ; dlugosc jego tresci
+wtresc  .word ?                 ; podprogram, ktory ja wysyla
+wlicz   .byte ?                 ; 1 = wznak tylko liczy
+wstos   .byte ?
+wprob   .byte ?                 ; ile jeszcze prob
+wodp    .byte ?                 ; czas na odpowiedz, w 256/60 s
+wczas   .word ?                 ; czas na potwierdzenie bajtu, w 1/60 s
+wczasn  .byte ?
+wbl     .byte ?
+wost    .byte ?                 ; ostatni bajt odpowiedzi, odebrany na zapas
+wbyly   .byte ?                 ; serwer juz cos przyslal
+wstare  .byte ?                 ; 1 = firmware starszy niz 2.1.1
+wwers   .fill 4
 polaczony .byte ?
 unagl   .byte ?
 usciezka .byte ?

@@ -2,8 +2,8 @@ import socket,subprocess,sys,time,os,re
 # uzycie: jazda.py plik.d64 krok krok...   krok: k:TEKST klawisze, s:nazwa zrzut, w:sek czekaj, m:polecenie monitora
 V='/tmp/vsrc/vice-3.7.1'
 port=int(os.environ.get('MP','6510'))
-env=dict(os.environ,UCI_PORT='8099',UCI_LOG='/tmp/t/uci%d.log'%port)
-p=subprocess.Popen([V+'/src/x128','-default','-directory',V+'/data','-80col','-VDC64KB','-digimax','-digimaxbase','0xdf1c','-sounddev','dummy','-warp','+autostart-warp','-remotemonitor','-remotemonitoraddress','ip4://127.0.0.1:%d'%port,'-autostart',sys.argv[1]],env=env,stdout=open('/tmp/t/vice%d.log'%port,'w'),stderr=subprocess.STDOUT)
+env=dict(os.environ,UCI_PORT='8099',UCI_LOG='/tmp/t/uci%d.log'%port,WIC_LOG='/tmp/t/wic%d.log'%port)
+p=subprocess.Popen([V+'/src/x128','-default','-directory',V+'/data','-80col','-VDC64KB',*([] if os.environ.get('BEZULT') else ['-digimax','-digimaxbase','0xdf1c']),'-sounddev','dummy',*(['-userportdevice','11'] if os.environ.get('WIC') else []),'-warp','+autostart-warp','-remotemonitor','-remotemonitoraddress','ip4://127.0.0.1:%d'%port,'-autostart',sys.argv[1]],env=env,stdout=open('/tmp/t/vice%d.log'%port,'w'),stderr=subprocess.STDOUT)
 S=None
 def czyt():
     out=b''
@@ -22,7 +22,13 @@ def mon(cmds):
         S.settimeout(2)
     out=b''
     for c in cmds: S.sendall(c.encode()+b'\n'); out+=czyt()
-    S.sendall(b'x\n'); return out.decode('latin1')
+    for _ in range(5):                  # monitor czasem wchodzi drugi raz i zatrzymuje emulator
+        S.sendall(b'x\n'); S.settimeout(.3)
+        try: d=S.recv(65536)
+        except socket.timeout: d=b''
+        S.settimeout(2)
+        if b'(C:$' not in d: break
+    return out.decode('latin1')
 try:
     time.sleep(float(os.environ.get('START','4')))
     for k in sys.argv[2:]:
@@ -35,7 +41,10 @@ try:
             b=[int(x,16) for x in re.findall('..',v)] if re.fullmatch('([0-9a-f]{2})+',v) else v.encode()
             for i in range(0,len(b),8):
                 c=b[i:i+8]; mon(['> 034a '+' '.join('%02x'%x for x in c),'> 00d0 %02x'%len(c)])
-                time.sleep(1)
+                for _ in range(40):
+                    time.sleep(.3)
+                    if re.search(r'00d0  00',mon(['m 00d0 00d0'])): break
+                time.sleep(.3)
         elif t=='m': print(mon([v.replace('_',' ')]))
     time.sleep(1)
 finally:

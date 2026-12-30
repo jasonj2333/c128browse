@@ -8,11 +8,15 @@
 <a href="index.html">Strona główna</a> &nbsp;<a href="przegladarka.html">Przeglądarka C128</a> &nbsp;<a href="przegladarka-dzialanie.html">Jak to działa &gt;</a>
 <hr>
 <h1>URUCHOMIENIE I KLAWISZE</h1>
-<h2>Uruchomienie</h2>
+<h2>Uruchomienie z Ultimate II+</h2>
 <p>1. W ustawieniach Ultimate włącz Command Interface i zapisz ustawienia.</p>
 <p>2. Zamontuj dyskietkę przegladarka.d64 opcją Mount Disk. Opcja Run Disk przełącza C128 w tryb 64.</p>
 <p>3. W trybie 128 wpisz <b>RUN"PRZEGLADARKA"</b></p>
 <p>4. Przełącz monitor na 80 kolumn.</p>
+<h2>Uruchomienie z WiC64</h2>
+<p>1. Włóż moduł do user portu, gdy komputer jest wyłączony, i połącz go z siecią WiFi.</p>
+<p>2. Włóż do stacji dyskietkę z przeglądarką. WiC64 nie zastępuje stacji dysków.</p>
+<p>3. W trybie 128 wpisz <b>RUN"PRZEGLADARKA"</b> i przełącz monitor na 80 kolumn.</p>
 <h2>Klawisze</h2>
 <pre><petscii%9e>kursor dół, góra    <petscii%05>przewijanie o wiersz
 <petscii%9e>spacja albo F7, F1  <petscii%05>następny, poprzedni ekran
@@ -31,9 +35,13 @@
 <petscii%9e>N, P                <petscii%05>następna, poprzednia część długiej strony
 <petscii%9e>F                   <petscii%05>szerokość: 80 albo 40 kolumn
 <petscii%9e>STOP                <petscii%05>przerwij pobieranie
+<petscii%9e>W                   <petscii%05>zmień kartę: Ultimate albo WiC64
 <petscii%9e>? albo HELP         <petscii%05>pomoc
 <petscii%9e>X                   <petscii%05>koniec (reset C128)
 </pre>
+<h2>Dwie karty naraz</h2>
+<p>Program sam wykrywa kartę. Gdy są obie, zaczyna od Ultimate, a klawisz <b>W</b> przełącza na WiC64 i z powrotem. Wybór zapamiętuje na dyskietce.</p>
+<p>Nazwę używanej karty, U2+ albo WiC64, widać na końcu dolnego paska.</p>
 <h2>Zakładki</h2>
 <p>Przeglądarka zapisuje je na dyskietce, z której została uruchomiona. Mieści się ich 16. Dyskietka nie może być zabezpieczona przed zapisem.</p>
 <hr>

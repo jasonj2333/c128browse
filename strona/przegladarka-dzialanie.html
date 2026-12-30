@@ -10,7 +10,7 @@
 <h1>JAK DZIAŁA PRZEGLĄDARKA</h1>
 <pre><petscii%96%12> 1 ADRES     <petscii%92%05>   Wybierasz odsyłacz albo wpisujesz adres.
 
-<petscii%9e%12> 2 KARTA     <petscii%92%05>   Ultimate II+ łączy się z serwerem przez sieć.
+<petscii%9e%12> 2 KARTA     <petscii%92%05>   Ultimate II+ albo WiC64 łączy się z serwerem.
 
 <petscii%99%12> 3 POBRANIE  <petscii%92%05>   Serwer odsyła stronę, czyli zwykły tekst HTML.
 
@@ -21,10 +21,13 @@
 <h2>Gdzie mieści się strona</h2>
 <p>Gotowa strona leży w pamięci układu VDC. Dlatego potrzebne są 64 KB, a przewijanie nie wymaga ponownego pobierania.</p>
 <p>W pamięci mieści się 320 wierszy. Jeśli strona jest dłuższa, klawisz <b>N</b> pobiera ją jeszcze raz i pokazuje następną część.</p>
+<h2>Dwie karty, jeden program</h2>
+<p>Program prosi kartę o połączenie TCP i sam wysyła zapytanie HTTP. Potem czyta stronę bajt po bajcie.</p>
+<p>Do Ultimate zwraca się przez Command Interface, czyli kilka adresów w pamięci. Z WiC64 wymienia dane przez user port, po całym bajcie naraz. Reszta programu jest wspólna.</p>
 <h2>Skąd polskie litery</h2>
 <p>C128 nie ma polskich liter, więc program rysuje własne kształty znaków i wpisuje je do pamięci VDC.</p>
 <h2>Strony https</h2>
-<p>Adres https oznacza szyfrowane połączenie. Karta go nie obsługuje, więc takie strony pobiera i upraszcza pośrednik, czyli skrypt PHP na komputerze w domu.</p>
+<p>Adres https oznacza szyfrowane połączenie. Program go nie obsługuje, a zwykłe strony są dla C128 za duże. Dlatego pobiera je i upraszcza pośrednik, czyli skrypt PHP na serwerze. Działa to tak samo z obiema kartami.</p>
 <hr>
 <a href="index.html">Strona główna</a> &nbsp;<a href="przegladarka.html">Przeglądarka C128</a> &nbsp;<a href="testy.html">Strony testowe &gt;</a>
 </body>

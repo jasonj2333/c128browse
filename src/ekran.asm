@@ -298,8 +298,29 @@ pas_czysc
         dex
         bpl -
         rts
-; X = kolor
-pas_dol ldy #24
+; X = kolor. W prawym rogu, jesli jest tam miejsce, dopisuje nazwe uzywanej karty.
+pas_dol ldy #73
+-       lda pas,y
+        cmp #' '
+        bne pasd3
+        iny
+        cpy #80
+        bne -
+        lda karta
+        beq pasd3
+        asl a                   ; C=1: WiC64
+        ldy #5
+        bcc +
+        ldy #11
++       stx i2
+        ldx #5
+-       lda t_kart,y
+        sta pas+73,x
+        dey
+        dex
+        bpl -
+        ldx i2
+pasd3   ldy #24
         bne paspisz
 pas_gor ldy #0
 paspisz txa

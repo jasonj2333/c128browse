@@ -1,13 +1,12 @@
-; --- Ultimate II+ (Command Interface) -------------------------------------------
+; --- siec: czesc wspolna dla obu kart -------------------------------------------
 ; Strona jest czytana strumieniem, po bajcie, wiec jej dlugosc nie jest ograniczona.
-U_STAN  = $df1c                 ; stan (odczyt), sterowanie (zapis)
-U_POLEC = $df1d                 ; bajty polecenia (zapis)
-U_IDENT = $df1d                 ; znak rozpoznawczy (odczyt)
-U_DANE  = $df1e
-U_STATUS = $df1f
-U_ZNAK  = $c9
+; Kazda karta ma swoj plik (ultimate.asm, wic64.asm) z tymi samymi czynnosciami:
+; polaczenie z wyslaniem zapytania, nastepna porcja danych, rozlaczenie.
+K_ULT   = 1                     ; wartosci zmiennej "karta"; 0 = jeszcze nieznana
+K_WIC   = $80
 
-; bledy: 1 minal czas, 2 blad sieci, 3 brak karty, 4 zly adres, 5 STOP, 6 nie ma takiego serwera
+; bledy: 1 minal czas, 2 blad sieci, 3 brak karty, 4 zly adres, 5 STOP, 6 nie ma takiego serwera,
+; 7 WiC64 nie polaczyl sie z serwerem, 8 WiC64 nie ma Wi-Fi
 
 ; laczy sie z serwerem z "adres" i wysyla zapytanie. C=1: A = blad
 polacz  lda #0
@@ -15,71 +14,96 @@ polacz  lda #0
         sta blad
         sta cofn
         sta kodhttp
-        lda U_IDENT
-        cmp #U_ZNAK
-        bne ubrak
-        lda U_STAN              ; przerwij to, co zostalo po poprzednim programie
-        and #$30
-        beq +
-        lda #4
-        sta U_STAN
-+       lda #8
-        sta U_STAN
-        lda #$35
-        ldx #0
-        jsr uczekaj
+        sta wile
+        sta wile+1
+        lda karta
+        bne +
+        jsr wybierz_karte
         bcc +
-ubrak   lda #3
-        sec
+        lda #3
         rts
 +       jsr urozbierz
         bcc +
         lda #4
         rts
-+       ldx #3                  ; polaczenie TCP: port, nazwa serwera, 0
-        ldy #7
-        jsr upolec
-        lda uport
-        sta U_POLEC
-        lda uport+1
-        sta U_POLEC
-        ldx #0
--       lda uhost,x
-        sta U_POLEC
-        beq +
-        inx
-        bne -
-+       jsr uwykonaj
-        bcs uczasm
-        lda U_DANE
-        sta ugniazdo
-        jsr upotwierdz
-        bcc +
-        lda ustat+1             ; 84 = nieznana nazwa
-        cmp #'4'
-        bne usiec
-        lda #6
-        rts                     ; C=1
-+       inc polaczony
++       bit karta
+        bmi +
+        #kom t_laczeu, SZARY
+        jmp upolacz
++       #kom t_laczew, SZARY
+        jmp wpolacz
 
-        ldx #3                  ; zapis do gniazda
-        ldy #$11
-        jsr upolec
-        lda ugniazdo
-        sta U_POLEC
+; Ultimate widac od razu, a WiC64 trzeba zapytac. Gdy sa obie karty, decyduje wybor
+; klawiszem W, zapamietany na dyskietce razem z zakladkami. C=1: nie ma zadnej
+wybierz_karte
+        #kom t_szukam, SZARY
+        jsr wwykryj
+        lda #0
+        rol a                   ; 1 = nie ma WiC64
+        ldx U_IDENT
+        cpx #U_ZNAK
+        beq +
+        lsr a                   ; tylko WiC64 albo nic
+        bcs wybk
+        lda #K_WIC
+        bne wybu
++       lsr a
+        bcs wybult
+        jsr zakl_wczytaj_k
+        lda zapkarta
+        cmp #ZWERSJAW
+        bne wybult
+        lda #K_WIC
+        bne wybu
+wybult  lda #K_ULT
+wybu    sta karta
+        clc
+wybk    rts
+
+; klawisz W: druga karta
+zmien_karte
+        bit karta
+        bpl +
+        lda U_IDENT
+        cmp #U_ZNAK
+        beq zmku
+        #kom t_brakuc, CZERW
+        rts
++       #kom t_szukam, SZARY
+        jsr wwykryj
+        lda #K_WIC
+        bcc zmk
+        #kom t_brakw, CZERW
+        rts
+zmku    lda #K_ULT
+zmk     sta karta
+        jsr zakl_wczytaj_k        ; wybor jest w pliku zakladek
+        bcs wybk
+        ldx #ZWERSJA
+        bit karta
+        bpl +
+        ldx #ZWERSJAW
++       stx zapkarta
+        #kom t_kzapis, SZARY
+        jsr zakl_zapisz_k
+        bcs wybk
+        jmp odswiez
+
+; wysyla zapytanie HTTP znak po znaku przez "uznak"
+zapytanie
         ldx #0
         jsr uwyslij             ; GET
         ldy usciezka
 -       lda adres,y
         beq +
-        sta U_POLEC
+        jsr uznak
         iny
         bne -
 +       jsr uwyslij             ; HTTP/1.0, Host:
         ldy #0
 -       lda uhost,y
         beq +
-        sta U_POLEC
+        jsr uznak
         iny
         bne -
 +       lda uport+1             ; port inny niz 80 nalezy do nazwy serwera
@@ -91,44 +115,45 @@ ubrak   lda #3
 -       lda adres,y
         cmp #'/'
         beq ubezp
-        sta U_POLEC
+        jsr uznak
         iny
         bne -
-ubezp   jsr uwyslij             ; koniec naglowkow
-        jsr uwykonaj
-        bcs uczasm
-        jsr uoproznij
-        bcs usiec
-        rts
-uczasm  lda #1
-        sec
-        rts
-usiec   lda #2
-        sec
-        rts
-
-; X = cel, Y = numer polecenia
-upolec  stx U_POLEC
-        sty U_POLEC
-        rts
+ubezp                           ; koniec naglowkow
 
 uwyslij lda uteksty,x           ; kolejny fragment zapytania od X
         beq +
-        sta U_POLEC
+        jsr uznak
         inx
         bne uwyslij
 +       inx
         rts
+
+; A = bajt zapytania. Zachowuje X i Y.
+uznak   bit karta
+        bmi +
+        sta U_POLEC
+        rts
++       jmp wznak
 
 ; C=0: A = nastepny bajt odpowiedzi serwera. Na koncu danych wraca prosto do
 ; miejsca zapamietanego przez "ustaw_koniec", tak jakby skonczyl sie tamten podprogram.
 ; Zachowuje X i Y.
 bajt    lda cofn
         bne bajtc
-bajt1   bit U_STAN
+bajt1   bit karta
+        bmi bajtw
+        bit U_STAN
         bpl bajt2
         lda U_DANE
         rts
+bajtw   lda wile                ; WiC64: bajty prosto z portu
+        ora wile+1
+        beq bajt2
+        jsr wbajt
+        bcs bajtb
+        rts
+bajtb   sta blad
+        bcs bajtk
 bajtc   lda #0
         sta cofn
         lda cofnij
@@ -154,127 +179,22 @@ cofnij_bajt
         inc cofn
         rts
 
-; nastepna porcja z gniazda: do 512 bajtow. C=1: koniec, "blad" = 0 albo numer bledu
+; nastepna porcja danych. C=1: koniec, "blad" = 0 albo numer bledu
 udoczytaj
-        jsr upotwierdz          ; poprzednia porcja jest juz przeczytana
-        jsr uzegar
-        lda ut0
-        sta utcisza
-        lda ut0+1
-        sta utcisza+1
-uodcz   jsr GETIN
-        cmp #3
-        beq ustop
-        ldx #3
-        ldy #$10
-        jsr upolec
-        lda ugniazdo
-        sta U_POLEC
-        lda #<512
-        sta U_POLEC
-        lda #>512
-        sta U_POLEC
-        jsr uwykonaj
-        bcs uczas2
-        lda U_DANE              ; dlugosc; $ffff = na razie nic
-        sta tmp
-        lda U_DANE
-        cmp #$ff
-        beq unic
-        ora tmp
-        beq unic
-        clc
-        rts
-unic    jsr upotwierdz
-        bcs usiec2
-        lda ustat+1             ; 01 = serwer zamknal polaczenie
-        cmp #'1'
-        beq ukon
-        lda utcisza
-        sta ut0
-        lda utcisza+1
-        sta ut0+1
-        jsr uminelo
-        bcc uodcz
-uczas2  lda #1
-        bne ublad
-usiec2  lda #2
-        bne ublad
-ustop   lda #5
-ublad   sta blad
-ukon    sec
-        rts
+        bit karta
+        bpl +
+        jmp wdoczytaj
++       jmp udoczyt
 
 rozlacz lda polaczony
-        beq ukonr
+        beq urozk
         lda #0
         sta polaczony
-        jsr uoproznij
-        ldx #3
-        ldy #9
-        jsr upolec
-        lda ugniazdo
-        sta U_POLEC
-        jsr uwykonaj
-        bcs ukonr
-; pomija reszte danych i potwierdza odbior
-uoproznij
-        bit U_STAN
-        bpl upotwierdz
-        lda U_DANE
-        jmp uoproznij
-
-; czeka na stan karty: A = maska, X = wartosc; C=1: minal czas
-uczekaj sta umaska
-        stx uwart
-        jsr uzegar
--       lda U_STAN
-        and umaska
-        cmp uwart
-        beq +
-        jsr uminelo
-        bcc -
-        lda #4                  ; przerwij polecenie
-        sta U_STAN
-        rts
-+       clc
-ukonr   rts
-
-uwykonaj
-        lda #1
-        sta U_STAN
-        lda U_STAN
-        and #8
-        beq +
-        sta U_STAN              ; skasuj blad
-        sec
-        rts
-+       lda #$20
-        tax
-        bne uczekaj
-
-; odczytuje status do ustat (2 znaki) i potwierdza odbior; C=1: status bledu
-upotwierdz
-        lda #'0'
-        sta ustat
-        ldx #0
--       bit U_STAN
-        bvc +
-        lda U_STATUS
-        cpx #2
-        bcs -
-        sta ustat,x
-        inx
-        bne -
-+       lda #2
-        sta U_STAN
-        lda #$32
-        ldx #0
-        jsr uczekaj
-        bcs ukonr
-        lda ustat
-        cmp #'0'+1              ; C=1 dla 1x i wiekszych
-        rts
+        bit karta
+        bmi +
+        jmp urozlacz
++       jmp wrozlacz
+urozk   rts
 
 uzegar  sei                     ; zegar KERNAL-a, 1/60 s
         lda $a2

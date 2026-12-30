@@ -1,10 +1,11 @@
 ; --- zakladki ----------------------------------------------------------------------
 ; Rekord w pamieci (256 bajtow): 0 = tytul (kody ekranowe), 48 = adres; oba zakonczone zerem.
-; Plik SEQ "ZAKLADKI": bajt wersji, potem na przemian tytuly i adresy, kazdy zakonczony zerem.
+; Plik SEQ "ZAKLADKI": bajt wersji (2 = to samo co 1 i wybrana karta WiC64), potem na przemian tytuly i adresy, kazdy zakonczony zerem.
 ; Lista jest zwykla strona o adresie zaczynajacym sie od "!", wiec dzialaja na niej
 ; odsylacze, ich numery i historia.
 ZADR    = 48
 ZWERSJA = 1
+ZWERSJAW = 2
 
 zakl_lista
         lda adres
@@ -251,9 +252,20 @@ zakl_wczytaj
         clc
         rts
 +       #kom t_zczyt, SZARY
+        jmp zakwcz
+; to samo, gdy chodzi tylko o wybor karty
+zakl_wczytaj_k
+        lda zaklok
+        beq +
+        clc
+        rts
++       #kom t_kczyt, SZARY
+zakwcz
         jsr wolno
         lda #0
         sta zakln
+        lda #ZWERSJA
+        sta zapkarta
         jsr dysk_otworz
         bcs zakwbl
         lda #ZNR-zn_r
@@ -270,7 +282,10 @@ zakl_wczytaj
         jsr CHKIN
         jsr CHRIN
         cmp #ZWERSJA
+        beq +
+        cmp #ZWERSJAW
         bne zakwfmt
++       sta zapkarta
 zakw1   jsr READST              ; po ostatnim bajcie pliku
         bne zakwok
         lda zakln
@@ -327,6 +342,7 @@ czytpole
 ; Najpierw powstaje nowy plik, a dopiero potem znika stary. C=1: blad, juz pokazany
 zakl_zapisz
         #kom t_zzapis, SZARY
+zakl_zapisz_k                   ; komunikat pokazal juz wywolujacy
         jsr wolno
         jsr dysk_otworz
         bcs zakzbl
@@ -342,7 +358,7 @@ zakl_zapisz
         bcs zakzbl
         ldx #2
         jsr CHKOUT
-        lda #ZWERSJA
+        lda zapkarta
         jsr CHROUT
         lda #0
         sta zakli
@@ -388,7 +404,7 @@ zakzbl  jsr dysk_zamknij
         #kom t_zniezap, CZERW
 ; dopisuje do komunikatu przyczyne; C=1
 dysk_kod
-        ldx #33
+        ldx #27
         lda dyskkod
         cmp #$ff
         bne +

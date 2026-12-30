@@ -1,6 +1,6 @@
 # Przeglądarka C128
 
-Przeglądarka stron WWW na Commodore 128: 80 kolumn, polskie litery i internet przez kartę Ultimate II+ albo II+L.
+Przeglądarka stron WWW na Commodore 128: 80 kolumn, polskie litery i internet przez kartę Ultimate II+, II+L albo WiC64.
 Napisana w asemblerze 6502. Strony HTTPS otwiera przez dołączony pośrednik w PHP.
 
 ![Witryna C128 NET w przeglądarce](docs/c128-net.png)
@@ -22,14 +22,14 @@ Repozytorium zawiera trzy części:
 
 - Commodore 128 z 64 KB pamięci VDC, np. C128 DCR
 - monitor 80-kolumnowy (RGBI)
-- Ultimate II+ albo II+L podłączony do sieci
+- Ultimate II+ albo II+L podłączony do sieci, albo WiC64 z firmware 2.0 lub nowszym (najlepiej co najmniej 2.1.1)
 - do stron HTTPS: komputer albo serwer z PHP 8.1 lub nowszym
 
-Karty WiC64 i TeensyROM nie są jeszcze obsługiwane.
+Karta TeensyROM nie jest obsługiwana.
 
 ## Uruchomienie
 
-1. W ustawieniach Ultimate włącz **Command Interface** i zapisz ustawienia.
+1. Jeśli używasz Ultimate, w jego ustawieniach włącz **Command Interface** i zapisz ustawienia.
 2. Zamontuj dyskietkę D64 opcją **Mount Disk**. Nie używaj Run Disk, bo przełącza C128 w tryb 64.
 3. W trybie 128 wpisz `RUN"PRZEGLADARKA"` i przełącz monitor na 80 kolumn.
 
@@ -53,6 +53,7 @@ Dyskietki nie ma w plikach repozytorium. Zbudujesz ją według opisu w części 
 | N, P | następna, poprzednia część długiej strony |
 | F | szerokość strony: 80 albo 40 kolumn |
 | STOP | przerwij pobieranie |
+| W | zmień kartę sieciową: Ultimate albo WiC64 |
 | ? albo HELP | pomoc |
 | X | reset |
 
@@ -67,15 +68,24 @@ Dyskietki nie ma w plikach repozytorium. Zbudujesz ją według opisu w części 
 
 Nie ma jeszcze formularzy, pobierania plików ani obrazków (zamiast nich widać opis z `alt`). JavaScript nie działa.
 
+## Karta sieciowa
+
+Program sam znajduje kartę przy starcie. Gdy są obie, używa Ultimate, a klawisz W przełącza na WiC64 i z powrotem.
+Wybór jest zapisywany na dyskietce w pliku `ZAKLADKI`.
+Nazwa używanej karty (`U2+` albo `WiC64`) jest na końcu dolnego paska.
+
+WiC64 z firmware starszym niż 2.1.1 nie informuje, że serwer zamknął połączenie, więc każda strona kończy się wczytywać 3 sekundy później.
+Strony HTTPS także przez WiC64 otwiera pośrednik, bo to on upraszcza je dla C128.
+
 ## Zakładki
 
 Najwyżej 16, w pliku SEQ `ZAKLADKI` na dyskietce, z której uruchomiono program. Dyskietka (plik D64) nie może być zabezpieczona przed zapisem.
 Podmiana dyskietki na nową kasuje zakładki, ale `buduj.php` sam przenosi je z poprzedniej dyskietki o tej samej nazwie.
-Format pliku: bajt 1 (wersja), potem na przemian tytuł (kody ekranowe) i adres (ASCII), każdy zakończony zerem.
+Format pliku: bajt 1 albo 2 (2 oznacza wybraną kartę WiC64), potem na przemian tytuł (kody ekranowe) i adres (ASCII), każdy zakończony zerem.
 
 ## Pośrednik HTTPS
 
-Karta Ultimate nie obsługuje szyfrowania, dlatego strony `https://` pobiera skrypt PHP z folderu `posrednik`.
+Program nie obsługuje szyfrowania, a zwykłe strony są dla C128 za duże. Dlatego strony `https://` pobiera skrypt PHP z folderu `posrednik`.
 Usuwa z nich menu, reklamy i skrypty, a wynik oddaje jako prosty HTML po zwykłym http.
 Program przechodzi do niego sam, więc wystarczy nacisnąć U i wpisać np. `pl.wikipedia.org`.
 
@@ -130,7 +140,9 @@ Pliki `ustawienia.php`, `buduj-lokalne.php` i dyskietki są w `.gitignore`, bo m
 | Plik w `src` | Zawartość |
 |---|---|
 | `przegladarka.asm` | mapa pamięci, główna pętla, historia, otwieranie stron |
-| `siec.asm` | Command Interface, HTTP |
+| `siec.asm` | HTTP i wybór karty, część wspólna |
+| `ultimate.asm` | Ultimate: Command Interface |
+| `wic64.asm` | WiC64: polecenia TCP przez port użytkownika |
 | `adres.asm` | składanie adresów względnych |
 | `html.asm` | znaczniki, UTF-8, PETSCII, łamanie wierszy |
 | `ekran.asm` | VDC, paski, pomoc |
@@ -139,7 +151,7 @@ Pliki `ustawienia.php`, `buduj-lokalne.php` i dyskietki są w `.gitignore`, bo m
 | `teksty.asm`, `znaki.asm`, `kodowanie.asm` | napisy, tablice i kształty znaków |
 
 Obrazek na ekran 40 kolumn (`src/ekran40.bin`: bitmapa hires 8000 bajtów, od 8192 kolory) robi `narzedzia-testowe/ekran40.py`.
-W programie leży pod `$5000`, gdzie po starcie są bufory, a `ekran40` kopiuje go pod ROM (`$c000`, `$e000`).
+W programie leży pod `$5400`, gdzie po starcie są bufory, a `ekran40` kopiuje go pod ROM (`$c000`, `$e000`).
 
 ## Własne strony dla C128
 
@@ -148,12 +160,15 @@ Wystarczy zwykły plik HTML w UTF-8 na serwerze, który odpowiada po `http://`. 
 
 ## Pochodzenie
 
-- Obsługa Ultimate II+ (`src/siec.asm`) wyrosła z projektu [teletext-pl-c128](https://github.com/jasonj2333/teletext-pl-c128).
+- Obsługa Ultimate II+ (`src/ultimate.asm`) wyrosła z projektu [teletext-pl-c128](https://github.com/jasonj2333/teletext-pl-c128).
   Jest napisana w asemblerze według dokumentacji i źródeł projektów
   [1541ultimate](https://github.com/GideonZ/1541ultimate) (Gideon Zweijtzer) i
   [ultimateii-dos-lib](https://github.com/xlar54/ultimateii-dos-lib) (Scott Hutter, Francesco Sblendorio). Oba są na licencji GNU GPL 3.
+- Obsługa WiC64 (`src/wic64.asm`) korzysta z biblioteki [wic64-library](https://github.com/WiC64-Team/wic64-library)
+  (Henning Liebenau, licencja BSD 2-Clause, tekst w `licencje/wic64-library.txt`) i ze źródeł
+  [wic64-firmware](https://github.com/WiC64-Team/wic64-firmware).
 - Zestaw znaczników jest zgodny z przeglądarką karty [TeensyROM](https://github.com/SensoriumEmbedded/TeensyROM) (Travis Smith, licencja MIT).
-- `narzedzia-testowe/digimax.c` to zmieniony plik emulatora VICE na licencji GNU GPL 2 lub nowszej. Nie wchodzi w skład programu.
+- `digimax.c` i `userport_dac.c` w `narzedzia-testowe` to zmienione pliki emulatora VICE na licencji GNU GPL 2 lub nowszej. Nie wchodzą w skład programu.
 
 Program powstał z pomocą Claude Code.
 
@@ -165,4 +180,4 @@ Projekt jest na licencji GNU GPL w wersji 3 (pełny tekst: plik `LICENSE`). Moż
 Jeśli udostępniasz program albo jego przeróbkę, także jako samą dyskietkę D64, udostępnij też kod źródłowy na tej samej licencji.
 Program jest udostępniany bez żadnej gwarancji.
 
-`narzedzia-testowe/digimax.c` pozostaje na licencji GNU GPL 2 lub nowszej.
+`narzedzia-testowe/digimax.c` i `narzedzia-testowe/userport_dac.c` pozostają na licencji GNU GPL 2 lub nowszej.
