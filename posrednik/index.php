@@ -18,7 +18,7 @@ require __DIR__ . '/Upraszczanie.php';
 require __DIR__ . '/Wyszukiwanie.php';
 require __DIR__ . '/Obraz.php';
 
-const WERSJA = '3';
+const WERSJA = '4';
 const NAJDLUZSZY = 200;     // dłuższy adres nie zmieści się w zakładkach na C128
 
 $ust = require __DIR__ . '/ustawienia.php';
@@ -38,7 +38,7 @@ function wyslij(string $tytul, string $tresc, int $kod = 200): never
 
 function komunikat(string $tekst, int $kod, string $dodatek = ''): never
 {
-    wyslij('Pośrednik', '<h2>Nie udało się otworzyć strony</h2><p>' . Upraszczanie::html(Znaki::dopasuj($tekst))
+    wyslij('Pośrednik', '<h1>Nie udało się otworzyć strony</h1><p>' . Upraszczanie::html(Znaki::dopasuj($tekst))
         . "</p>$dodatek<p><a href=\"?\">Strona główna pośrednika</a></p>", $kod);
 }
 
@@ -198,7 +198,7 @@ if (! $obrazek && preg_match('~^s(en)?(\d{0,2}),(.*)$~s', $zapytanie, $c)) {
     wyslij(Znaki::dopasuj("Szukaj: $haslo"), Wyszukiwanie::html($wyniki, $haslo, $jezyk, $nr, $odsylacz));
 }
 if ($zapytanie === '') {
-    $h = '<h2>Pośrednik C128</h2><p>Otwiera zwykłe strony internetowe, także HTTPS, i upraszcza je dla C128.</p><p><b>Na początek</b></p><ul>';
+    $h = '<h1>Pośrednik C128</h1><p>Otwiera zwykłe strony internetowe, także HTTPS, i upraszcza je dla C128.</p><p><b>Na początek</b></p><ul>';
     foreach ($ust['polecane'] as $adres => $opis) {
         $h .= '<li><a href="' . strtr($odsylacz(Adres::popraw($adres)), ['&' => '&amp;']) . '">' . Upraszczanie::html($opis) . '</a>';
     }

@@ -44,7 +44,8 @@ pokaz_zakl
         bne -
 +       lda #0
         sta tytul,x
-        jsr zb
+        lda #1                  ; jak <h1>
+        jsr zhnr
         lda #<t_ztytul
         ldy #>t_ztytul
         jsr pisz
@@ -665,7 +666,12 @@ pisz_numer
         stx nrile
         lda #SZARY
         jsr kol_szary
-        sta ga
+        ldx nagl
+        dex
+        bne +
+        lda kbaz                ; w pasku h1
+        ora #MALE|NEG
++       sta ga
         lda #0
         sta gi
         sta zakld

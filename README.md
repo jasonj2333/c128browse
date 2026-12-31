@@ -63,7 +63,8 @@ Korzysta ze wspólnego pośrednika z limitem pobrań. Z [własnym pośrednikiem]
 
 - `br p b strong a ul ol li tr td th h1-h6 hr div center dl pre img(alt) title petscii font(color) body(bgcolor text link)`; reszta jest pomijana.
 - Polskie litery (UTF-8) i encje, zwykłe pliki tekstowe, przekierowania.
-- Domyślne kolory jak w TeensyROM: `<b>` jest żółte, a po `</b>` i `</a>` tekst jest biały. Strona może podać [własne](#kolory).
+- Domyślne kolory jak w TeensyROM: `<b>` jest żółte, a po `</b>` i `</a>` tekst jest biały. `<strong>` jest jasnoczerwone.
+- Nagłówki różnią się wyglądem: `h1` to pasek przez cały ekran, `h2` ma kreskę pod spodem, `h3` jest żółty, a `h4`, `h5` i `h6` mają inne kolory. Na innym tle niż czarne program dobiera kolory, które na nim widać. Strona może podać [własne kolory](#kolory).
 - Wiersze z samą grafiką PETSCII (do 40 znaków) są wyśrodkowane.
 - Jedna część strony ma 320 wierszy. Klawisz N pobiera stronę od nowa i pokazuje następne.
 

@@ -69,7 +69,7 @@ final class Wyszukiwanie
     {
         $h = fn (string $t): string => Upraszczanie::html(Znaki::dopasuj($t));
         $gdzie = ['pl' => 'polskiej', 'en' => 'angielskiej'];
-        $strona = '<h2>' . $h($haslo) . '</h2>';
+        $strona = '<h1>' . $h($haslo) . '</h1>';
         if ($w['poprawione'] !== '') {
             $strona .= '<p>Wyniki dla poprawionego hasła: <b>' . $h($w['poprawione']) . '</b></p>';
         }

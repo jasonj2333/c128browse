@@ -20,6 +20,7 @@ nowy_dokument
         sta baza
         sta baza+1
         sta numcz
+        sta nagl
         jsr zeruj_odn
         lda #1
         sta ostpusta            ; bez pustych wierszy na poczatku
@@ -154,7 +155,10 @@ zapisz_wiersz
         lda bylo
         eor #1
         sta ostpusta
-        lda pelne
+        lda nagl
+        beq +
+        jsr nag_wiersz
++       lda pelne
         bne zapk
         lda pomin
         ora pomin+1
@@ -372,12 +376,15 @@ atrybut lda lnk
         beq +
         lda klnk
         ora #MALE|PODKR
-        ora rvs
-        rts
+        bne ++
 +       lda kolor
         ora #MALE
-        ora rvs
-        rts
++       ora rvs
+        ldx nagl
+        dex
+        bne +
+        ora #NEG                ; h1 to pasek
++       rts
 
 odstepc ldx pre
         beq odstep
@@ -471,6 +478,14 @@ petzn   pha
         jsr wstaw
 petz1   lda #0
         sta spczeka
+        lda bylo                ; <h1> zaczety grafika: bez spacji na brzegu
+        bne +
+        ldx nagl
+        dex
+        bne +
+        stx wciecie
+        stx kol
++
         lda byltekst            ; sama grafika ma 40 kolumn, jak na C64
         bne +
         lda kol
@@ -1162,10 +1177,128 @@ zb      lda knagl
 zbk     lda kbaz                ; kolor tekstu strony albo najblizszego <font>
         sta kolor
         rts
-zh      jsr akapit
-        jmp zb
-zhk     jsr zbk
+zstrong ldx ktlo
+        lda dom_strong,x
+        cmp kbaz                ; taki sam jak tekst dookola: wtedy jak <b>
+        beq zb
+        sta kolor
+        rts
+
+; naglowki: h1 pasek przez cala szerokosc, h2 kreska pod spodem, h3-h6 same kolory
+zh      lda nazwa+1             ; "h1" - "h6"
+        and #7
+zhnr    pha
+        jsr zhkon               ; poprzedni moze byc niezamkniety
+        jsr akapit
+        pla
+        sta nagl
+        lda kbaz
+        sta hbaz
+        lda #0
+        sta nagdl
+        ldx ktlo
+        ldy nagl
+        dey
+        bne +
+        sty lin_ln              ; h1: tekst odsuniety o jedna spacje od brzegu paska
+        lda #' '
+        sta lin_zn
+        lda #MALE|BIALY
+        sta lin_at
+        iny
+        sty wciecie
+        sty kol
+        sty ostsp
++       lda knagl
+        ldy nagl
+        cpy #4
+        bcc zhkol
+        lda dom_h4,x
+        cpy #4
+        beq zhkol
+        lda dom_h5,x
+        cpy #5
+        beq zhkol
+        lda dom_h6,x
+zhkol   sta kbaz                ; </b> i </a> w srodku wracaja do koloru naglowka
+        sta kolor
+        rts
+zhk     jsr zhkon
+        jsr zbk
         jmp akapit
+
+; konczy otwarty naglowek
+zhkon   lda nagl
+        beq zhkonk
+        jsr nl_m
+        ldx nagl
+        cpx #2
+        bne zhkon1
+-       lda kol                 ; h2: kreska tak dluga jak najdluzszy wiersz
+        cmp nagdl
+        bcs +
+        lda #$40
+        sta gl
+        lda kbaz
+        ora #MALE
+        sta ga
+        lda #0
+        sta gi
+        jsr wstaw
+        jmp -
++       jsr nl_m
+        lda #1                  ; kreska zastepuje pusty wiersz pod naglowkiem
+        sta ostpusta
+        ldx nagl
+zhkon1  lda #0
+        sta nagl
+        dex
+        bne +
+        sta wciecie
+        sta kol
++       lda hbaz
+        sta kbaz
+        sta kolor
+zhkonk  rts
+
+; gotowy wiersz naglowka, tuz przed zapisaniem; A = nagl
+nag_wiersz
+        ldx bylo
+        beq zhkonk
+        ldx byltekst            ; sama grafika PETSCII zostaje bez zmian
+        beq zhkonk
+        ldy kol
+        cmp #2
+        bcs nagw2
+        lda lin_ln-1,y          ; h1: pasek do konca wiersza, w kolorze ostatniego znaku
+        beq +
+        lda kbaz
+        bcc ++
++       lda lin_at-1,y
+        and #$0f
++       ora #MALE|NEG
+        ldx wciecie
+        beq +
+        sta lin_at
++
+-       cpy maks
+        bcs +
+        sta lin_at,y
+        pha
+        lda #' '
+        sta lin_zn,y
+        lda #0
+        sta lin_ln,y
+        pla
+        iny
+        bne -
++       sty kol
+        rts
+nagw2   bne zhkonk
+        cpy nagdl
+        bcc zhkonk
+        sty nagdl
+        rts
 zlista  jsr nl_m
         rts
 zlistak lda #0
@@ -1369,7 +1502,7 @@ znaczniki
         #zn_ "/p", akapit
         #zn_ "b", zb
         #zn_ "/b", zbk
-        #zn_ "strong", zb
+        #zn_ "strong", zstrong
         #zn_ "/strong", zbk
         #zn_ "a", za
         #zn_ "/a", zak

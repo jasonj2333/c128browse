@@ -323,7 +323,11 @@ strona('testy.html','Strony testowe','''<h1>STRONY TESTOWE</h1>
 <li><a href="http://teensy.jasonek.pl/">teensy.jasonek.pl</a>, przygotowana dla TeensyROM</li>
 </ul>''',wroc=PR)
 strona('test-znaczniki.html','Test: znaczniki','''<h1>Nagłówek h1</h1>
+<h2>Nagłówek h2</h2>
 <h3>Nagłówek h3</h3>
+<h4>Nagłówek h4</h4>
+<h5>Nagłówek h5</h5>
+<h6>Nagłówek h6</h6>
 <p>Zwykły akapit. <b>Tekst w znaczniku b</b> i <strong>w znaczniku strong</strong>, a potem znowu zwykły.</p>
 <p>Małe litery: ą ć ę ł ń ó ś ź ż. Wielkie: Ą Ć Ę Ł Ń Ó Ś Ź Ż.<br>
 Zażółć gęślą jaźń. PCHNĄĆ W TĘ ŁÓDŹ JEŻA LUB OŚM SKRZYŃ FIG.</p>

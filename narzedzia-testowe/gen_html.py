@@ -117,14 +117,25 @@ a to jego drugi wiersz.</p>''') + '''
 <p>Ala     ma
 kota</p>''') + '''
 <h2>Nagłówki</h2>
-<p>Nagłówki to znaczniki od h1 (najważniejszy) do h6. Na C128 wszystkie wyglądają tak samo: są żółte i oddzielone pustymi wierszami. W zwykłej przeglądarce różnią się wielkością.</p>
+<p>Nagłówki to znaczniki od h1 (najważniejszy) do h6. W zwykłej przeglądarce różnią się wielkością. Na C128 litery mają jedną wielkość, więc każdy poziom wygląda inaczej:</p>
+<ul>
+<li><b>h1</b> to pasek przez cały ekran</li>
+<li><b>h2</b> ma kreskę pod spodem</li>
+<li><b>h3</b> to żółty tekst</li>
+<li><b>h4</b>, <b>h5</b> i <b>h6</b> mają inne kolory: zielony, fioletowy i szary</li>
+</ul>
 ''' + pr('''
 <h1>Moje komputery</h1>
 <h2>Commodore 128</h2>
-<p>Kupiony w 1987 roku.</p>''') + '''
+<p>Kupiony w 1987 roku.</p>
+<h3>Stacja dysków</h3>
+<h4>Dyskietki</h4>
+<h5>Gry</h5>
+<h6>Przygodowe</h6>''') + '''
+<p>Tytuł strony daj w h1, a jej części w h2. Poziomy wybieraj według ważności, a nie dla koloru.</p>
 <h2>Wyróżnienie</h2>
-<p>Znaczniki <b>b</b> i <b>strong</b> wyróżniają tekst kolorem żółtym.</p>
-''' + pr('<p>To jest <b>ważne</b>, a to <strong>bardzo ważne</strong>.</p>') + '''
+<p>Znacznik <b>b</b> wyróżnia tekst kolorem żółtym, a <b>strong</b> jasnoczerwonym. Strong znaczy, że tekst jest naprawdę ważny, na przykład ostrzeżenie. W zwykłej przeglądarce oba są pogrubione.</p>
+''' + pr('<p>Weź <b>dyskietkę</b>. <strong>Nie dotykaj krążka!</strong></p>') + '''
 <h2>Linia</h2>
 <p>Znacznik <b>hr</b> rysuje linię przez cały ekran. Nie ma zamknięcia.</p>
 ''' + pr('''
@@ -258,8 +269,10 @@ strona('html-kolory.html', '''
 i <font color="cyan">błękitny</font>.</p>''') + '''
 <p>Znaczniki można wkładać jeden w drugi, najwyżej 8 poziomów. Po zamknięciu wraca poprzedni kolor.</p>
 <h2>Kolor nagłówka</h2>
-<p>Nagłówki są żółte. Żeby to zmienić, wstaw font do środka:</p>
-''' + pr('<h2><font color="tomato">Czerwony nagłówek</font></h2>') + '''
+<p>Każdy nagłówek ma swój kolor. Żeby go zmienić, wstaw font do środka. W h1 zmieni się kolor paska.</p>
+''' + pr('''
+<h1><font color="tomato">Czerwony pasek</font></h1>
+<h3><font color="cyan">Błękitny nagłówek</font></h3>''') + '''
 <h2>Kolory całej strony</h2>
 <p>Podaje się je w znaczniku <b>body</b>:</p>
 ''' + kod('<body bgcolor="blue" text="white" link="yellow">') + '''
@@ -336,8 +349,9 @@ strona('html-sciaga.html', '''
 ''' + wiersze([('<title>...</title>', 'tytuł na górnym pasku, 46 znaków'), ('<body bgcolor text link>', 'kolory tła, tekstu i odsyłaczy'),
     ('<!-- ... -->', 'komentarz, niewidoczny'), ('<script>, <style>', 'pomijane razem z zawartością')]) + '''
 <h2>Tekst</h2>
-''' + wiersze([('<h1>...</h1> do <h6>', 'nagłówek, żółty'), ('<p>...</p>', 'akapit, pusty wiersz nad i pod nim'), ('<br>', 'nowy wiersz'),
-    ('<b>...</b>', 'wyróżnienie, żółte'), ('<strong>...</strong>', 'to samo co b'), ('<font color="...">', 'kolor tekstu, do </font>'),
+''' + wiersze([('<h1>...</h1>', 'nagłówek strony, pasek przez cały ekran'), ('<h2>...</h2>', 'nagłówek z kreską'), ('<h3>...</h3>', 'nagłówek żółty'),
+    ('<h4> <h5> <h6>', 'nagłówki zielony, fioletowy i szary'), ('<p>...</p>', 'akapit, pusty wiersz nad i pod nim'), ('<br>', 'nowy wiersz'),
+    ('<b>...</b>', 'wyróżnienie, żółte'), ('<strong>...</strong>', 'ważny tekst, jasnoczerwony'), ('<font color="...">', 'kolor tekstu, do </font>'),
     ('<div>...</div>', 'blok w nowym wierszu'), ('<center>...</center>', 'to samo co div, bez środkowania'),
     ('<pre>...</pre>', 'zostają wszystkie spacje i entery'), ('<hr>', 'linia przez cały ekran'), ('<petscii%xx%xx>', 'znaki i kolory PETSCII')]) + '''
 <h2>Listy i tabele</h2>
@@ -407,7 +421,7 @@ strona('html-cwiczenia.html', '''
 ''' + kod(PRZYKLAD) + '''
 <h2>Zadania</h2>
 <p><b>1. Wizytówka.</b> Zrób stronę z tytułem, nagłówkiem i dwoma akapitami o sobie.</p>
-<p><b>2. Lista.</b> Dodaj listę pięciu ulubionych gier. Najlepszą wyróżnij znacznikiem b.</p>
+<p><b>2. Lista.</b> Dodaj listę pięciu ulubionych gier. Najlepszą wyróżnij znacznikiem strong.</p>
 <p><b>3. Dwie strony.</b> Zrób drugi plik i połącz oba odsyłaczami, tak żeby dało się wrócić.</p>
 <p><b>4. Tabela.</b> Pokaż plan lekcji na jeden dzień: raz znacznikiem table, a raz znacznikiem pre. Porównaj wynik.</p>
 <p><b>5. Kolory.</b> Ustaw jasne tło strony i dobierz kolor tekstu tak, żeby dobrze się go czytało.</p>

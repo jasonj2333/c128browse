@@ -514,6 +514,9 @@ ktekst  .byte ?
 klink   .byte ?
 knagl   .byte ?
 kbaz    .byte ?                 ; do tego koloru wraca </b>, </a> i </h1>
+nagl    .byte ?                 ; otwarty naglowek: 1-6, 0 = nie ma
+hbaz    .byte ?                 ; kbaz sprzed naglowka
+nagdl   .byte ?                 ; najdluzszy wiersz h2
 klnk    .byte ?                 ; kolor otwartego odsylacza
 akol    .fill 4                 ; z atrybutow znacznika: color, bgcolor, text, link; $ff = nie ma
 kolnaz  .fill 16

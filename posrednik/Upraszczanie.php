@@ -110,7 +110,7 @@ final class Upraszczanie
             }
         }
         if (! $this->jestH1 && $this->tytul !== '' && $this->bloki !== []) {
-            array_unshift($this->bloki, ['h' => '<h2>' . self::html($this->tytul) . '</h2>', 'w' => 3, 'o' => 0, 'b' => 0, 'li' => false]);
+            array_unshift($this->bloki, ['h' => '<h1>' . self::html($this->tytul) . '</h1>', 'w' => 3, 'o' => 0, 'b' => 0, 'li' => false]);
         }
     }
 
@@ -578,7 +578,10 @@ final class Upraszczanie
             $this->jestH1 = true;
         }
         $this->znakow += $dl;
-        $this->dodaj("<h2>$h</h2>", intdiv($dl, 74) + 3, $ods, $baj);
+        if ($z > 'h3') {
+            $h = str_replace('<b>', '', $h);    // żółty kolor po odsyłaczu pasuje tylko do h1-h3
+        }
+        $this->dodaj("<$z>$h</$z>", intdiv($dl, 74) + 3, $ods, $baj);
     }
 
     private function tabela(DOMElement $t): void

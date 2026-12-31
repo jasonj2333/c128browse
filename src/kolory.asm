@@ -38,6 +38,10 @@ kol_zwykly
 dom_tekst .byte 15,15,15,15,15, 0,15, 0,15, 0,15, 0,15, 0, 0, 0
 dom_link  .byte  7, 7, 7, 7, 7, 2, 2, 2, 7, 2, 7, 2, 7, 2, 2, 2
 dom_nagl  .byte 13,13,13,13,13, 8,13, 8,13,15,13,15,13, 8, 8, 8
+dom_strong .byte 9,11, 9, 0, 0,10, 0,10,11,13, 0, 8, 0,10,10,10
+dom_h4    .byte  5, 5, 5, 5, 2,12, 8,12, 5, 7, 5,13, 5,12,10,12
+dom_h5    .byte 11,14,11, 0, 0, 1, 0, 1,14, 8,14,10, 2, 1, 1, 1
+dom_h6    .byte 14, 0,14, 2,15, 3,15, 3, 0, 1, 0, 1,14, 3,12, 3
 
 ; A = kolor szarych dodatkow (kropki list, kreski); na innym tle niz czarne: kolor tekstu
 kol_szary
