@@ -253,11 +253,20 @@ pokaz_cel
 
 ; --- wpisywanie adresu ------------------------------------------------------
 edytuj_adres
+        lda #0
+        sta edszuk
         jsr adres_na_nowy
 edrys   jsr pas_czysc
         lda #'>'
         sta pas
-        ldx #0                  ; dlugosc
+        ldy #2                  ; tu zacznie sie tekst
+        lda edszuk
+        beq +
+        ldx #0
+        #dop t_szukaj
+        txa
+        tay
++       ldx #0                  ; dlugosc
 -       lda nowy,x
         beq +
         inx
@@ -269,10 +278,9 @@ edrys   jsr pas_czysc
         bcs +
         lda #0
 +       tax
-        ldy #2
 -       lda nowy,x
         beq +
-        jsr ascii_ekr
+        jsr edekr
         sta pas,y
         inx
         iny
@@ -298,17 +306,37 @@ edklaw  jsr wolno
         beq edzero
         cmp #20
         beq edkas
-        jsr na_ascii
+        cmp #$20                ; spacja tylko w hasle do wyszukania
+        bne +
+        lda edszuk
+        beq edklaw
+        lda #$20
+        bne edznak
++       ldy edszuk
+        beq +
+        ldy #8                  ; C= i litera: polska litera w kodzie ISO 8859-2
+-       cmp polklaw,y
+        beq edpol
+        dey
+        bpl -
++       jsr na_ascii
         bcs edklaw
-        cpx #240
+edznak  ldy edszuk
+        beq +
+        cpx #SZUKMAX
+        bcs edklaw
++       cpx #240
         bcs edklaw
         sta nowy,x
         lda #0
         sta nowy+1,x
         jmp edrys
+edpol   lda poliso,y
+        bne edznak
 edkas   txa
-        beq edklaw
-        lda #0
+        bne +
+        jmp edklaw
++       lda #0
         sta nowy-1,x
         jmp edrys
 edzero  lda #0
@@ -317,8 +345,102 @@ edzero  lda #0
 edkon   jmp stan
 edok    txa
         beq edkon
+        lda edszuk
+        bne szukok
         jsr popraw_adres        ; dopisuje http:// i /
         jmp otworz_nowy
+
+; --- wyszukiwanie: strone z wynikami przygotowuje posrednik (zapytanie ?s,haslo) ----
+SZUKMAX = 40                    ; w najgorszym razie (same %XX) adres nadal sie zmiesci
+szukaj  lda #1
+        sta edszuk
+        lda #0
+        sta nowy
+        jmp edrys
+
+szukok  sta rek,x               ; X = dlugosc
+        dex
+-       lda nowy,x
+        sta rek,x
+        dex
+        bpl -
+        ldy #0
+-       lda t_posred,y
+        sta nowy,y
+        iny
+        cpy #POSDL
+        bne -
+        lda #'s'
+        sta nowy,y
+        iny
+        lda #','
+        sta nowy,y
+        iny
+        ldx #0
+szuk1   cpx eddl
+        beq szukkon
+        lda rek,x
+        inx
+        cmp #' '                ; spacja jako +, litery i cyfry bez zmian, reszta jako %XX
+        bne +
+        lda #'+'
+        bne szukzn
++       cmp #'0'
+        bcc szukhex
+        cmp #'9'+1
+        bcc szukzn
+        cmp #'A'
+        bcc szukhex
+        cmp #'Z'+1
+        bcc szukzn
+        cmp #'a'
+        bcc szukhex
+        cmp #'z'+1
+        bcc szukzn
+szukhex pha
+        lda #'%'
+        sta nowy,y
+        iny
+        pla
+        pha
+        lsr a
+        lsr a
+        lsr a
+        lsr a
+        jsr szukcyf
+        sta nowy,y
+        iny
+        pla
+        and #$0f
+        jsr szukcyf
+szukzn  sta nowy,y
+        iny
+        bne szuk1
+szukkon lda #0
+        sta nowy,y
+        jmp otworz_nowy
+szukcyf cmp #10
+        bcc +
+        adc #6                  ; C=1, wiec w sumie 7
++       adc #'0'
+        rts
+
+; znak wpisywanego tekstu -> kod ekranowy; zachowuje X i Y
+edekr   cmp #$80
+        bcs +
+        jmp ascii_ekr
++       stx tmp
+        ldx #8
+-       cmp poliso,x
+        beq +
+        dex
+        bne -
++       txa
+        ora #$80                ; znaki 128-136 to po kolei polskie litery
+        ldx tmp
+        rts
+polklaw .byte $b0, $bc, $b1, $b6, $aa, $b9, $ae, $bd, $ad       ; C= i A C E L N O S X Z
+poliso  .byte $b1, $e6, $ea, $b3, $f1, $f3, $b6, $bc, $bf
 
 adres_na_nowy
         ldx #0

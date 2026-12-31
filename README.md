@@ -44,10 +44,11 @@ Dyskietki nie ma w plikach repozytorium. Zbudujesz ją według opisu w części 
 | RETURN | otwórz zaznaczony odsyłacz |
 | numer i RETURN | otwórz odsyłacz o tym numerze |
 | L | pokaż albo ukryj numery odsyłaczy |
+| S | szukaj w Wikipedii |
 | D | dodaj stronę do zakładek |
 | Z | lista zakładek |
 | K | usuń zakładkę zaznaczoną na liście |
-| B, DEL, ← | wstecz (12 ostatnich adresów) |
+| B, DEL, ← | wstecz (32 ostatnie adresy) |
 | U | wpisz adres |
 | H, R | strona startowa, odśwież |
 | N, P | następna, poprzednia część długiej strony |
@@ -66,7 +67,7 @@ Dyskietki nie ma w plikach repozytorium. Zbudujesz ją według opisu w części 
 - Jedna część strony ma 320 wierszy. Klawisz N pobiera stronę od nowa i pokazuje następne.
 
 
-Nie ma jeszcze formularzy, pobierania plików ani obrazków (zamiast nich widać opis z `alt`). JavaScript nie działa.
+Nie ma jeszcze formularzy na stronach, pobierania plików ani obrazków (zamiast nich widać opis z `alt`). JavaScript nie działa.
 
 ## Karta sieciowa
 
@@ -76,6 +77,15 @@ Nazwa używanej karty (`U2+` albo `WiC64`) jest na końcu dolnego paska.
 
 WiC64 z firmware starszym niż 2.1.1 nie informuje, że serwer zamknął połączenie, więc każda strona kończy się wczytywać 3 sekundy później.
 Strony HTTPS także przez WiC64 otwiera pośrednik, bo to on upraszcza je dla C128.
+
+## Wyszukiwanie
+
+Klawisz S pozwala wpisać hasło (do 40 znaków), a lista wyników otwiera się jak zwykła strona: numer i RETURN wybiera artykuł.
+Szuka pośrednik w polskiej Wikipedii, po 10 wyników na stronie. Na dole jest odsyłacz do tego samego hasła w angielskiej.
+Wikipedia sama poprawia część literówek.
+
+Polskie litery wpisuje się klawiszem C= z literą: C= i A to ą, C= i Z to ż, a C= i X to ź.
+Bez nich wyniki bywają gorsze.
 
 ## Zakładki
 
@@ -107,6 +117,7 @@ Dla innych osób ustaw osobne hasło `goscie` z limitem pobrań (domyślnie 60 n
 ### Działanie
 
 - Adres `...posrednik/?adres` otwiera dowolną stronę.
+- Adres `...posrednik/?s,hasło` szuka w Wikipedii (`?s2,` druga strona wyników, `?sen,` po angielsku).
 - Długie strony są podzielone na części. Odsyłacz do następnej jest na dole, razem z odsyłaczem do całej strony z menu.
 - Strona jest pamiętana 10 minut, więc następna część otwiera się od razu.
 - Strony z `<petscii...>` i adresy z listy `bezposrednio` w ustawieniach nie są upraszczane.
@@ -118,6 +129,7 @@ Dla innych osób ustaw osobne hasło `goscie` z limitem pobrań (domyślnie 60 n
 | `index.php` | adresy, dostęp, pamięć podręczna, odpowiedź |
 | `Pobieranie.php` | pobieranie strony, limity czasu i rozmiaru |
 | `Upraszczanie.php` | zamiana strony na znaczniki przeglądarki, podział na części |
+| `Wyszukiwanie.php` | szukanie w Wikipedii, strona z wynikami |
 | `Adres.php`, `Znaki.php` | adresy względne, kodowanie i obce alfabety |
 | `ustawienia.przyklad.php` | klucz, polecane strony, wyjątki |
 
@@ -146,12 +158,13 @@ Pliki `ustawienia.php`, `buduj-lokalne.php` i dyskietki są w `.gitignore`, bo m
 | `adres.asm` | składanie adresów względnych |
 | `html.asm` | znaczniki, UTF-8, PETSCII, łamanie wierszy |
 | `ekran.asm` | VDC, paski, pomoc |
-| `nawigacja.asm` | przewijanie, odsyłacze, wpisywanie adresu |
+| `nawigacja.asm` | przewijanie, odsyłacze, wpisywanie adresu i hasła do wyszukania |
+| `bank1.asm` | drugi bank pamięci 64 KB: zakładki i historia |
 | `zakladki.asm` | zakładki, zapis na dyskietce, numery odsyłaczy |
 | `teksty.asm`, `znaki.asm`, `kodowanie.asm` | napisy, tablice i kształty znaków |
 
 Obrazek na ekran 40 kolumn (`src/ekran40.bin`: bitmapa hires 8000 bajtów, od 8192 kolory) robi `narzedzia-testowe/ekran40.py`.
-W programie leży pod `$5400`, gdzie po starcie są bufory, a `ekran40` kopiuje go pod ROM (`$c000`, `$e000`).
+W programie leży za kodem, gdzie po starcie są bufory, a `ekran40` kopiuje go pod ROM (`$c000`, `$e000`).
 
 ## Własne strony dla C128
 

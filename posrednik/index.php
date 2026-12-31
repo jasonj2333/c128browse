@@ -10,9 +10,11 @@ declare(strict_types=1);
  *          ?3,serwer.pl/                   trzecia część długiej strony
  *          ?!,serwer.pl/                   cała strona, razem z menu i stopką
  *          ?=1a2b3c4d5e                    zapamiętany długi adres
+ *          ?s,commodore+128                szukanie w Wikipedii (?s2, druga strona wyników, ?sen, po angielsku)
  */
 require __DIR__ . '/Pobieranie.php';
 require __DIR__ . '/Upraszczanie.php';
+require __DIR__ . '/Wyszukiwanie.php';
 
 const WERSJA = '2';
 const NAJDLUZSZY = 200;     // dłuższy adres nie zmieści się w zakładkach na C128
@@ -91,6 +93,19 @@ $policz = function (string $licznik, int $limit) use ($katalog): bool {
     return $wolne;
 };
 
+/** Dolicza gościowi jedno pobranie z internetu; po przekroczeniu limitu kończy pracę komunikatem. */
+$liczGoscia = function () use ($gosc, $goscie, $ip, $policz): void {
+    if (! $gosc) {
+        return;
+    }
+    if (! $policz('g' . date('YmdH') . '-' . substr(hash('sha256', $ip), 0, 16), $goscie['na_godzine'])) {
+        komunikat("Limit $goscie[na_godzine] stron na godzinę został wykorzystany. Spróbuj później.", 429);
+    }
+    if (! $policz('d' . date('Ymd'), $goscie['na_dzien'])) {
+        komunikat('Dzienny limit wszystkich gości został wykorzystany. Spróbuj jutro.', 429);
+    }
+};
+
 // --- odsyłacze na stronach prowadzą z powrotem do pośrednika ---
 $moj = 'http://' . ($_SERVER['HTTP_HOST'] ?? '') . strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
 
@@ -140,12 +155,43 @@ if (preg_match('~^(\d{0,3})(!?),(.*)$~s', $zapytanie, $c)) {
     $cala = $c[2] === '!';
     $zapytanie = $c[3];
 }
+if (preg_match('~^s(en)?(\d{0,2}),(.*)$~s', $zapytanie, $c)) {
+    $haslo = Wyszukiwanie::haslo($c[3]);
+    if ($haslo === '') {
+        komunikat('Nie podano, czego szukać. Naciśnij S i wpisz hasło.', 400);
+    }
+    $jezyk = $c[1] ?: 'pl';
+    $nr = max(1, (int) $c[2]);
+    $plik = "$katalog/" . hash('sha256', WERSJA . "s $jezyk $nr $haslo") . '.json';
+    $wyniki = is_file($plik) && filemtime($plik) > time() - $ust['pamiec'] ? json_decode((string) file_get_contents($plik), true) : null;
+    if (! is_array($wyniki)) {
+        $liczGoscia();
+        $start = microtime(true);
+        for ($proba = 1; ; $proba++) {
+            try {
+                $p = (new Pobieranie())->pobierz(Wyszukiwanie::adres($haslo, $jezyk, $nr));
+            } catch (BladPobierania $e) {
+                komunikat($e->getMessage(), 502);
+            }
+            $wyniki = $p['kod'] === 200 ? Wyszukiwanie::odczytaj($p['tresc']) : null;
+            if ($wyniki !== null) {
+                break;
+            }
+            if ($proba === 2 || microtime(true) > $start + 3) {     // C128 nie czeka dłużej niż 17 s
+                komunikat("Wikipedia nie podała wyników (kod $p[kod]). Spróbuj za chwilę: klawisz R.", 502);
+            }
+            sleep(1);
+        }
+        file_put_contents($plik, json_encode($wyniki, JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE), LOCK_EX);
+    }
+    wyslij(Znaki::dopasuj("Szukaj: $haslo"), Wyszukiwanie::html($wyniki, $haslo, $jezyk, $nr, $odsylacz));
+}
 if ($zapytanie === '') {
     $h = '<h2>Pośrednik C128</h2><p>Otwiera zwykłe strony internetowe, także HTTPS, i upraszcza je dla C128.</p><p><b>Na początek</b></p><ul>';
     foreach ($ust['polecane'] as $adres => $opis) {
         $h .= '<li><a href="' . strtr($odsylacz(Adres::popraw($adres)), ['&' => '&amp;']) . '">' . Upraszczanie::html($opis) . '</a>';
     }
-    wyslij('Pośrednik C128', $h . '</ul><p><b>Inna strona</b></p><p>Naciśnij U i dopisz jej adres po znaku zapytania, np.:</p><p>'
+    wyslij('Pośrednik C128', $h . '</ul><p><b>Wikipedia</b></p><p>Naciśnij S i wpisz, czego szukasz.</p><p><b>Inna strona</b></p><p>Naciśnij U i dopisz jej adres po znaku zapytania, np.:</p><p>'
         . Upraszczanie::html(strlen($moj) < 100 ? $moj : '...') . '?pl.wikipedia.org</p>');
 }
 if ($zapytanie[0] === '=') {
@@ -173,14 +219,7 @@ if (is_file($plik)) {
     }
 }
 if (! is_array($strona)) {
-    if ($gosc) {    // strony z pamięci nic nie kosztują, więc liczymy tylko prawdziwe pobrania
-        if (! $policz('g' . date('YmdH') . '-' . substr(hash('sha256', $ip), 0, 16), $goscie['na_godzine'])) {
-            komunikat("Limit $goscie[na_godzine] stron na godzinę został wykorzystany. Spróbuj później.", 429);
-        }
-        if (! $policz('d' . date('Ymd'), $goscie['na_dzien'])) {
-            komunikat('Dzienny limit wszystkich gości został wykorzystany. Spróbuj jutro.', 429);
-        }
-    }
+    $liczGoscia();    // strony z pamięci nic nie kosztują, więc liczymy tylko prawdziwe pobrania
     try {
         $p = (new Pobieranie())->pobierz($adres);
         $blad = $p['kod'] >= 400 && $p['kod'] !== 404;

@@ -8,15 +8,10 @@
 
 ; --- pamiec -------------------------------------------------------------
 ; $1c01  program
-; $5400  zakladki: 16 rekordow po 256 bajtow
-; $6400  zmienne i bufory
-; $7400  historia: 12 adresow po 256 bajtow
+; $7000  zmienne i bufory
 ; $8000  adresy odsylaczy z pokazanej czesci strony
-ZAKL    = $5400
-ZAKLILE = 16
-DANE    = $6400
-HIST    = $7400
-HISTILE = 12
+; Zakladki i historia sa w drugim banku pamieci (bank1.asm).
+DANE    = $7000
 ODNPULA    = $8000
 PULAKON = $bf                   ; od tej strony pamieci pula jest pelna
 
@@ -72,6 +67,9 @@ CLRCHN  = $ffcc
 CHRIN   = $ffcf
 CHROUT  = $ffd2
 CLALL   = $ffe7
+INDFET  = $ff74                 ; czytanie i zapis w innym banku pamieci
+INDSTA  = $ff77
+INDSTAW = $02b9
 MMU     = $ff00
 VDCA    = $d600
 VDCD    = $d601
@@ -183,8 +181,8 @@ klawisze
         .byte 32, $85, $88, 19, 147
         .byte $55, $52, $42, 20, $5f
         .byte $48, $4e, $50, $46, $58, $57
-        .byte 132, $3f, $4c, $5a, $44, $4b, 0
-akcjelista = [w_dol, w_gore, nast_odn, poprz_odn, otworz_odn, str_dol, str_gore, str_dol, na_poczatek, na_koniec, edytuj_adres, odswiez_r, wstecz, wstecz, wstecz, strona_startowa, nast_czesc, poprz_czesc, zmien_szer, wyjscie, zmien_karte, pomoc, pomoc, zmien_num, zakl_lista, zakl_dodaj, zakl_usun]
+        .byte 132, $3f, $4c, $5a, $44, $4b, $53, 0
+akcjelista = [w_dol, w_gore, nast_odn, poprz_odn, otworz_odn, str_dol, str_gore, str_dol, na_poczatek, na_koniec, edytuj_adres, odswiez_r, wstecz, wstecz, wstecz, strona_startowa, nast_czesc, poprz_czesc, zmien_szer, wyjscie, zmien_karte, pomoc, pomoc, zmien_num, zakl_lista, zakl_dodaj, zakl_usun, szukaj]
 akcjel  .byte <akcjelista
 akcjeh  .byte >akcjelista
 fkody   .byte $85, $89, $86, $8a, $87, $8b, $88, $8c
@@ -255,41 +253,28 @@ wstecz  lda histn
         #kom t_poczatek, SZARY
         rts
 +       dec histn
-        jsr histadr
-        ldy #0
--       lda (zr),y
-        sta adres,y
-        beq odswiez
-        iny
-        bne -
+        jsr histstr
+        jsr b1czyt
+        jmp odswiez
 
 do_historii
         lda histn
         cmp #HISTILE
         bcc +
-        ldx #0                  ; pelna: najstarszy adres wypada
--       .for st = 0, st < HISTILE-1, st = st+1
-        lda HIST+(st+1)*256,x
-        sta HIST+st*256,x
-        .next
-        inx
-        bne -
+        inc histp               ; pelna: najstarszy adres wypada
         dec histn
-+       jsr histadr
-        ldy #0
--       lda adres,y
-        sta (zr),y
-        beq +
-        iny
-        bne -
-+       inc histn
++       jsr histstr
+        jsr b1pisz
+        inc histn
         rts
-histadr lda histn
+; miejsce nr histn: A = strona w banku 1, X = strona bufora "adres"
+histstr lda histp               ; historia zawija sie jak kolejka
         clc
-        adc #>HIST
-        sta zr+1
-        lda #0
-        sta zr
+        adc histn
+        and #HISTILE-1
+        clc
+        adc #B1HIST
+        ldx #>adres
         rts
 
 nast_czesc
@@ -423,13 +408,14 @@ przez_posred
         .include "wic64.asm"
         .include "adres.asm"
         .include "html.asm"
+        .include "bank1.asm"
         .include "zakladki.asm"
         .include "teksty.asm"
 koniec
-        .cerror * > ZAKL, "program zachodzi na zakladki"
+        .cerror * > DANE, "program zachodzi na zmienne"
 
-; Obrazek startowy. Lezy tam, gdzie pozniej beda bufory, wiec nie zabiera pamieci.
-        * = ZAKL
+; Obrazek startowy. Znika po skopiowaniu, wiec moze lezec tam, gdzie pozniej beda bufory.
+        .align 256
 OBRAZ   .binary "ekran40.bin"
 
 ; --- zmienne ----------------------------------------------------------------
@@ -437,6 +423,7 @@ OBRAZ   .binary "ekran40.bin"
 adres   .fill 256               ; adres pokazanej strony
 nowy    .fill 256
 href    .fill 256
+rek     .fill 256               ; rekord zakladki z banku 1; takze wpisane haslo
 uhost   .fill 128
 alt     .fill 48
 nazwa   .fill 16
@@ -496,7 +483,8 @@ pomin   .word ?                 ; ile wierszy pominac (poprzednie czesci)
 czn     .byte ?
 jestdalej .byte ?
 pelne   .byte ?
-histn   .byte ?
+histn   .byte ?                 ; ile adresow w historii i gdzie najstarszy
+histp   .byte ?
 wyb     .byte ?                 ; wybrany odsylacz
 odn     .byte ?
 segn    .byte ?
@@ -519,6 +507,7 @@ dotyt   .byte ?
 tytn    .byte ?
 przes   .byte ?
 eddl    .byte ?
+edszuk  .byte ?                 ; 1 = wpisywane jest haslo do wyszukania
 w1      .byte ?
 w2      .byte ?
 w3      .byte ?
@@ -538,4 +527,5 @@ zakly   .byte ?
 zakld   .byte ?
 DANEKON
         .endv
-        .cerror DANEKON > HIST, "zmienne zachodza na historie"
+        .cerror DANEKON > ODNPULA, "zmienne zachodza na adresy odsylaczy"
+        .cerror (<adres) + (<nowy) + (<href) + (<rek) != 0, "bufory musza zaczynac sie od pelnej strony"

@@ -33,7 +33,7 @@ t_wiersz    .text "Wiersz ", $ff
 t_czesc     .text "  część ", $ff
 t_dalej     .text " (N: dalej)", $ff
 t_kod       .text "  kod ", $ff
-t_klaw      .text "U adres Z zakładki B wstecz ? pomoc", $ff
+t_klaw      .text "U adres S szukaj Z zakładki ? pomoc", $ff
 t_klawisz   .text "Naciśnij klawisz, żeby wrócić do strony.", $ff
 t_punkt     .text " * ", $ff
 t_pomoc
@@ -49,18 +49,19 @@ t_pomoc
         .text "B, DEL albo strzałka       wstecz", $ff
         .byte $ff
         .text "U                          wpisz adres (CLR kasuje, ESC rezygnuje)", $ff
+        .text "S                          szukaj w Wikipedii (ą ć: C= i litera, ź: C= i X)", $ff
         .text "H, R                       strona startowa, pobierz ponownie", $ff
         .text "STOP                       przerwij pobieranie", $ff
         .text "D                          dodaj stronę do zakładek (zapis na dyskietce)", $ff
-        .text "Z                          lista zakładek", $ff
-        .text "K                          usuń zakładkę zaznaczoną na liście", $ff
+        .text "Z, K                       lista zakładek, usuń zaznaczoną na liście", $ff
         .text "L                          pokaż albo ukryj numery odsyłaczy", $ff
         .text "F                          szerokość strony: 80 albo 40 kolumn", $ff
         .text "N, P                       następna, poprzednia część długiej strony", $ff
         .text "W                          karta sieciowa: Ultimate albo WiC64", $ff
         .text "X                          koniec (reset C128)", $ff
-        .text "Strony https:// otwiera pośrednik, czyli skrypt na serwerze.", $ff
+        .text "Strony https:// i wyszukiwanie obsługuje pośrednik na serwerze.", $ff
 t_nr        .text "Odsyłacz numer: ", $ff
+t_szukaj    .text "Szukaj w Wikipedii: ", $ff
 t_nropis    .text "RETURN otwiera, DEL kasuje, ESC rezygnuje", $ff
 t_nrzly     .text "W tej części strony nie ma odsyłacza o tym numerze.", $ff
 t_ztytul    .text "Zakładki", $ff

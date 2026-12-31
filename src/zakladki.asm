@@ -1,5 +1,5 @@
 ; --- zakladki ----------------------------------------------------------------------
-; Rekord w pamieci (256 bajtow): 0 = tytul (kody ekranowe), 48 = adres; oba zakonczone zerem.
+; Rekordy sa w banku 1, a uzywany w buforze rek (256 bajtow): 0 = tytul (kody ekranowe), 48 = adres; oba zakonczone zerem.
 ; Plik SEQ "ZAKLADKI": bajt wersji (2 = to samo co 1 i wybrana karta WiC64), potem na przemian tytuly i adresy, kazdy zakonczony zerem.
 ; Lista jest zwykla strona o adresie zaczynajacym sie od "!", wiec dzialaja na niej
 ; odsylacze, ich numery i historia.
@@ -58,21 +58,17 @@ pokaz_zakl
         jsr pisz
         jmp pokzk
 pokz1   jsr zli
+        ldx zakli
         jsr zaklrek
-        ldy #ZADR
         ldx #0
--       lda (zr),y
+-       lda rek+ZADR,x
         sta href,x
         beq +
-        iny
         inx
         bne -
 +       jsr za
-        lda #0
-        ldx zakli
-        jsr zaklrekx
-        lda zr
-        ldy zr+1
+        lda #<rek
+        ldy #>rek
         jsr pisz
         jsr zak
         inc zakli
@@ -108,15 +104,16 @@ pisz1   lda $ffff,y
         bne pisz1
 piszk   rts
 
-; zr = rekord nr zakli (albo X)
-zaklrek ldx zakli
-zaklrekx
-        txa
+; rekord nr X z banku 1 do bufora rek
+zaklrek jsr zakstr
+        jmp b1czyt
+; bufor rek do rekordu nr X
+zaklzap jsr zakstr
+        jmp b1pisz
+zakstr  txa
         clc
-        adc #>ZAKL
-        sta zr+1
-        lda #0
-        sta zr
+        adc #B1ZAKL
+        ldx #>rek
         rts
 
 ; klawisz D: dopisuje pokazana strone
@@ -133,15 +130,14 @@ zakl_dodaj
 zakd1   lda zakli
         cmp zakln
         beq zakd2
+        tax
         jsr zaklrek
-        ldy #ZADR
         ldx #0
--       lda (zr),y
+-       lda rek+ZADR,x
         cmp adres,x
         bne +
         cmp #0
         beq zakjest
-        iny
         inx
         bne -
 +       inc zakli
@@ -161,20 +157,17 @@ zakd2   cmp #ZAKLILE
         bcc +
         #kom t_zdlugi, CZERW
         rts
-+       jsr zaklrek
-        ldy #ZADR
-        ldx #0
++       ldx #0
 -       lda adres,x
-        sta (zr),y
+        sta rek+ZADR,x
         beq +
         inx
-        iny
         bne -
 +       ldy #0
         lda tytul
         beq zakbezt
 -       lda tytul,y
-        sta (zr),y
+        sta rek,y
         beq zakd3
         iny
         bne -
@@ -182,14 +175,16 @@ zakbezt ldx #7                  ; strona bez tytulu: adres bez http://
 -       lda adres,x
         beq +
         jsr ascii_ekr
-        sta (zr),y
+        sta rek,y
         inx
         iny
         cpy #46
         bne -
 +       lda #0
-        sta (zr),y
-zakd3   inc zakln
+        sta rek,y
+zakd3   ldx zakln
+        jsr zaklzap
+        inc zakln
         jsr zakl_zapisz
         bcs +
         #kom t_zdodano, ZIELONY
@@ -216,16 +211,10 @@ zakl_usun
 zaku1   cpx zakln
         bcs zaku2
         stx zakli
-        jsr zaklrekx
-        lda zr+1
-        sta cel+1
-        dec cel+1
-        ldy #0
-        sty cel
--       lda (zr),y
-        sta (cel),y
-        iny
-        bne -
+        jsr zaklrek
+        ldx zakli
+        dex
+        jsr zaklzap
         ldx zakli
         inx
         bne zaku1
@@ -291,13 +280,14 @@ zakw1   jsr READST              ; po ostatnim bajcie pliku
         lda zakln
         cmp #ZAKLILE
         bcs zakwok
-        sta zakli
         lda #0
         ldx #ZADR-1
         jsr czytpole
         lda #ZADR
         ldx #255
         jsr czytpole
+        ldx zakln
+        jsr zaklzap
         inc zakln
         bne zakw1
 zakwok  jsr dysk_zamknij
@@ -315,7 +305,7 @@ zakwbl  jsr dysk_zamknij
         #kom t_zniewcz, CZERW
         jmp dysk_kod
 
-; czyta tekst do zera; A = miejsce w rekordzie, X = ostatni bajt pola (nadmiar przepada)
+; czyta tekst do zera; A = miejsce w buforze rek, X = ostatni bajt pola (nadmiar przepada)
 czytpole
         sta zakly
         stx w1
@@ -324,19 +314,15 @@ czytpole
         jsr CHRIN
         cmp #0
         beq +
-        pha
-        jsr zaklrek
-        pla
         ldy zakly
         cpy w1
         bcs -
-        sta (zr),y
+        sta rek,y
         inc zakly
         bne -
-+       jsr zaklrek
-        ldy zakly
++       ldy zakly
         lda #0
-        sta (zr),y
+        sta rek,y
         rts
 
 ; Najpierw powstaje nowy plik, a dopiero potem znika stary. C=1: blad, juz pokazany
@@ -365,6 +351,8 @@ zakl_zapisz_k                   ; komunikat pokazal juz wywolujacy
 zakz1   lda zakli
         cmp zakln
         beq zakz2
+        tax
+        jsr zaklrek
         lda #0
         jsr piszpole
         lda #ZADR
@@ -434,9 +422,8 @@ dyskk1  ldx #CZERW
 
 piszpole
         sta zakly
--       jsr zaklrek
-        ldy zakly
-        lda (zr),y
+-       ldy zakly
+        lda rek,y
         pha
         jsr CHROUT
         inc zakly

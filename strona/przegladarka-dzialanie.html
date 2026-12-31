@@ -21,6 +21,8 @@
 <h2>Gdzie mieści się strona</h2>
 <p>Gotowa strona leży w pamięci układu VDC. Dlatego potrzebne są 64 KB, a przewijanie nie wymaga ponownego pobierania.</p>
 <p>W pamięci mieści się 320 wierszy. Jeśli strona jest dłuższa, klawisz <b>N</b> pobiera ją jeszcze raz i pokazuje następną część.</p>
+<h2>Dwa banki pamięci</h2>
+<p>C128 ma dwa banki pamięci po 64 KB. W pierwszym pracuje program, a w drugim leżą zakładki i historia odwiedzonych stron.</p>
 <h2>Dwie karty, jeden program</h2>
 <p>Program prosi kartę o połączenie TCP i sam wysyła zapytanie HTTP. Potem czyta stronę bajt po bajcie.</p>
 <p>Do Ultimate zwraca się przez Command Interface, czyli kilka adresów w pamięci. Z WiC64 wymienia dane przez user port, po całym bajcie naraz. Reszta programu jest wspólna.</p>
@@ -28,6 +30,7 @@
 <p>C128 nie ma polskich liter, więc program rysuje własne kształty znaków i wpisuje je do pamięci VDC.</p>
 <h2>Strony https</h2>
 <p>Adres https oznacza szyfrowane połączenie. Program go nie obsługuje, a zwykłe strony są dla C128 za duże. Dlatego pobiera je i upraszcza pośrednik, czyli skrypt PHP na serwerze. Działa to tak samo z obiema kartami.</p>
+<p>Pośrednik pomaga też w wyszukiwaniu. Dostaje wpisane hasło, pyta Wikipedię i układa stronę z listą wyników.</p>
 <hr>
 <a href="index.html">Strona główna</a> &nbsp;<a href="przegladarka.html">Przeglądarka C128</a> &nbsp;<a href="testy.html">Strony testowe &gt;</a>
 </body>
