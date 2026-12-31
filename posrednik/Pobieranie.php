@@ -13,13 +13,17 @@ class Pobieranie
 {
     // C128 czeka na odpowiedź około 17 sekund, więc całość musi zmieścić się w krótszym czasie
     private const CZAS = 12;
-    private const NAJWIECEJ = 3_000_000;
     private const PRZEKIEROWANIA = 6;
     private const PORTY = [80, 443, 8080, 8443];
 
     // odpowiedzi, które bywają chwilowe: odmowa, za dużo zapytań, przeciążenie
     private const CHWILOWE = [403, 429, 502, 503, 504];
     private const PROBY = 3;
+
+    /** @param int $najwiecej limit bajtów; dłuższa treść jest ucinana */
+    public function __construct(private int $najwiecej = 3_000_000)
+    {
+    }
 
     /** @return array{adres: string, kod: int, typ: string, tresc: string} */
     public function pobierz(string $adres): array
@@ -50,7 +54,7 @@ class Pobieranie
                     $tresc .= $porcja;
 
                     // zwrócenie innej liczby przerywa pobieranie; to, co już jest, wystarczy
-                    return strlen($tresc) > self::NAJWIECEJ ? 0 : strlen($porcja);
+                    return strlen($tresc) > $this->najwiecej ? 0 : strlen($porcja);
                 },
             ]);
             $this->polaczenie($ch, $adres);
@@ -61,7 +65,7 @@ class Pobieranie
             curl_setopt($ch, CURLOPT_TIMEOUT_MS, $zostalo);
             curl_exec($ch);
             $blad = curl_errno($ch);
-            if ($blad !== 0 && strlen($tresc) <= self::NAJWIECEJ && ! ($blad === CURLE_OPERATION_TIMEDOUT && strlen($tresc) > 20000)) {
+            if ($blad !== 0 && strlen($tresc) <= $this->najwiecej && ! ($blad === CURLE_OPERATION_TIMEDOUT && strlen($tresc) > 20000)) {
                 throw new BladPobierania(self::opisz($blad));
             }
             $kod = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);

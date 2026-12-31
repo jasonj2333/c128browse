@@ -37,6 +37,8 @@ final class Upraszczanie
     private string $baza;
     /** @var Closure(string): string */
     private Closure $odsylacz;
+    /** @var (Closure(string): string)|null */
+    private ?Closure $obraz;
     private bool $cala;
 
     // składany właśnie kawałek tekstu
@@ -61,9 +63,13 @@ final class Upraszczanie
     private ?string $punkt = null;
     private int $znakow = 0;
 
-    /** @param Closure(string): string $odsylacz pełny adres => wartość href */
-    public function __construct(string $html, string $adres, Closure $odsylacz, bool $cala = false)
+    /**
+     * @param Closure(string): string $odsylacz pełny adres strony => wartość href
+     * @param (Closure(string): string)|null $obraz pełny adres obrazka => wartość href; null: sam opis obrazka
+     */
+    public function __construct(string $html, string $adres, Closure $odsylacz, bool $cala = false, ?Closure $obraz = null)
     {
+        $this->obraz = $obraz;
         $this->adres = $adres;
         $this->baza = $adres;
         $this->odsylacz = $odsylacz;
@@ -365,17 +371,73 @@ final class Upraszczanie
     private function obrazek(DOMElement $n): void
     {
         $alt = trim(preg_replace('~\s+~u', ' ', Znaki::dopasuj($n->getAttribute('alt'))) ?? '');
-        if (mb_strlen($alt) < 3 || preg_match('~\.(jpe?g|png|gif|webp|svg)$|^(image|logo|icon|obrazek|zdjęcie)$~iu', $alt)) {
-            return;
+        if (mb_strlen($alt) < 3 || preg_match('~\.(jpe?g|png|gif|webp|svg)$|^(image|logo|icon|obrazek|zdjęcie|ilustracja|grafika|photo)$~iu', $alt)) {
+            $alt = '';
         }
         if (mb_strlen($alt) > 100) {
             $alt = mb_substr($alt, 0, 97) . '...';
+        }
+        if ($this->wLinku === 0 && ($cel = $this->adresObrazka($n, $alt !== '')) !== null) {
+            $this->wstawObraz($cel, $alt);
+
+            return;
+        }
+        if ($alt === '') {
+            return;
         }
         if ($this->wLinku > 0) {
             $this->alt = $alt;      // przyda się tylko wtedy, gdy odsyłacz nie ma tekstu
         } else {
             $this->dopisz(" [$alt] ");
         }
+    }
+
+    /** Adres obrazka wart osobnego odsyłacza; null: ikona, ozdoba albo rodzaj, którego Obraz.php nie zamieni. */
+    private function adresObrazka(DOMElement $n, bool $opisany): ?string
+    {
+        if ($this->obraz === null) {
+            return null;
+        }
+        // po słowie data- strony chowają obrazki, które JavaScript wczytuje dopiero po przewinięciu
+        $src = $n->getAttribute('src');
+        if ($src === '' || str_starts_with($src, 'data:')) {
+            $src = $n->getAttribute('data-src') ?: $n->getAttribute('data-original') ?: $n->getAttribute('data-lazy-src');
+        }
+        // z kilku rozmiarów najmniejszy, który wypełni ekran C128
+        $naj = 0.0;
+        preg_match_all('~(\S+)\s+([\d.]+)([wx])\s*(?:,|$)~', $n->getAttribute('srcset') ?: $n->getAttribute('data-srcset'), $wersje, PREG_SET_ORDER);
+        foreach ($wersje as [, $a, $ile, $jedn]) {
+            $sz = (float) $ile * ($jedn === 'x' ? max(200, (int) $n->getAttribute('width')) : 1);
+            if ($naj === 0.0 || ($naj < 640 ? $sz > $naj : $sz >= 640 && $sz < $naj)) {
+                [$naj, $src] = [$sz, $a];
+            }
+        }
+        $cel = $src === '' ? null : Adres::rozwin($src, $this->baza);
+        $sciezka = strtolower((string) parse_url($cel ?? '', PHP_URL_PATH));
+        if ($cel === null || str_ends_with($sciezka, '.svg') || str_ends_with($sciezka, '.avif')) {
+            return null;
+        }
+        $szer = (int) $n->getAttribute('width');
+        $wys = (int) $n->getAttribute('height');
+        if (($szer > 0 && $szer < 90) || ($wys > 0 && $wys < 60)) {
+            return null;
+        }
+        // bez opisu i rozmiaru: zdjęcia tak, małe grafiki GIF i PNG raczej są ozdobami
+        return $opisany || $szer > 0 || $n->parentNode?->nodeName === 'figure' || preg_match('~\.(jpe?g|webp)$~', $sciezka) ? $cel : null;
+    }
+
+    private function wstawObraz(string $cel, string $alt): void
+    {
+        $href = ($this->obraz)($cel);
+        $opis = $alt === '' ? '[Obraz]' : "[Obraz: $alt]";
+        if ($this->dl > 0 && ! $this->spacja) {
+            $this->bufor .= ' ';
+        }
+        $this->bufor .= '<a href="' . strtr($href, ['&' => '&amp;', '"' => '%22']) . '">' . self::html($opis) . '</a>' . ($this->pogrub ? '<b>' : '') . ($this->pre ? '' : ' ');
+        $this->spacja = ! $this->pre;
+        $this->ods++;
+        $this->baj += strlen($href) + 1;
+        $this->dl += mb_strlen($opis) + 7;
     }
 
     private function pogrub(DOMElement $n): void
@@ -415,6 +477,25 @@ final class Upraszczanie
             $this->dzieci($n);
 
             return;
+        }
+        // miniatura prowadząca do samego obrazka albo do jego strony w Wikipedii: od razu pokazujemy obrazek
+        $img = $n->getElementsByTagName('img');
+        if ($this->obraz !== null && $img->length === 1 && trim($n->textContent) === '') {
+            $wiki = str_contains($n->getAttribute('class'), 'mw-file-description');
+            if ($wiki && $this->adresObrazka($img->item(0), true) === null) {
+                return;         // ikonka
+            }
+            if ($wiki || preg_match('~\.(jpe?g|png|gif|webp)$~i', $cel) && ! preg_match('~/wiki/~', $cel)) {
+                if (! $wiki) {
+                    $img->item(0)->setAttribute('src', $cel);
+                    $img->item(0)->removeAttribute('srcset');
+                    $img->item(0)->removeAttribute('width');
+                    $img->item(0)->removeAttribute('height');
+                }
+                $this->obrazek($img->item(0));
+
+                return;
+            }
         }
         if ($this->plasko === 0) {
             foreach (['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as $h) {  // karta z nagłówkiem: odsyłaczem staje się nagłówek

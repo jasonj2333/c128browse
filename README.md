@@ -67,7 +67,7 @@ Dyskietki nie ma w plikach repozytorium. Zbudujesz ją według opisu w części 
 - Jedna część strony ma 320 wierszy. Klawisz N pobiera stronę od nowa i pokazuje następne.
 
 
-Nie ma jeszcze formularzy na stronach, pobierania plików ani obrazków (zamiast nich widać opis z `alt`). JavaScript nie działa.
+Nie ma jeszcze formularzy na stronach ani pobierania plików. Obrazki otwierają się osobno, na pełnym ekranie. JavaScript nie działa.
 
 ## Karta sieciowa
 
@@ -87,6 +87,16 @@ Wikipedia sama poprawia część literówek.
 Polskie litery wpisuje się klawiszem C= z literą: C= i A to ą, C= i Z to ż, a C= i X to ź.
 Bez nich wyniki bywają gorsze.
 
+## Obrazki
+
+Na stronie widać odsyłacz, np. `[Obraz: opis]`. Po otwarciu obrazek zajmuje cały ekran 640x200, a dowolny klawisz wraca do strony.
+JPEG, PNG, GIF i WebP zamienia pośrednik. Wybiera dwa z 16 kolorów na każde pole 8x8 punktów, a pozostałe barwy udaje mieszaniną punktów.
+Zrzuty z gier i proste rysunki (do 40 kolorów, najwyżej 640x200 po odrzuceniu powiększenia i ramki) przenosi punkt w punkt, czystymi kolorami. Palety C64 rozpoznaje sam.
+Zrzuty najlepiej zapisywać jako PNG albo GIF, bo JPEG rozmywa kolory i trafia do zamiany dla zdjęć.
+Pliki SVG i AVIF nie działają (Wikipedia zamienia SVG na PNG sama).
+
+Format danych: `C128OBR1`, 2000 bajtów atrybutów VDC (starsze 4 bity to tło), 16000 bajtów bitmapy.
+
 ## Zakładki
 
 Najwyżej 16, w pliku SEQ `ZAKLADKI` na dyskietce, z której uruchomiono program. Dyskietka (plik D64) nie może być zabezpieczona przed zapisem.
@@ -103,7 +113,7 @@ Program przechodzi do niego sam, więc wystarczy nacisnąć U i wpisać np. `pl.
 
 ### Instalacja
 
-1. Wgraj folder `posrednik` na komputer lub serwer z PHP 8.1 lub nowszym, z rozszerzeniami curl, dom, mbstring, iconv i intl.
+1. Wgraj folder `posrednik` na komputer lub serwer z PHP 8.1 lub nowszym, z rozszerzeniami curl, dom, gd, mbstring, iconv i intl.
 2. Skopiuj `ustawienia.przyklad.php` jako `ustawienia.php`.
 3. Na serwerze w internecie wpisz w `ustawienia.php` własny `klucz` (hasło z liter i cyfr). Pusty klucz oznacza, że pośrednik odpowiada tylko komputerom z sieci lokalnej.
 4. Otwórz adres pośrednika w przeglądarce na PC: `http://serwer/posrednik/`, a z hasłem `http://serwer/posrednik/index.php/HASLO/`.
@@ -118,6 +128,7 @@ Dla innych osób ustaw osobne hasło `goscie` z limitem pobrań (domyślnie 60 n
 
 - Adres `...posrednik/?adres` otwiera dowolną stronę.
 - Adres `...posrednik/?s,hasło` szuka w Wikipedii (`?s2,` druga strona wyników, `?sen,` po angielsku).
+- Adres `...posrednik/?i,adres` zwraca obrazek w formacie dla układu VDC.
 - Długie strony są podzielone na części. Odsyłacz do następnej jest na dole, razem z odsyłaczem do całej strony z menu.
 - Strona jest pamiętana 10 minut, więc następna część otwiera się od razu.
 - Strony z `<petscii...>` i adresy z listy `bezposrednio` w ustawieniach nie są upraszczane.
@@ -130,6 +141,7 @@ Dla innych osób ustaw osobne hasło `goscie` z limitem pobrań (domyślnie 60 n
 | `Pobieranie.php` | pobieranie strony, limity czasu i rozmiaru |
 | `Upraszczanie.php` | zamiana strony na znaczniki przeglądarki, podział na części |
 | `Wyszukiwanie.php` | szukanie w Wikipedii, strona z wynikami |
+| `Obraz.php` | zamiana obrazka na dane dla VDC |
 | `Adres.php`, `Znaki.php` | adresy względne, kodowanie i obce alfabety |
 | `ustawienia.przyklad.php` | klucz, polecane strony, wyjątki |
 
@@ -159,7 +171,8 @@ Pliki `ustawienia.php`, `buduj-lokalne.php` i dyskietki są w `.gitignore`, bo m
 | `html.asm` | znaczniki, UTF-8, PETSCII, łamanie wierszy |
 | `ekran.asm` | VDC, paski, pomoc |
 | `nawigacja.asm` | przewijanie, odsyłacze, wpisywanie adresu i hasła do wyszukania |
-| `bank1.asm` | drugi bank pamięci 64 KB: zakładki i historia |
+| `obraz.asm` | obrazki na pełnym ekranie |
+| `bank1.asm` | drugi bank pamięci 64 KB: zakładki, historia i strona zasłonięta obrazkiem |
 | `zakladki.asm` | zakładki, zapis na dyskietce, numery odsyłaczy |
 | `teksty.asm`, `znaki.asm`, `kodowanie.asm` | napisy, tablice i kształty znaków |
 

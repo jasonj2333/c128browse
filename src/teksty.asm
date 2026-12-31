@@ -45,7 +45,7 @@ t_pomoc
         .byte $ff
         .text "Numer i RETURN             otwórz odsyłacz o tym numerze", $ff
         .text "Kursor w prawo, w lewo     zaznacz następny, poprzedni odsyłacz", $ff
-        .text "RETURN                     otwórz zaznaczony odsyłacz", $ff
+        .text "RETURN                     otwórz zaznaczony odsyłacz (z obrazka: wróć)", $ff
         .text "B, DEL albo strzałka       wstecz", $ff
         .byte $ff
         .text "U                          wpisz adres (CLR kasuje, ESC rezygnuje)", $ff
@@ -59,8 +59,13 @@ t_pomoc
         .text "N, P                       następna, poprzednia część długiej strony", $ff
         .text "W                          karta sieciowa: Ultimate albo WiC64", $ff
         .text "X                          koniec (reset C128)", $ff
-        .text "Strony https:// i wyszukiwanie obsługuje pośrednik na serwerze.", $ff
+        .text "Strony https://, obrazki i wyszukiwanie obsługuje pośrednik na serwerze.", $ff
 t_nr        .text "Odsyłacz numer: ", $ff
+t_obraz     .text "[Obraz", $ff
+t_obrpob    .text "Pobieram obrazek... (STOP przerywa, potem dowolny klawisz wraca)", $ff
+t_obrzly    .text "Nie da się pokazać tego obrazka, kod ", $ff
+OBRZLYDL = * - t_obrzly - 1
+t_obrucz    .text "Obrazek niepełny: pobieranie zostało przerwane.", $ff
 t_szukaj    .text "Szukaj w Wikipedii: ", $ff
 t_nropis    .text "RETURN otwiera, DEL kasuje, ESC rezygnuje", $ff
 t_nrzly     .text "W tej części strony nie ma odsyłacza o tym numerze.", $ff

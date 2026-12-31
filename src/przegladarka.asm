@@ -67,9 +67,6 @@ CLRCHN  = $ffcc
 CHRIN   = $ffcf
 CHROUT  = $ffd2
 CLALL   = $ffe7
-INDFET  = $ff74                 ; czytanie i zapis w innym banku pamieci
-INDSTA  = $ff77
-INDSTAW = $02b9
 MMU     = $ff00
 VDCA    = $d600
 VDCD    = $d601
@@ -130,6 +127,7 @@ start   lda #$0e                ; RAM do $bfff, KERNAL i I/O
         dex
         bpl -
         jsr ekran40
+        jsr b1start
         ldx #0                  ; zerujemy zmienne
         txa
 -       .for st = >DANE, st < >(DANEKON+255), st = st+1
@@ -229,6 +227,10 @@ otworz_odn
 
 ; otwiera "nowy", a dotychczasowy adres trafia do historii
 otworz_nowy
+        jsr czy_obraz
+        bcs otworz_strone
+        jmp pokaz_obraz
+otworz_strone
         lda adres
         beq +
         jsr do_historii
@@ -326,11 +328,13 @@ pobierz2
         bne +
         jmp pokaz_zakl
 +       jsr polacz
-        bcs pobblad
-        #kom t_pobieram, SZARY
+        bcc +
+        jmp pobblad
++       #kom t_pobieram, SZARY
         jsr naglowki
-        bcs pobblad
-        lda kodhttp
+        bcc +
+        jmp pobblad
++       lda kodhttp
         cmp #'3'
         bne +
         lda nowy                ; naglowek Location
@@ -347,7 +351,11 @@ pobprz  inc przekier
         lda przekier
         cmp #6
         bcs pobpetla
-        jsr nowy_na_adres
+        jsr czy_obraz           ; dopiero serwer powiedzial, ze to obrazek
+        bcs pobprz2
+        jsr pokaz_obraz
+        jmp wstecz
+pobprz2 jsr nowy_na_adres
         jmp pobierz2
 pobpetla
         #kom t_petla, CZERW
@@ -409,6 +417,7 @@ przez_posred
         .include "adres.asm"
         .include "html.asm"
         .include "bank1.asm"
+        .include "obraz.asm"
         .include "zakladki.asm"
         .include "teksty.asm"
 koniec
@@ -519,6 +528,8 @@ numcz   .byte ?                 ; numer czeka na pierwszy znak odsylacza
 nrile   .byte ?
 nrcyf   .fill 4
 stacja  .byte ?
+obrile  .byte ?                 ; obrazek: ile stron pamieci VDC zajetych przez dokument
+obrcz   .byte ?                 ; 1 = obrazek jest na ekranie, 2 = caly
 dyskkod .byte ?
 zakln   .byte ?                 ; liczba zakladek
 zaklok  .byte ?                 ; 1 = wczytane z dyskietki

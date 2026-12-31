@@ -1011,6 +1011,17 @@ atrw    lda #0
         lda atryb+4
         bne atrw1
         inc w3
++       cmp #'s'                ; src obrazka trafia tam, gdzie href
+        bne +
+        lda atryb+1
+        cmp #'r'
+        bne atrw1
+        lda atryb+2
+        cmp #'c'
+        bne atrw1
+        lda atryb+3
+        bne atrw1
+        inc w3
 +       cmp #'a'
         bne atrw1
         lda atryb+1
@@ -1192,11 +1203,30 @@ zpre    jsr akapit
 zprek   lda #0
         sta pre
         jmp akapit
-zimg    lda alt
+zimg    lda lnk                 ; obrazek poza odsylaczem sam staje sie odsylaczem
+        bne zimgo
+        lda #<href
+        ldy #>href
+        jsr jest_obraz
+        bcs zimgo
+        jsr za
+        lda #<t_obraz
+        ldy #>t_obraz
+        jsr pisz
+        lda alt
         beq +
+        lda #':'
+        jsr ascii
+        jsr odstep
+        jsr zimgt
+        jmp zak
++       jsr zimgk
+        jmp zak
+zimgo   lda alt
+        beq zimgkk
         lda #'['
         jsr ascii
-        ldy #0
+zimgt   ldy #0
 -       lda alt,y
         beq zimgk
         sty w3
@@ -1219,7 +1249,7 @@ zimgn   ldy w3
         bne -
 zimgk   lda #']'
         jmp ascii
-+       rts
+zimgkk  rts
 
 za      lda #0
         sta lnk

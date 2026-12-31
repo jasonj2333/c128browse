@@ -28,6 +28,9 @@
 <p>Do Ultimate zwraca się przez Command Interface, czyli kilka adresów w pamięci. Z WiC64 wymienia dane przez user port, po całym bajcie naraz. Reszta programu jest wspólna.</p>
 <h2>Skąd polskie litery</h2>
 <p>C128 nie ma polskich liter, więc program rysuje własne kształty znaków i wpisuje je do pamięci VDC.</p>
+<h2>Obrazki</h2>
+<p>Pośrednik zmniejsza obrazek do 640x200 punktów i wybiera po dwa kolory na każde pole 8x8 punktów. Pozostałe barwy udaje mieszanina kropek.</p>
+<p>Gotowy obrazek ma 18 KB i trafia prosto do pamięci VDC. Zajmuje miejsce strony, więc jej tekst czeka w drugim banku pamięci.</p>
 <h2>Strony https</h2>
 <p>Adres https oznacza szyfrowane połączenie. Program go nie obsługuje, a zwykłe strony są dla C128 za duże. Dlatego pobiera je i upraszcza pośrednik, czyli skrypt PHP na serwerze. Działa to tak samo z obiema kartami.</p>
 <p>Pośrednik pomaga też w wyszukiwaniu. Dostaje wpisane hasło, pyta Wikipedię i układa stronę z listą wyników.</p>

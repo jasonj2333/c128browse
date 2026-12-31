@@ -10,17 +10,22 @@ declare(strict_types=1);
  *          ?3,serwer.pl/                   trzecia część długiej strony
  *          ?!,serwer.pl/                   cała strona, razem z menu i stopką
  *          ?=1a2b3c4d5e                    zapamiętany długi adres
+ *          ?i,serwer.pl/zdjecie.jpg       obrazek zamieniony na dane dla układu VDC (Obraz.php)
  *          ?s,commodore+128                szukanie w Wikipedii (?s2, druga strona wyników, ?sen, po angielsku)
  */
 require __DIR__ . '/Pobieranie.php';
 require __DIR__ . '/Upraszczanie.php';
 require __DIR__ . '/Wyszukiwanie.php';
+require __DIR__ . '/Obraz.php';
 
-const WERSJA = '2';
+const WERSJA = '3';
 const NAJDLUZSZY = 200;     // dłuższy adres nie zmieści się w zakładkach na C128
 
 $ust = require __DIR__ . '/ustawienia.php';
 ini_set('display_errors', '0');
+// Po tym nagłówku widać, które wersje plików naprawdę działają na serwerze (strony / obrazki).
+define('WERSJA_OBRAZOW', defined('Obraz::WERSJA') ? constant('Obraz::WERSJA') : 'stara');
+header('X-Posrednik: ' . WERSJA . '/' . WERSJA_OBRAZOW);
 
 function wyslij(string $tytul, string $tresc, int $kod = 200): never
 {
@@ -136,26 +141,32 @@ $skroc = function (string $adres) use ($moj, $katalog): string {
 
     return "=$znak";
 };
-$odsylacz = function (string $adres) use ($bezposrednio, $skroc): string {
-    // bez znaczników śledzących, które tylko wydłużają adres
-    if (str_contains($adres, '?')) {
-        $adres = preg_replace('~(?<=[?&])(?:utm_\w+|fbclid|gclid|mc_[ce]id)=[^&]*&?~', '', $adres);
-        $adres = rtrim($adres, '?&');
-    }
+/** Usuwa znaczniki śledzące, które tylko wydłużają adres. */
+$oczysc = fn (string $adres): string => str_contains($adres, '?')
+    ? rtrim(preg_replace('~(?<=[?&])(?:utm_\w+|fbclid|gclid|mc_[ce]id)=[^&]*&?~', '', $adres), '?&')
+    : $adres;
+$odsylacz = function (string $adres) use ($bezposrednio, $skroc, $oczysc): string {
+    $adres = $oczysc($adres);
 
     return $bezposrednio($adres) ?? '?' . $skroc($adres);
 };
 
+$odsylaczObrazka = fn (string $adres): string => '?i,' . $skroc($oczysc($adres));
+
 // --- o co prosi C128 ---
 $zapytanie = (string) ($_SERVER['QUERY_STRING'] ?? '');
+$obrazek = str_starts_with($zapytanie, 'i,');
+if ($obrazek) {
+    $zapytanie = substr($zapytanie, 2);
+}
 $czesc = 1;
 $cala = false;
-if (preg_match('~^(\d{0,3})(!?),(.*)$~s', $zapytanie, $c)) {
+if (! $obrazek && preg_match('~^(\d{0,3})(!?),(.*)$~s', $zapytanie, $c)) {
     $czesc = max(1, (int) $c[1]);
     $cala = $c[2] === '!';
     $zapytanie = $c[3];
 }
-if (preg_match('~^s(en)?(\d{0,2}),(.*)$~s', $zapytanie, $c)) {
+if (! $obrazek && preg_match('~^s(en)?(\d{0,2}),(.*)$~s', $zapytanie, $c)) {
     $haslo = Wyszukiwanie::haslo($c[3]);
     if ($haslo === '') {
         komunikat('Nie podano, czego szukać. Naciśnij S i wpisz hasło.', 400);
@@ -205,6 +216,32 @@ $adres = Adres::popraw($zapytanie);
 if ($adres === null) {
     komunikat("Nieprawidłowy adres: $zapytanie", 400);
 }
+if ($obrazek) {
+    $plik = "$katalog/" . hash('sha256', WERSJA . 'i' . WERSJA_OBRAZOW . " $adres") . '.obraz';
+    if (is_file($plik) && filemtime($plik) > time() - 86400) {
+        $dane = (string) file_get_contents($plik);
+    } else {
+        $liczGoscia();
+        try {
+            $p = (new Pobieranie(10_000_000))->pobierz($adres);
+            if ($p['kod'] >= 400) {
+                komunikat("Serwer obrazka odpowiedział błędem $p[kod].", 502);
+            }
+            if (str_contains(strtolower($p['typ']), 'html')) {      // np. strona z opisem zdjęcia
+                przenies("$moj?" . $skroc($adres));
+            }
+            $dane = Obraz::zamien($p['tresc']);
+        } catch (BladPobierania $e) {
+            komunikat($e->getMessage(), 502);
+        } catch (BladObrazka $e) {
+            komunikat($e->getMessage(), 415);
+        }
+        file_put_contents($plik, $dane, LOCK_EX);
+    }
+    header('Content-Type: ' . Obraz::TYP);
+    header('Content-Length: ' . strlen($dane));
+    exit($dane);
+}
 if (($prosto = $bezposrednio($adres)) !== null) {
     przenies($prosto);
 }
@@ -244,9 +281,11 @@ if (! is_array($strona)) {
         if (str_starts_with($p['adres'], 'http:') && stripos($p['tresc'], '<petscii') !== false) {
             przenies($p['adres']);
         }
-        $u = new Upraszczanie(Znaki::utf8($p['tresc'], $p['typ']), $p['adres'], $odsylacz, $cala);
+        $u = new Upraszczanie(Znaki::utf8($p['tresc'], $p['typ']), $p['adres'], $odsylacz, $cala, $odsylaczObrazka);
     } elseif (str_starts_with($typ, 'text/') || in_array($typ, ['application/json', 'application/xml', 'application/javascript'], true)) {
         $u = Upraszczanie::tekst(Znaki::utf8($p['tresc'], $p['typ']), $p['adres']);
+    } elseif (str_starts_with($typ, 'image/')) {
+        przenies($moj . $odsylaczObrazka($adres));
     } else {
         komunikat('To nie jest strona, tylko plik: ' . ($typ ?: 'nieznany rodzaj') . '.', 415);
     }
