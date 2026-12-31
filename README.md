@@ -33,7 +33,8 @@ Karta TeensyROM nie jest obsługiwana.
 2. Zamontuj dyskietkę D64 opcją **Mount Disk**. Nie używaj Run Disk, bo przełącza C128 w tryb 64.
 3. W trybie 128 wpisz `RUN"PRZEGLADARKA"` i przełącz monitor na 80 kolumn.
 
-Dyskietki nie ma w plikach repozytorium. Zbudujesz ją według opisu w części [Budowanie](#budowanie).
+Gotową dyskietkę pobierzesz z działu [Releases](https://github.com/jasonj2333/c128browse/releases).
+Korzysta ze wspólnego pośrednika z limitem pobrań. Z [własnym pośrednikiem](#pośrednik-https) dyskietkę trzeba [zbudować](#budowanie) samemu.
 
 | Klawisz | Działanie |
 |---|---|
@@ -65,7 +66,6 @@ Dyskietki nie ma w plikach repozytorium. Zbudujesz ją według opisu w części 
 - Kolory jak w TeensyROM: `<b>` jest żółte, a po `</b>` i `</a>` tekst jest biały.
 - Wiersze z samą grafiką PETSCII (do 40 znaków) są wyśrodkowane.
 - Jedna część strony ma 320 wierszy. Klawisz N pobiera stronę od nowa i pokazuje następne.
-
 
 Nie ma jeszcze formularzy na stronach ani pobierania plików. Obrazki otwierają się osobno, na pełnym ekranie. JavaScript nie działa.
 
