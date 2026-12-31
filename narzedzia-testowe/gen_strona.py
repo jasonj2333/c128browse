@@ -182,7 +182,7 @@ strona('wlasna.html','Zrób własną telegazetę','''<h1>ZRÓB WŁASNĄ TELEGAZE
 def vermeer():
     t=tekst('150').replace('<p>VERMEER Ariolasoft','<p>Ariolasoft')
     t,n=re.subn(r'<p>Wersje po polsku.*?</p>','<p>Są trzy wersje po polsku: na C64, na C64 z pamięcią REU i na Commodore 128. Ich opisy są niżej.</p>',t)
-    assert n==1; return t
+    assert n==1; return t.replace('Do pobrania: vermeer.jasonek.pl','Do pobrania: <a href="https://vermeer.jasonek.pl/">vermeer.jasonek.pl</a>')
 def zrodla():
     t=tekst('123')
     for a in ('Pomysł, czcionka','Obsługa WiC64','Obsługa sieci','Modem i sieć'): assert ' '+a in t; t=t.replace(' '+a,'<br>'+a)
