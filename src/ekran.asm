@@ -323,7 +323,10 @@ pas_dol ldy #73
 pasd3   ldy #24
         bne paspisz
 pas_gor ldy #0
-paspisz txa
+paspisz sty tmp
+        txa
+        jsr kol_paska
+        ldy tmp
         ora #MALE|NEG
         pha
         jsr adrekr
@@ -494,7 +497,11 @@ lic2    iny
 potl    .byte <10000, <1000, 100, 10, 1
 poth    .byte >10000, >1000, 0, 0, 0
 
-pomoc   lda #1                  ; pomoc jest tylko na ekranie, strona zostaje w pamieci
+pomoc   lda ktlo                ; pomoc jest tylko na ekranie, strona zostaje w pamieci
+        pha
+        lda #0
+        jsr pomtlo
+        lda #1
         sta i1
         lda #<t_pomoc
         sta w4
@@ -538,8 +545,13 @@ pom1    jsr pas_czysc
 -       jsr GETIN
         beq -
         jsr szybko
+        pla
+        jsr pomtlo
         jsr rysuj
         jmp stan
+pomtlo  sta ktlo
+        jsr tlo_strony
+        jmp pasek_gora
 
 ; --- ekran 40-kolumnowy (VIC) ----------------------------------------------
 ; Obrazek na ekran 40 kolumn: kopiuje go z konca programu (tam beda bufory) do RAM-u pod ROM-em.

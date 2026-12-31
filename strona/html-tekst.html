@@ -1,0 +1,98 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>HTML: Tekst</title>
+</head>
+<body>
+<a href="index.html">Strona główna</a> &nbsp;<a href="html.html">Spis treści</a> &nbsp;<a href="html-start.html">&lt; Wstecz</a> &nbsp;<a href="html-listy.html">Listy i tabele &gt;</a>
+<hr>
+<h1>TEKST</h1>
+<h2>Akapit i nowy wiersz</h2>
+<p>Znacznik <b>p</b> to akapit, z pustym wierszem nad i pod nim. Znacznik <b>br</b> tylko zaczyna nowy wiersz i nie ma zamknięcia.</p>
+<pre><font color="lime">&lt;p&gt;Pierwszy akapit.&lt;/p&gt;
+&lt;p&gt;Drugi akapit,&lt;br&gt;
+a to jego drugi wiersz.&lt;/p&gt;</font></pre>
+<p><font color="silver">Wynik:</font></p>
+<p>Pierwszy akapit.</p>
+<p>Drugi akapit,<br>
+a to jego drugi wiersz.</p>
+
+<h2>Spacje i entery w kodzie</h2>
+<p>Kilka spacji albo enterów w kodzie daje na stronie <b>jedną</b> spację:</p>
+<pre><font color="lime">&lt;p&gt;Ala     ma
+kota&lt;/p&gt;</font></pre>
+<p><font color="silver">Wynik:</font></p>
+<p>Ala     ma
+kota</p>
+
+<h2>Nagłówki</h2>
+<p>Nagłówki to znaczniki od h1 (najważniejszy) do h6. Na C128 wszystkie wyglądają tak samo: są żółte i oddzielone pustymi wierszami. W zwykłej przeglądarce różnią się wielkością.</p>
+<pre><font color="lime">&lt;h1&gt;Moje komputery&lt;/h1&gt;
+&lt;h2&gt;Commodore 128&lt;/h2&gt;
+&lt;p&gt;Kupiony w 1987 roku.&lt;/p&gt;</font></pre>
+<p><font color="silver">Wynik:</font></p>
+<h1>Moje komputery</h1>
+<h2>Commodore 128</h2>
+<p>Kupiony w 1987 roku.</p>
+
+<h2>Wyróżnienie</h2>
+<p>Znaczniki <b>b</b> i <b>strong</b> wyróżniają tekst kolorem żółtym.</p>
+<pre><font color="lime">&lt;p&gt;To jest &lt;b&gt;ważne&lt;/b&gt;, a to &lt;strong&gt;bardzo ważne&lt;/strong&gt;.&lt;/p&gt;</font></pre>
+<p><font color="silver">Wynik:</font></p>
+<p>To jest <b>ważne</b>, a to <strong>bardzo ważne</strong>.</p>
+
+<h2>Linia</h2>
+<p>Znacznik <b>hr</b> rysuje linię przez cały ekran. Nie ma zamknięcia.</p>
+<pre><font color="lime">&lt;p&gt;Nad linią&lt;/p&gt;
+&lt;hr&gt;
+&lt;p&gt;Pod linią&lt;/p&gt;</font></pre>
+<p><font color="silver">Wynik:</font></p>
+<p>Nad linią</p>
+<hr>
+<p>Pod linią</p>
+
+<h2>Tekst przepisany dokładnie</h2>
+<p>W znaczniku <b>pre</b> zostają wszystkie spacje i entery. Przydaje się do programów i do równych kolumn.</p>
+<pre><font color="lime">&lt;pre&gt;10 FOR I=1 TO 3
+20   PRINT "C128"
+30 NEXT I&lt;/pre&gt;</font></pre>
+<p><font color="silver">Wynik:</font></p>
+<pre>10 FOR I=1 TO 3
+20   PRINT "C128"
+30 NEXT I</pre>
+
+<h2>Blok tekstu</h2>
+<p>Znacznik <b>div</b> zaczyna nowy wiersz, ale bez pustego wiersza. Tak samo działa <b>center</b>, bo program nie wyśrodkowuje tekstu.</p>
+<pre><font color="lime">&lt;div&gt;Pierwszy blok&lt;/div&gt;
+&lt;div&gt;Drugi blok&lt;/div&gt;</font></pre>
+<p><font color="silver">Wynik:</font></p>
+<div>Pierwszy blok</div>
+<div>Drugi blok</div>
+
+<h2>Znaki specjalne</h2>
+<p>Znaku &lt; nie wolno wpisać wprost, bo zaczyna znacznik. Zamiast niego piszemy <b>encję</b>, czyli nazwę między &amp; i średnikiem:</p>
+<pre><font color="lime">&lt;p&gt;5 &amp;lt; 10 &amp;amp; 10 &amp;gt; 5&lt;/p&gt;</font></pre>
+<p><font color="silver">Wynik:</font></p>
+<p>5 &lt; 10 &amp; 10 &gt; 5</p>
+
+<p>Encje, które zna program:</p>
+<pre>&amp;lt;     &lt;      &amp;gt;     &gt;      &amp;amp;    &amp;      &amp;quot;   &quot;      &amp;apos;   &apos;    
+&amp;copy;   &copy;      &amp;reg;    &reg;      &amp;deg;    &deg;      &amp;sect;   &sect;      &amp;middot; &middot;    
+&amp;laquo;  &laquo;      &amp;raquo;  &raquo;      &amp;ldquo;  &ldquo;      &amp;rdquo;  &rdquo;      &amp;bdquo;  &bdquo;    
+&amp;lsquo;  &lsquo;      &amp;rsquo;  &rsquo;      &amp;ndash;  &ndash;      &amp;mdash;  &mdash;      &amp;hellip; &hellip;  
+&amp;bull;   &bull;      &amp;times;  &times;      &amp;euro;   &euro;      &amp;trade;  &trade;      &amp;larr;   &larr;    
+&amp;rarr;   &rarr;      &amp;oacute; &oacute;      &amp;Oacute; &Oacute;      &amp;eacute; &eacute;      &amp;szlig;  &szlig;    
+&amp;auml;   &auml;      &amp;ouml;   &ouml;      &amp;uuml;   &uuml;    </pre>
+<p>Część z nich to najbliższy znak, jaki ma C128, na przykład E zamiast znaku euro.</p>
+<ul>
+<li>&amp;nbsp; to twarda spacja: nie skleja się z innymi i nie łamie wiersza.</li>
+<li>Działa też numer znaku: &amp;#261; albo &amp;#x105; to litera &#261;.</li>
+</ul>
+<h2>Polskie litery</h2>
+<p>Wpisuj je normalnie: ą ć ę ł ń ó ś ź ż. Plik musi być zapisany w UTF-8.</p>
+<p>Litery z innych języków tracą ogonki i kropki, a znaki, których C128 nie ma, na przykład emoji, zamieniają się w znak zapytania.</p>
+<hr>
+<a href="index.html">Strona główna</a> &nbsp;<a href="html.html">Spis treści</a> &nbsp;<a href="html-start.html">&lt; Wstecz</a> &nbsp;<a href="html-listy.html">Listy i tabele &gt;</a>
+</body>
+</html>

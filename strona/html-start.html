@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>HTML: Pierwsza strona</title>
+</head>
+<body>
+<a href="index.html">Strona główna</a> &nbsp;<a href="html.html">Spis treści</a> &nbsp;<a href="html-tekst.html">Tekst &gt;</a>
+<hr>
+<h1>PIERWSZA STRONA</h1>
+<h2>Kod strony</h2>
+<p>Przepisz ten tekst w edytorze, na przykład w Notatniku albo VS Code:</p>
+<pre><font color="lime">&lt;!doctype html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;title&gt;Moja strona&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1&gt;Witaj&lt;/h1&gt;
+&lt;p&gt;To moja pierwsza strona na C128.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</font></pre>
+
+<h2>Co jest czym</h2>
+<ul>
+<li><b>doctype</b> mówi, że to HTML. Program go pomija, ale zwykłe przeglądarki go potrzebują.</li>
+<li><b>html</b> obejmuje całą stronę.</li>
+<li><b>head</b> to informacje o stronie, a <b>body</b> to jej widoczna treść.</li>
+<li><b>meta charset</b> podaje sposób zapisu polskich liter.</li>
+<li><b>title</b> to tytuł. Widać go na górnym pasku i w zakładkach. Mieści się 46 znaków.</li>
+</ul>
+<h2>Budowa znacznika</h2>
+<pre><font color="lime">&lt;a href="druga.html"&gt;Druga strona&lt;/a&gt;</font></pre>
+
+<ul>
+<li>&lt;a ...&gt; otwiera znacznik, a &lt;/a&gt; go zamyka.</li>
+<li>href to <b>atrybut</b>, czyli dodatkowa informacja.</li>
+<li>Wartość atrybutu piszemy w cudzysłowie.</li>
+<li>Wielkość liter w nazwach nie ma znaczenia, ale przyjęło się pisać małymi.</li>
+</ul>
+<h2>Jak uruchomić stronę</h2>
+<p>1. Zapisz plik jako index.html w kodowaniu <b>UTF-8</b>.</p>
+<p>2. Wgraj go na serwer WWW. Do prób wystarczy komputer z programem Laragon albo XAMPP w tej samej sieci.</p>
+<p>3. Na C128 naciśnij <b>U</b> i wpisz adres, na przykład http://10.0.1.5/index.html</p>
+<p>4. Po każdej zmianie w pliku naciśnij <b>R</b>, czyli odśwież.</p>
+<p>Serwer powinien odpowiadać po zwykłym http. Strony https przechodzą przez pośrednik, który je upraszcza i usuwa z nich kolory.</p>
+<h2>Komentarz</h2>
+<p>Komentarza nie widać na stronie. Służy do notatek w kodzie.</p>
+<pre><font color="lime">&lt;!-- tu będzie menu --&gt;</font></pre>
+
+<h2>Ekran ma swoje granice</h2>
+<ul>
+<li>Wiersz ma 80 znaków. Dłuższy tekst sam przechodzi do następnego wiersza, bez dzielenia słów.</li>
+<li>Klawisz F zmienia szerokość na 40 znaków.</li>
+<li>Naraz widać 23 wiersze, a w pamięci mieści się 320. Dalszy ciąg pokazuje klawisz N.</li>
+</ul>
+<hr>
+<a href="index.html">Strona główna</a> &nbsp;<a href="html.html">Spis treści</a> &nbsp;<a href="html-tekst.html">Tekst &gt;</a>
+</body>
+</html>

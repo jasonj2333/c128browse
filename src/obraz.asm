@@ -237,6 +237,7 @@ t_obrznak .text "C128OBR1"
 obr_grafika
         inc obrcz
         jsr obr_czarny
+        jsr tlo_czarne
         lda #<V_PUNKTY
         ldy #>V_PUNKTY
         ldx #OBRSTR
@@ -256,7 +257,8 @@ obr_tekst
         ldx #25
         jsr vget
         and #$7f
-        jmp vput
+        jsr vput
+        jmp tlo_strony
 obr_czarny
         lda #<V_AT
         ldy #>V_AT

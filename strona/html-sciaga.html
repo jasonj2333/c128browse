@@ -1,0 +1,79 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>HTML: Ściąga</title>
+</head>
+<body>
+<a href="index.html">Strona główna</a> &nbsp;<a href="html.html">Spis treści</a> &nbsp;<a href="html-petscii.html">&lt; Wstecz</a> &nbsp;<a href="html-cwiczenia.html">Ćwiczenia &gt;</a>
+<hr>
+<h1>ŚCIĄGA</h1>
+<p>Wszystkie znaczniki, które rozumie przeglądarka. Innych nie pokazuje, ale tekst w ich środku zostaje.</p>
+<h2>Budowa strony</h2>
+<pre><font color="lime">&lt;title&gt;...&lt;/title&gt;</font>        tytuł na górnym pasku, 46 znaków
+<font color="lime">&lt;body bgcolor text link&gt;</font>  kolory tła, tekstu i odsyłaczy
+<font color="lime">&lt;!-- ... --&gt;</font>              komentarz, niewidoczny
+<font color="lime">&lt;script&gt;, &lt;style&gt;</font>         pomijane razem z zawartością</pre>
+
+<h2>Tekst</h2>
+<pre><font color="lime">&lt;h1&gt;...&lt;/h1&gt; do &lt;h6&gt;</font>      nagłówek, żółty
+<font color="lime">&lt;p&gt;...&lt;/p&gt;</font>                akapit, pusty wiersz nad i pod nim
+<font color="lime">&lt;br&gt;</font>                      nowy wiersz
+<font color="lime">&lt;b&gt;...&lt;/b&gt;</font>                wyróżnienie, żółte
+<font color="lime">&lt;strong&gt;...&lt;/strong&gt;</font>      to samo co b
+<font color="lime">&lt;font color="..."&gt;</font>        kolor tekstu, do &lt;/font&gt;
+<font color="lime">&lt;div&gt;...&lt;/div&gt;</font>            blok w nowym wierszu
+<font color="lime">&lt;center&gt;...&lt;/center&gt;</font>      to samo co div, bez środkowania
+<font color="lime">&lt;pre&gt;...&lt;/pre&gt;</font>            zostają wszystkie spacje i entery
+<font color="lime">&lt;hr&gt;</font>                      linia przez cały ekran
+<font color="lime">&lt;petscii%xx%xx&gt;</font>           znaki i kolory PETSCII</pre>
+
+<h2>Listy i tabele</h2>
+<pre><font color="lime">&lt;ul&gt;...&lt;/ul&gt;</font>              lista
+<font color="lime">&lt;ol&gt;...&lt;/ol&gt;</font>              lista numerowana, na C128 z gwiazdkami
+<font color="lime">&lt;li&gt;...&lt;/li&gt;</font>              punkt listy
+<font color="lime">&lt;dl&gt; &lt;dt&gt; &lt;dd&gt;</font>            lista pojęć: dt pojęcie, dd opis
+<font color="lime">&lt;table&gt;...&lt;/table&gt;</font>        tabela bez wyrównania kolumn
+<font color="lime">&lt;tr&gt;...&lt;/tr&gt;</font>              wiersz tabeli
+<font color="lime">&lt;th&gt;...&lt;/th&gt;</font>              komórka nagłówka
+<font color="lime">&lt;td&gt;...&lt;/td&gt;</font>              zwykła komórka</pre>
+
+<h2>Odsyłacze i obrazki</h2>
+<pre><font color="lime">&lt;a href="..."&gt;...&lt;/a&gt;</font>     odsyłacz
+<font color="lime">&lt;img src="..." alt="..."&gt;</font> obrazek, otwierany na całym ekranie</pre>
+
+<h2>Częste znaki specjalne</h2>
+<pre><font color="lime">&amp;lt;  &amp;gt;  &amp;amp;</font>         &lt;  &gt;  &amp;
+<font color="lime">&amp;quot;</font>                    "
+<font color="lime">&amp;nbsp;</font>                    twarda spacja
+<font color="lime">&amp;#261;  &amp;#x105;</font>           znak o podanym numerze, tu: ą</pre>
+
+<h2>Czego przeglądarka nie obsługuje</h2>
+<ul>
+<li>CSS, czyli stylów, klas i atrybutu style</li>
+<li>JavaScriptu</li>
+<li>formularzy: form, input, button, select</li>
+<li>kursywy i podkreślenia: i, em, u</li>
+<li>obrazków obok tekstu, dźwięku i filmów</li>
+<li>łączenia komórek tabeli: colspan i rowspan</li>
+<li>ramek: frame, iframe</li>
+</ul>
+<h2>Granice</h2>
+<pre>szerokość strony          80 albo 40 znaków (klawisz F)
+jedna część strony        320 wierszy (dalej klawisz N)
+cała strona               32 części
+odsyłacze                 250 w jednej części
+kolory                    16
+font w foncie             8 poziomów</pre>
+<h2>Gdy coś nie działa</h2>
+<ul>
+<li><b>Dziwne znaki zamiast polskich liter:</b> zapisz plik w UTF-8.</li>
+<li><b>Reszta strony jest odsyłaczem:</b> brakuje &lt;/a&gt;.</li>
+<li><b>Reszta strony ma zły kolor:</b> brakuje &lt;/font&gt;, &lt;/b&gt; albo kodu 05.</li>
+<li><b>Znika kawałek strony:</b> w znaczniku brakuje cudzysłowu albo znaku &gt;.</li>
+<li><b>Nie widać zmian:</b> naciśnij R.</li>
+</ul>
+<hr>
+<a href="index.html">Strona główna</a> &nbsp;<a href="html.html">Spis treści</a> &nbsp;<a href="html-petscii.html">&lt; Wstecz</a> &nbsp;<a href="html-cwiczenia.html">Ćwiczenia &gt;</a>
+</body>
+</html>

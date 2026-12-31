@@ -117,6 +117,8 @@ idx='''<!doctype html>
 <li><a href="przegladarka.html">O projekcie</a></li>
 <li><a href="przegladarka-obsluga.html">Uruchomienie i klawisze</a></li>
 <li><a href="przegladarka-dzialanie.html">Jak to działa</a></li>
+<li><a href="html.html">HTML dla C128: jak pisać strony</a></li>
+<li><a href="kolory.html">Kolory na stronach: przykłady</a></li>
 <li><a href="testy.html">Strony testowe</a></li>
 </ul>
 <h2>Carty z internetem</h2>
@@ -130,6 +132,8 @@ idx='''<!doctype html>
 </ul>
 <h2>Gra i zabawa</h2>
 <ul>
+<li><a href="http://jasonek.pl/gry/">Gry na C64 i C128</a></li>
+<li><a href="http://jasonek.pl/commodore/">Moje Commodore: komputery i akcesoria</a></li>
 <li><a href="vermeer.html">Vermeer po polsku</a></li>
 <li><a href="zyczenia.html">Życzenia noworoczne w PETSCII</a></li>
 </ul>
@@ -171,6 +175,8 @@ strona('wlasna.html','Zrób własną telegazetę','''<h1>ZRÓB WŁASNĄ TELEGAZE
 {zolty}*{bialy}{3}joystick</pre>
 <h2>Strona dla tej przeglądarki</h2>
 <p>Jest jeszcze prościej: wystarczy zwykły plik HTML w kodowaniu UTF-8, bez CSS i JavaScriptu.</p>
+<p>Tekst i tło mogą mieć kolory: <a href="kolory.html">przykłady</a>.</p>
+<p>Wszystkie znaczniki opisuje instrukcja <a href="html.html">HTML dla C128</a>.</p>
 <pre>&lt;html&gt;
 &lt;head&gt;&lt;title&gt;Moja strona&lt;/title&gt;&lt;/head&gt;
 &lt;body&gt;
@@ -227,6 +233,7 @@ strona('przegladarka.html','Przeglądarka C128','''<h1>PRZEGLĄDARKA C128</h1>
 <ul>
 <li><a href="przegladarka-obsluga.html">Uruchomienie i klawisze</a></li>
 <li><a href="przegladarka-dzialanie.html">Jak to działa</a></li>
+<li><a href="html.html">HTML dla C128: jak pisać strony</a></li>
 <li><a href="testy.html">Strony testowe</a></li>
 </ul>
 <h2>Co potrafi</h2>

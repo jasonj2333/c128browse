@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>HTML: Listy i tabele</title>
+</head>
+<body>
+<a href="index.html">Strona główna</a> &nbsp;<a href="html.html">Spis treści</a> &nbsp;<a href="html-tekst.html">&lt; Wstecz</a> &nbsp;<a href="html-linki.html">Odsyłacze i obrazki &gt;</a>
+<hr>
+<h1>LISTY I TABELE</h1>
+<h2>Lista punktowana</h2>
+<p>Znacznik <b>ul</b> to cała lista, a <b>li</b> to jeden punkt.</p>
+<pre><font color="lime">&lt;ul&gt;
+&lt;li&gt;dyskietki&lt;/li&gt;
+&lt;li&gt;joystick&lt;/li&gt;
+&lt;li&gt;kabel do monitora&lt;/li&gt;
+&lt;/ul&gt;</font></pre>
+<p><font color="silver">Wynik:</font></p>
+<ul>
+<li>dyskietki</li>
+<li>joystick</li>
+<li>kabel do monitora</li>
+</ul>
+
+<p>Długi punkt zawija się równo pod tekstem, a nie pod gwiazdką.</p>
+<h2>Lista numerowana</h2>
+<p>Znacznik <b>ol</b> to lista numerowana. Na C128 zamiast numerów są gwiazdki, więc jeśli numery są ważne, wpisz je sam:</p>
+<pre><font color="lime">&lt;p&gt;1. Włącz monitor.&lt;br&gt;
+2. Włącz stację dysków.&lt;br&gt;
+3. Włącz komputer.&lt;/p&gt;</font></pre>
+<p><font color="silver">Wynik:</font></p>
+<p>1. Włącz monitor.<br>
+2. Włącz stację dysków.<br>
+3. Włącz komputer.</p>
+
+<h2>Lista w liście</h2>
+<p>Program nie robi wcięć dla listy umieszczonej w innej liście. Lepiej podzielić ją nagłówkami.</p>
+<h2>Lista pojęć</h2>
+<p>Znacznik <b>dl</b> to lista, <b>dt</b> to pojęcie, a <b>dd</b> jego opis. Każde zaczyna się w nowym wierszu.</p>
+<pre><font color="lime">&lt;dl&gt;
+&lt;dt&gt;&lt;b&gt;VDC&lt;/b&gt;&lt;/dt&gt;
+&lt;dd&gt;układ obrazu 80 kolumn&lt;/dd&gt;
+&lt;dt&gt;&lt;b&gt;VIC&lt;/b&gt;&lt;/dt&gt;
+&lt;dd&gt;układ obrazu 40 kolumn&lt;/dd&gt;
+&lt;/dl&gt;</font></pre>
+<p><font color="silver">Wynik:</font></p>
+<dl>
+<dt><b>VDC</b></dt>
+<dd>układ obrazu 80 kolumn</dd>
+<dt><b>VIC</b></dt>
+<dd>układ obrazu 40 kolumn</dd>
+</dl>
+
+<h2>Tabela</h2>
+<p><b>table</b> to tabela, <b>tr</b> to wiersz, <b>th</b> to komórka nagłówka, a <b>td</b> to zwykła komórka.</p>
+<pre><font color="lime">&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;Komputer&lt;/th&gt;&lt;th&gt;Rok&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;C64&lt;/td&gt;&lt;td&gt;1982&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;C128&lt;/td&gt;&lt;td&gt;1985&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</font></pre>
+<p><font color="silver">Wynik:</font></p>
+<table>
+<tr><th>Komputer</th><th>Rok</th></tr>
+<tr><td>C64</td><td>1982</td></tr>
+<tr><td>C128</td><td>1985</td></tr>
+</table>
+
+<p>Komórki oddzielają dwie spacje, ale kolumny <b>nie są wyrównane</b>.</p>
+<h2>Równe kolumny</h2>
+<p>Równą tabelę zrobisz znacznikiem <b>pre</b>, dopisując spacje:</p>
+<pre><font color="lime">&lt;pre&gt;&lt;b&gt;Komputer  Rok   Pamięć&lt;/b&gt;
+C64       1982   64 KB
+C128      1985  128 KB
+Amiga     1985  256 KB&lt;/pre&gt;</font></pre>
+<p><font color="silver">Wynik:</font></p>
+<pre><b>Komputer  Rok   Pamięć</b>
+C64       1982   64 KB
+C128      1985  128 KB
+Amiga     1985  256 KB</pre>
+<hr>
+<a href="index.html">Strona główna</a> &nbsp;<a href="html.html">Spis treści</a> &nbsp;<a href="html-tekst.html">&lt; Wstecz</a> &nbsp;<a href="html-linki.html">Odsyłacze i obrazki &gt;</a>
+</body>
+</html>

@@ -416,6 +416,7 @@ przez_posred
         .include "wic64.asm"
         .include "adres.asm"
         .include "html.asm"
+        .include "kolory.asm"
         .include "bank1.asm"
         .include "obraz.asm"
         .include "zakladki.asm"
@@ -508,6 +509,19 @@ spczeka .byte ?
 spat    .byte ?
 spln    .byte ?
 kolor   .byte ?
+ktlo    .byte ?                 ; kolory strony: tlo, tekst, odsylacze, naglowki i <b>
+ktekst  .byte ?
+klink   .byte ?
+knagl   .byte ?
+kbaz    .byte ?                 ; do tego koloru wraca </b>, </a> i </h1>
+klnk    .byte ?                 ; kolor otwartego odsylacza
+akol    .fill 4                 ; z atrybutow znacznika: color, bgcolor, text, link; $ff = nie ma
+kolnaz  .fill 16
+kolnaj  .byte ?
+fontn   .byte ?                 ; ile jest otwartych <font> i co bylo przed kazdym
+fkolor  .fill FONTILE
+fbaz    .fill FONTILE
+flnk    .fill FONTILE
 rvs     .byte ?
 zestaw  .byte ?
 lnk     .byte ?

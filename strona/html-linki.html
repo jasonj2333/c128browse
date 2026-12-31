@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>HTML: Odsyłacze i obrazki</title>
+</head>
+<body>
+<a href="index.html">Strona główna</a> &nbsp;<a href="html.html">Spis treści</a> &nbsp;<a href="html-listy.html">&lt; Wstecz</a> &nbsp;<a href="html-kolory.html">Kolory &gt;</a>
+<hr>
+<h1>ODSYŁACZE I OBRAZKI</h1>
+<h2>Odsyłacz</h2>
+<p>Znacznik <b>a</b> z atrybutem <b>href</b> prowadzi do innej strony.</p>
+<pre><font color="lime">&lt;p&gt;Zobacz &lt;a href="kolory.html"&gt;stronę o kolorach&lt;/a&gt;.&lt;/p&gt;</font></pre>
+<p><font color="silver">Wynik:</font></p>
+<p>Zobacz <a href="kolory.html">stronę o kolorach</a>.</p>
+
+<p>Program podkreśla odsyłacz i dopisuje przed nim numer. Wpisujesz numer i RETURN albo wybierasz odsyłacz kursorem.</p>
+<h2>Rodzaje adresów</h2>
+<pre><font color="lime">druga.html            </font>plik w tym samym folderze
+<font color="lime">zdjecia/kot.html      </font>plik w folderze zdjecia
+<font color="lime">../index.html         </font>plik o folder wyżej
+<font color="lime">/index.html           </font>plik w głównym folderze serwera
+<font color="lime">http://serwer.pl/x    </font>strona na innym serwerze
+<font color="lime">https://serwer.pl/x   </font>to samo, ale przez pośrednik</pre>
+<ul>
+<li>Adres może mieć najwyżej około 240 znaków.</li>
+<li>Odsyłacz może też prowadzić do zwykłego pliku tekstowego .txt.</li>
+<li>W jednej części strony mieści się 250 odsyłaczy.</li>
+</ul>
+<h2>Czego nie ma</h2>
+<ul>
+<li>odsyłaczy do miejsca na tej samej stronie, czyli href="#koniec"</li>
+<li>adresów mailto:, tel: i ftp:</li>
+<li>pobierania plików, na przykład .zip albo .d64</li>
+</ul>
+<h2>Obrazek</h2>
+<p>Znacznik <b>img</b> nie ma zamknięcia. Atrybut <b>src</b> to adres obrazka, a <b>alt</b> to jego opis.</p>
+<pre><font color="lime">&lt;p&gt;&lt;img src="https://vermeer.jasonek.pl/img/ekrany/03_tytul.png"
+alt="ekran gry Vermeer"&gt;&lt;/p&gt;</font></pre>
+<p><font color="silver">Wynik:</font></p>
+<p><img src="https://vermeer.jasonek.pl/img/ekrany/03_tytul.png"
+alt="ekran gry Vermeer"></p>
+
+<p>Na stronie jest odsyłacz z opisem, a obrazek otwiera się na całym ekranie. Do strony wraca dowolny klawisz.</p>
+<ul>
+<li>Działają formaty JPG, PNG, GIF i WebP. Zamienia je pośrednik, więc musi mieć dostęp do obrazka przez internet.</li>
+<li>Adres musi kończyć się rozszerzeniem, na przykład .png.</li>
+<li>Opis alt może mieć 46 znaków. Zawsze go dodawaj, bo bez niego nie wiadomo, co jest na obrazku.</li>
+</ul>
+<h2>Obrazek pod własnym tekstem</h2>
+<p>Do obrazka może też prowadzić zwykły odsyłacz:</p>
+<pre><font color="lime">&lt;p&gt;
+&lt;a href="https://vermeer.jasonek.pl/img/ekrany/04_mapa.png"&gt;Mapa z gry&lt;/a&gt;
+&lt;/p&gt;</font></pre>
+<p><font color="silver">Wynik:</font></p>
+<p>
+<a href="https://vermeer.jasonek.pl/img/ekrany/04_mapa.png">Mapa z gry</a>
+</p>
+<hr>
+<a href="index.html">Strona główna</a> &nbsp;<a href="html.html">Spis treści</a> &nbsp;<a href="html-listy.html">&lt; Wstecz</a> &nbsp;<a href="html-kolory.html">Kolory &gt;</a>
+</body>
+</html>

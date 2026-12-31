@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>HTML: Kolory</title>
+</head>
+<body>
+<a href="index.html">Strona główna</a> &nbsp;<a href="html.html">Spis treści</a> &nbsp;<a href="html-linki.html">&lt; Wstecz</a> &nbsp;<a href="html-petscii.html">Znaki PETSCII &gt;</a>
+<hr>
+<h1>KOLORY</h1>
+<h2>Kolor tekstu</h2>
+<p>Znacznik <b>font</b> z atrybutem <b>color</b> koloruje kawałek tekstu.</p>
+<pre><font color="lime">&lt;p&gt;Lubię &lt;font color="lime"&gt;zielony&lt;/font&gt;
+i &lt;font color="cyan"&gt;błękitny&lt;/font&gt;.&lt;/p&gt;</font></pre>
+<p><font color="silver">Wynik:</font></p>
+<p>Lubię <font color="lime">zielony</font>
+i <font color="cyan">błękitny</font>.</p>
+
+<p>Znaczniki można wkładać jeden w drugi, najwyżej 8 poziomów. Po zamknięciu wraca poprzedni kolor.</p>
+<h2>Kolor nagłówka</h2>
+<p>Nagłówki są żółte. Żeby to zmienić, wstaw font do środka:</p>
+<pre><font color="lime">&lt;h2&gt;&lt;font color="tomato"&gt;Czerwony nagłówek&lt;/font&gt;&lt;/h2&gt;</font></pre>
+<p><font color="silver">Wynik:</font></p>
+<h2><font color="tomato">Czerwony nagłówek</font></h2>
+
+<h2>Kolory całej strony</h2>
+<p>Podaje się je w znaczniku <b>body</b>:</p>
+<pre><font color="lime">&lt;body bgcolor="blue" text="white" link="yellow"&gt;</font></pre>
+
+<pre>bgcolor   tło całego ekranu
+text      zwykły tekst
+link      odsyłacze</pre>
+<p>Każdy atrybut można pominąć. Program dobierze wtedy kolor, który widać na tym tle.</p>
+<p>Zobacz: <a href="kolory-c64.html">niebieskie tło</a>, <a href="kolory-papier.html">białe tło</a>, <a href="kolory-terminal.html">zielony tekst</a></p>
+<h2>Nazwy kolorów</h2>
+<pre><font color="gray">gray      </font>ciemnoszary      <font color="silver">silver    </font>jasnoszary    
+<font color="blue">blue      </font>niebieski        <font color="lightblue">lightblue </font>jasnoniebieski
+<font color="green">green     </font>zielony          <font color="lime">lime      </font>jasnozielony  
+<font color="teal">teal      </font>morski           <font color="cyan">cyan      </font>błękitny      
+<font color="red">red       </font>czerwony         <font color="tomato">tomato    </font>jasnoczerwony 
+<font color="purple">purple    </font>fioletowy        <font color="magenta">magenta   </font>jasnofioletowy
+<font color="brown">brown     </font>brązowy          <font color="yellow">yellow    </font>żółty         
+black     czarny           white     biały</pre>
+<p>Inne nazwy dla tych samych kolorów: grey, navy, aqua, maroon, fuchsia, pink, orange, olive, lightgray.</p>
+<h2>Kod koloru</h2>
+<p>Zamiast nazwy może być kod #RRGGBB: ilość czerwonego, zielonego i niebieskiego, każda od 00 do FF.</p>
+<pre><font color="lime">&lt;p&gt;&lt;font color="#FF5555"&gt;czerwony&lt;/font&gt;
+i &lt;font color="#5F5"&gt;zielony&lt;/font&gt;&lt;/p&gt;</font></pre>
+<p><font color="silver">Wynik:</font></p>
+<p><font color="#FF5555">czerwony</font>
+i <font color="#5F5">zielony</font></p>
+
+<p>Krótki kod #5F5 znaczy to samo co #55FF55. Układ VDC ma 16 kolorów, więc program wybiera najbliższy.</p>
+<h2>Ważne na lekcji</h2>
+<p>Znacznik font i atrybut bgcolor to <b>stary HTML</b>. Na zwykłych stronach kolory ustawia się dziś w CSS. Ta przeglądarka CSS nie czyta, dlatego korzysta ze starego sposobu.</p>
+<hr>
+<a href="index.html">Strona główna</a> &nbsp;<a href="html.html">Spis treści</a> &nbsp;<a href="html-linki.html">&lt; Wstecz</a> &nbsp;<a href="html-petscii.html">Znaki PETSCII &gt;</a>
+</body>
+</html>

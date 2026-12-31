@@ -663,7 +663,8 @@ pisz_numer
         sta pas,x
         inx
         stx nrile
-        lda #MALE|SZARY
+        lda #SZARY
+        jsr kol_szary
         sta ga
         lda #0
         sta gi

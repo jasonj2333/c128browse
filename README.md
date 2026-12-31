@@ -61,13 +61,26 @@ Korzysta ze wspólnego pośrednika z limitem pobrań. Z [własnym pośrednikiem]
 
 ## Co działa
 
-- `br p b strong a ul ol li tr td th h1-h6 hr div center dl pre img(alt) title petscii`; reszta jest pomijana.
+- `br p b strong a ul ol li tr td th h1-h6 hr div center dl pre img(alt) title petscii font(color) body(bgcolor text link)`; reszta jest pomijana.
 - Polskie litery (UTF-8) i encje, zwykłe pliki tekstowe, przekierowania.
-- Kolory jak w TeensyROM: `<b>` jest żółte, a po `</b>` i `</a>` tekst jest biały.
+- Domyślne kolory jak w TeensyROM: `<b>` jest żółte, a po `</b>` i `</a>` tekst jest biały. Strona może podać [własne](#kolory).
 - Wiersze z samą grafiką PETSCII (do 40 znaków) są wyśrodkowane.
 - Jedna część strony ma 320 wierszy. Klawisz N pobiera stronę od nowa i pokazuje następne.
 
 Nie ma jeszcze formularzy na stronach ani pobierania plików. Obrazki otwierają się osobno, na pełnym ekranie. JavaScript nie działa.
+
+## Kolory
+
+```html
+<body bgcolor="blue" text="white" link="yellow">
+To jest <font color="lime">zielony</font> napis.
+```
+
+- Tło jest jedno na cały ekran (rejestr 26 VDC). Kolorowe pola robi się negatywem, kodami PETSCII `12` i `92`.
+- Nazwy 16 kolorów VDC: `black gray blue lightblue green lime teal cyan red tomato purple magenta brown yellow silver white`. Działa też kilka innych, np. `navy`, `orange`, `pink`.
+- Kod `#rrggbb` albo `#rgb` zamienia się w najbliższy z 16 kolorów.
+- Kolory, których strona nie poda, program dobiera do tła. Tekst w kolorze tła dostaje zwykły kolor tekstu.
+- `<font>` można zagnieżdżać do 8 poziomów. Kolory w CSS są pomijane, a pośrednik usuwa je ze stron, które upraszcza.
 
 ## Karta sieciowa
 
@@ -169,6 +182,7 @@ Pliki `ustawienia.php`, `buduj-lokalne.php` i dyskietki są w `.gitignore`, bo m
 | `wic64.asm` | WiC64: polecenia TCP przez port użytkownika |
 | `adres.asm` | składanie adresów względnych |
 | `html.asm` | znaczniki, UTF-8, PETSCII, łamanie wierszy |
+| `kolory.asm` | kolory z `<body>` i `<font>`, kolory pasków |
 | `ekran.asm` | VDC, paski, pomoc |
 | `nawigacja.asm` | przewijanie, odsyłacze, wpisywanie adresu i hasła do wyszukania |
 | `obraz.asm` | obrazki na pełnym ekranie |
@@ -182,7 +196,8 @@ W programie leży za kodem, gdzie po starcie są bufory, a `ekran40` kopiuje go 
 ## Własne strony dla C128
 
 Wystarczy zwykły plik HTML w UTF-8 na serwerze, który odpowiada po `http://`. Folder `strona/` to gotowy przykład:
-`test-znaczniki.html` pokazuje obsługiwane znaczniki, a `test-petscii.html` kolory i grafikę PETSCII.
+`test-znaczniki.html` pokazuje obsługiwane znaczniki, `test-petscii.html` grafikę PETSCII, a `kolory.html` kolory tekstu i tła.
+Pełna instrukcja z przykładami, ściągą i ćwiczeniami zaczyna się na stronie `html.html`.
 
 ## Pochodzenie
 

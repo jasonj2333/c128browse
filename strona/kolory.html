@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Kolory na stronach</title>
+</head>
+<body>
+<a href="index.html">Strona główna</a> &nbsp;<a href="testy.html">Strony testowe</a>
+<hr>
+<h1>KOLORY NA STRONACH</h1>
+<p>Przeglądarka rozumie dwa stare znaczniki HTML: <b>font</b> koloruje kawałek tekstu, a <b>body</b> całą stronę.</p>
+<h2>Przykładowe strony</h2>
+<ul>
+<li><a href="kolory-c64.html">Jak na C64</a>, niebieskie tło</li>
+<li><a href="kolory-papier.html">Papier</a>, białe tło i czarny tekst</li>
+<li><a href="kolory-terminal.html">Zielony monitor</a>, czarne tło i zielony tekst</li>
+<li><a href="kolory-petscii.html">Paski i ramki</a>, kody PETSCII</li>
+</ul>
+<h2>Kolor tekstu</h2>
+<pre>To jest &lt;font color=&quot;lime&quot;&gt;zielony&lt;/font&gt; napis.</pre>
+<p>To jest <font color="lime">zielony</font> napis.</p>
+<p>Znaczniki można wkładać jeden w drugi: <font color="tomato">czerwony, <font color="cyan">błękitny</font> i znowu czerwony</font>, a na końcu zwykły.</p>
+<p>W odsyłaczu też działa: <a href="kolory-c64.html"><font color="yellow">żółty odsyłacz</font></a>.</p>
+<h2>Kolory całej strony</h2>
+<pre>&lt;body bgcolor=&quot;blue&quot; text=&quot;white&quot; link=&quot;yellow&quot;&gt;</pre>
+<ul>
+<li>bgcolor: tło całego ekranu</li>
+<li>text: zwykły tekst</li>
+<li>link: odsyłacze</li>
+</ul>
+<p>Każdy z tych atrybutów można pominąć. Przeglądarka dobierze wtedy kolor pasujący do tła.</p>
+<h2>Szesnaście kolorów</h2>
+<p>To wszystkie kolory trybu 80 kolumn. Można podać nazwę albo kod.</p>
+<pre>       black      #000000  czarny
+<font color="gray"><petscii%12%20%20%20%20%20%20%92></font> gray       #555555  ciemnoszary
+<font color="blue"><petscii%12%20%20%20%20%20%20%92></font> blue       #0000AA  niebieski
+<font color="lightblue"><petscii%12%20%20%20%20%20%20%92></font> lightblue  #5555FF  jasnoniebieski
+<font color="green"><petscii%12%20%20%20%20%20%20%92></font> green      #00AA00  zielony
+<font color="lime"><petscii%12%20%20%20%20%20%20%92></font> lime       #55FF55  jasnozielony
+<font color="teal"><petscii%12%20%20%20%20%20%20%92></font> teal       #00AAAA  morski
+<font color="cyan"><petscii%12%20%20%20%20%20%20%92></font> cyan       #55FFFF  błękitny
+<font color="red"><petscii%12%20%20%20%20%20%20%92></font> red        #AA0000  czerwony
+<font color="tomato"><petscii%12%20%20%20%20%20%20%92></font> tomato     #FF5555  jasnoczerwony
+<font color="purple"><petscii%12%20%20%20%20%20%20%92></font> purple     #AA00AA  fioletowy
+<font color="magenta"><petscii%12%20%20%20%20%20%20%92></font> magenta    #FF55FF  jasnofioletowy
+<font color="brown"><petscii%12%20%20%20%20%20%20%92></font> brown      #AA5500  brązowy
+<font color="yellow"><petscii%12%20%20%20%20%20%20%92></font> yellow     #FFFF55  żółty
+<font color="silver"><petscii%12%20%20%20%20%20%20%92></font> silver     #AAAAAA  jasnoszary
+<font color="white"><petscii%12%20%20%20%20%20%20%92></font> white      #FFFFFF  biały</pre>
+<p>Inny kod, na przykład #FF8800, zamieni się w najbliższy z tych kolorów.</p>
+<h2>O czym pamiętać</h2>
+<ul>
+<li>Tło jest jedno na cały ekran, bo tak działa układ VDC.</li>
+<li>Nagłówki i znacznik b mają własny kolor. Żeby go zmienić, wstaw do środka znacznik font.</li>
+<li>Stylów CSS przeglądarka nie czyta.</li>
+</ul>
+<hr>
+<a href="index.html">Strona główna</a> &nbsp;<a href="testy.html">Strony testowe</a>
+</body>
+</html>

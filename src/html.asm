@@ -24,8 +24,7 @@ nowy_dokument
         lda #1
         sta ostpusta            ; bez pustych wierszy na poczatku
         sta zestaw
-        lda #BIALY
-        sta kolor
+        jsr kol_start
         ldx czn
         lda czl,x
         sta pomin
@@ -371,7 +370,8 @@ tekst1  lda numcz
 
 atrybut lda lnk
         beq +
-        lda #MALE|PODKR|CYJAN
+        lda klnk
+        ora #MALE|PODKR
         ora rvs
         rts
 +       lda kolor
@@ -970,6 +970,11 @@ atrybuty
         lda #0
         sta href
         sta alt
+        lda #$ff
+        ldx #3
+-       sta akol,x
+        dex
+        bpl -
 atr1    jsr bajt
         cmp #'>'
         beq atrk
@@ -1031,9 +1036,12 @@ atrw    lda #0
         bne atrw1
         lda #2
         sta w3
-atrw1   jsr bajt
+atrw1   lda w3
+        bne atrw3
+        jsr atr_kolor
+atrw3   jsr bajt
         cmp #'!'
-        bcc atrw1
+        bcc atrw3
         ldy #0
         sty w2                  ; 0 = bez cudzyslowu
         cmp #'"'
@@ -1087,7 +1095,15 @@ atrzap  ldx w3
 +       pla
         tay
 atrzk   rts
-atralt  cpy #46
+atralt  dex
+        beq +
+        cpy #15                 ; nazwa koloru
+        bcs atrzk
+        jsr mala
+        sta kolnaz,y
+        iny
+        rts
++       cpy #46
         bcs atrzk
         sta alt,y
         iny
@@ -1099,6 +1115,9 @@ atrzak  ldx w3
         bne +
         sta href,y
         rts
++       dex
+        beq +
+        jmp atr_kolzak
 +       sta alt,y
         rts
 t_amp   .text "&amp;"
@@ -1137,10 +1156,10 @@ wykskok jmp $ffff
         inc zr+1
         bne wyk1
 
-zb      lda #ZOLTY
+zb      lda knagl
         sta kolor
         rts
-zbk     lda #BIALY
+zbk     lda kbaz                ; kolor tekstu strony albo najblizszego <font>
         sta kolor
         rts
 zh      jsr akapit
@@ -1161,7 +1180,8 @@ zli     lda #0
 -       stx w3
         lda t_punkt,x
         sta gl
-        lda #MALE|CIEMNY
+        lda #CIEMNY
+        jsr kol_szary
         sta ga
         jsr wstaw
         ldx w3
@@ -1187,7 +1207,8 @@ ztd     lda bylo
 zhr     jsr nl_m
 -       lda #$40                ; kreska
         sta gl
-        lda #MALE|SZARY
+        lda #SZARY
+        jsr kol_szary
         sta ga
         lda #0
         sta gi
@@ -1254,6 +1275,8 @@ zimgkk  rts
 za      lda #0
         sta lnk
         sta numcz
+        lda klink
+        sta klnk
         lda href
         bne +
         rts
@@ -1339,6 +1362,9 @@ zn_     .macro
         .endm
 znaczniki
         #zn_ "br", nl
+        #zn_ "body", zbody
+        #zn_ "font", zfont
+        #zn_ "/font", zfontk
         #zn_ "p", akapit
         #zn_ "/p", akapit
         #zn_ "b", zb
