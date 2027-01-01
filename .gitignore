@@ -10,3 +10,7 @@
 
 /zrzut-*.png
 __pycache__/
+
+# Podgląd stron w zwykłej przeglądarce (litery z ROM-u C128) i jego narzędzia
+/podglad/
+/narzedzia-testowe/podglad/

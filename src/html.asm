@@ -447,6 +447,8 @@ odstepc ldx pre
 prenl   jmp nl
 pretab  lda #' '
         jsr tekst_zn
+        lda dotyt               ; tytul nie zmienia kolumny: wystarczy jedna spacja
+        bne odstk
         lda duzy
         eor #7                  ; duze litery ida co dwie kolumny
         and kol
@@ -611,6 +613,11 @@ petpraw lda #' '                ; kursor w prawo i w dol zostawia puste pola
 petdol  lda kol
         sta w1
         jsr nl
+        lda w1                  ; dalej niz kolumna 40 stoi tylko kursor z wiersza z tekstem, wiec nowy
+        cmp #41                 ; wiersz tez liczymy jako tekst, bo grafika lamie sie co 40 kolumn
+        bcc +
+        sta byltekst
++
 -       lda kol
         cmp w1
         bcs petk
