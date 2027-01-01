@@ -260,21 +260,28 @@ edrys   jsr pas_czysc
         lda #'>'
         sta pas
         ldy #2                  ; tu zacznie sie tekst
-        lda edszuk
+        ldx edszuk
         beq +
+        lda ed_tl-1,x
+        sta zr
+        lda ed_th-1,x
+        sta zr+1
         ldx #0
-        #dop t_szukaj
+        jsr dopisz
         txa
         tay
-+       ldx #0                  ; dlugosc
++       sty tmp
+        ldx #0                  ; dlugosc
 -       lda nowy,x
         beq +
         inx
         bne -
 +       stx eddl
-        txa                     ; pokazujemy koncowe 76 znakow
+        txa                     ; pokazujemy koniec, ktory zmiesci sie w wierszu
+        clc
+        adc tmp
         sec
-        sbc #76
+        sbc #78
         bcs +
         lda #0
 +       tax
@@ -308,12 +315,14 @@ edklaw  jsr wolno
         beq edkas
         cmp #$20                ; spacja tylko w hasle do wyszukania
         bne +
-        lda edszuk
-        beq edklaw
+        ldy edszuk
+        dey
+        bne edklaw
         lda #$20
         bne edznak
 +       ldy edszuk
-        beq +
+        dey
+        bne +
         ldy #8                  ; C= i litera: polska litera w kodzie ISO 8859-2
 -       cmp polklaw,y
         beq edpol
@@ -321,11 +330,11 @@ edklaw  jsr wolno
         bpl -
 +       jsr na_ascii
         bcs edklaw
-edznak  ldy edszuk
-        beq +
-        cpx #SZUKMAX
-        bcs edklaw
-+       cpx #240
+edznak  pha
+        ldy edszuk
+        txa
+        cmp ed_maks,y
+        pla
         bcs edklaw
         sta nowy,x
         lda #0
@@ -342,13 +351,27 @@ edkas   txa
 edzero  lda #0
         sta nowy
         jmp edrys
-edkon   jmp stan
-edok    txa
+edkon   lda edszuk
+        cmp #2
+        bcs +
+        jmp stan
++       lda usttlo
+        sta ktlo
+        jmp ustawienia
+edok    lda edszuk
+        cmp #2
+        bcc +
+        jmp ust_ok
++       txa
         beq edkon
         lda edszuk
         bne szukok
         jsr popraw_adres        ; dopisuje http:// i /
         jmp otworz_nowy
+
+ed_tl   .byte <t_e1, <t_e2, <t_e3, <t_e4
+ed_th   .byte >t_e1, >t_e2, >t_e3, >t_e4
+ed_maks .byte 240, SZUKMAX, UST_POS-1, 110, UST_HASM
 
 ; --- wyszukiwanie: strone z wynikami przygotowuje posrednik (zapytanie ?s,haslo) ----
 SZUKMAX = 40                    ; w najgorszym razie (same %XX) adres nadal sie zmiesci
@@ -364,12 +387,8 @@ szukok  sta rek,x               ; X = dlugosc
         sta rek,x
         dex
         bpl -
-        ldy #0
--       lda t_posred,y
-        sta nowy,y
-        iny
-        cpy #POSDL
-        bne -
+        jsr posr_nowy
+        ldy posdl
         lda #'s'
         sta nowy,y
         iny

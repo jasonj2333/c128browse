@@ -34,7 +34,7 @@ Karta TeensyROM nie jest obsługiwana.
 3. W trybie 128 wpisz `RUN"PRZEGLADARKA"` i przełącz monitor na 80 kolumn.
 
 Gotową dyskietkę pobierzesz z działu [Releases](https://github.com/jasonj2333/c128browse/releases).
-Korzysta ze wspólnego pośrednika z limitem pobrań. Z [własnym pośrednikiem](#pośrednik-https) dyskietkę trzeba [zbudować](#budowanie) samemu.
+Korzysta ze wspólnego pośrednika z limitem pobrań. Adres [własnego pośrednika](#pośrednik-https) wpiszesz w [ustawieniach](#ustawienia), bez budowania dyskietki.
 
 | Klawisz | Działanie |
 |---|---|
@@ -56,6 +56,7 @@ Korzysta ze wspólnego pośrednika z limitem pobrań. Z [własnym pośrednikiem]
 | F | szerokość strony: 80 albo 40 kolumn |
 | STOP | przerwij pobieranie |
 | W | zmień kartę sieciową: Ultimate albo WiC64 |
+| A | [ustawienia](#ustawienia): strona domowa i pośrednik |
 | ? albo HELP | pomoc |
 | X | reset |
 
@@ -116,6 +117,20 @@ Format danych: `C128OBR1`, 2000 bajtów atrybutów VDC (starsze 4 bity to tło),
 Najwyżej 16, w pliku SEQ `ZAKLADKI` na dyskietce, z której uruchomiono program. Dyskietka (plik D64) nie może być zabezpieczona przed zapisem.
 Podmiana dyskietki na nową kasuje zakładki, ale `buduj.php` sam przenosi je z poprzedniej dyskietki o tej samej nazwie.
 Format pliku: bajt 1 albo 2 (2 oznacza wybraną kartę WiC64), potem na przemian tytuł (kody ekranowe) i adres (ASCII), każdy zakończony zerem.
+
+## Ustawienia
+
+Klawisz A otwiera ustawienia. Cyfra wybiera, co zmienić, RETURN zapisuje, a ESC rezygnuje.
+
+1. Strona domowa: otwiera się po starcie i po naciśnięciu H (najwyżej 127 znaków).
+2. Adres pośrednika, np. `http://serwer/posrednik/` (najwyżej 80 znaków, tylko `http://`). Można też wpisać cały adres z hasłem.
+3. Hasło pośrednika (`klucz` z `ustawienia.php`, najwyżej 28 znaków). Na ekranie ustawień widać gwiazdki.
+4. Pokazana strona staje się domową.
+5. Powrót do adresów, z którymi zbudowano dyskietkę.
+
+Zapis trafia do pliku `USTAWIENIA` na dyskietce, z której uruchomiono program. Hasło jest w nim zwykłym tekstem, więc takiej dyskietki nie udostępniaj.
+`buduj.php` przenosi ten plik na nową dyskietkę o tej samej nazwie, tak jak zakładki.
+Zakładki do stron https pamiętają pośrednika, przez którego je zapisano.
 
 ## Pośrednik HTTPS
 
@@ -190,6 +205,7 @@ Pliki `ustawienia.php`, `buduj-lokalne.php` i dyskietki są w `.gitignore`, bo m
 | `obraz.asm` | obrazki na pełnym ekranie |
 | `bank1.asm` | drugi bank pamięci 64 KB: zakładki, historia i strona zasłonięta obrazkiem |
 | `zakladki.asm` | zakładki, zapis na dyskietce, numery odsyłaczy |
+| `ustaw.asm` | ustawienia: strona domowa i pośrednik |
 | `teksty.asm`, `znaki.asm`, `kodowanie.asm` | napisy, tablice i kształty znaków |
 
 Obrazek na ekran 40 kolumn (`src/ekran40.bin`: bitmapa hires 8000 bajtów, od 8192 kolory) robi `narzedzia-testowe/ekran40.py`.

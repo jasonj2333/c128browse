@@ -59,10 +59,10 @@ t_rozsz .text "jpggifpngpegebp"
 czy_obraz
         ldx #0
 -       lda nowy,x
-        cmp t_posred,x
+        cmp posr,x
         bne czyo1
         inx
-        cpx #POSDL
+        cpx posdl
         bne -
         lda nowy,x              ; adres posrednika, juz z "i,"
         cmp #'i'
@@ -87,18 +87,20 @@ czyo1   lda #0
         beq +
         inx
         bne -
-+       cpx #248-POSDL
++       txa
+        clc
+        adc posdl
         bcs czyok
+        cmp #248
+        bcs czyok
+        tay
 -       lda nowy,x
-        sta nowy+POSDL,x
+        sta nowy,y
+        dey
         dex
         cpx #$ff
         bne -
-        ldx #POSDL-1
--       lda t_posred,x
-        sta nowy,x
-        dex
-        bpl -
+        jsr posr_nowy
 czywst  ldx #0                  ; robimy miejsce na "i,"
 -       lda nowy,x
         beq +
@@ -109,12 +111,16 @@ czywst  ldx #0                  ; robimy miejsce na "i,"
 -       lda nowy,x
         sta nowy+2,x
         dex
-        cpx #POSDL-1
+        txa
+        clc
+        adc #1
+        cmp posdl
         bne -
+        tax
         lda #'i'
-        sta nowy+POSDL
+        sta nowy,x
         lda #','
-        sta nowy+POSDL+1
+        sta nowy+1,x
         clc
 czyok   rts
 

@@ -243,6 +243,7 @@ strona('przegladarka.html','Przeglądarka C128','''<h1>PRZEGLĄDARKA C128</h1>
 <li>wyświetla polskie litery zapisane w UTF-8</li>
 <li>otwiera odsyłacze po wpisaniu ich numeru</li>
 <li>zapisuje zakładki na dyskietce</li>
+<li>pozwala wpisać własną stronę domową i adres pośrednika (klawisz A)</li>
 <li>pamięta 12 ostatnich adresów, do których można wrócić</li>
 <li>dzieli bardzo długie strony na części</li>
 <li>przełącza szerokość strony między 80 a 40 kolumnami</li>
@@ -284,9 +285,20 @@ strona('przegladarka-obsluga.html','Uruchomienie i klawisze','''<h1>URUCHOMIENIE
 <petscii%9e>N, P                <petscii%05>następna, poprzednia część długiej strony
 <petscii%9e>F                   <petscii%05>szerokość: 80 albo 40 kolumn
 <petscii%9e>STOP                <petscii%05>przerwij pobieranie
+<petscii%9e>A                   <petscii%05>ustawienia
 <petscii%9e>? albo HELP         <petscii%05>pomoc
 <petscii%9e>X                   <petscii%05>koniec (reset C128)
 </pre>
+<h2>Ustawienia</h2>
+<p>Klawisz <b>A</b> otwiera ustawienia. Możesz tam wpisać:</p>
+<ul>
+<li>stronę domową, która otwiera się na początku i po naciśnięciu H</li>
+<li>adres pośrednika, czyli programu na serwerze, który otwiera strony https i obrazki</li>
+<li>hasło pośrednika, jeśli je ma</li>
+</ul>
+<p>Naciśnij cyfrę, popraw tekst i naciśnij RETURN. Klawisz SHIFT z CLR kasuje cały tekst, a ESC rezygnuje ze zmiany.</p>
+<p>Cyfra 4 ustawia jako domową stronę, którą właśnie oglądasz. Cyfra 5 przywraca adresy, z którymi powstała dyskietka.</p>
+<p>Ustawienia zapisują się na dyskietce w pliku USTAWIENIA.</p>
 <h2>Zakładki</h2>
 <p>Przeglądarka zapisuje je na dyskietce, z której została uruchomiona. Mieści się ich 16. Dyskietka nie może być zabezpieczona przed zapisem.</p>''',wroc=PR,nast=('przegladarka-dzialanie.html','Jak to działa'))
 strona('przegladarka-dzialanie.html','Jak działa przeglądarka','''<h1>JAK DZIAŁA PRZEGLĄDARKA</h1>

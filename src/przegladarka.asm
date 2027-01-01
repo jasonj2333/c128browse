@@ -8,10 +8,10 @@
 
 ; --- pamiec -------------------------------------------------------------
 ; $1c01  program
-; $6c00  zmienne i bufory
+; $6a00  zmienne i bufory
 ; $8000  adresy odsylaczy z pokazanej czesci strony
 ; Zakladki i historia sa w drugim banku pamieci (bank1.asm).
-DANE    = $6c00
+DANE    = $6a00
 ODNPULA    = $8000
 PULAKON = $bf                   ; od tej strony pamieci pula jest pelna
 
@@ -146,6 +146,7 @@ start   lda #$0e                ; RAM do $bfff, KERNAL i I/O
         jsr vdcinit
         lda #80
         sta maks
+        jsr ust_start
         jsr strona_startowa
 
 petla   jsr wolno
@@ -179,8 +180,8 @@ klawisze
         .byte 32, $85, $88, 19, 147
         .byte $55, $52, $42, 20, $5f
         .byte $48, $4e, $50, $46, $58, $57
-        .byte 132, $3f, $4c, $5a, $44, $4b, $53, 0
-akcjelista = [w_dol, w_gore, nast_odn, poprz_odn, otworz_odn, str_dol, str_gore, str_dol, na_poczatek, na_koniec, edytuj_adres, odswiez_r, wstecz, wstecz, wstecz, strona_startowa, nast_czesc, poprz_czesc, zmien_szer, wyjscie, zmien_karte, pomoc, pomoc, zmien_num, zakl_lista, zakl_dodaj, zakl_usun, szukaj]
+        .byte 132, $3f, $4c, $5a, $44, $4b, $53, $41, 0
+akcjelista = [w_dol, w_gore, nast_odn, poprz_odn, otworz_odn, str_dol, str_gore, str_dol, na_poczatek, na_koniec, edytuj_adres, odswiez_r, wstecz, wstecz, wstecz, strona_startowa, nast_czesc, poprz_czesc, zmien_szer, wyjscie, zmien_karte, pomoc, pomoc, zmien_num, zakl_lista, zakl_dodaj, zakl_usun, szukaj, ustawienia]
 akcjel  .byte <akcjelista
 akcjeh  .byte >akcjelista
 fkody   .byte $85, $89, $86, $8a, $87, $8b, $88, $8c
@@ -209,11 +210,15 @@ wolno   lda #0
 ; --- otwieranie stron -----------------------------------------------------
 strona_startowa
         ldx #0
--       lda t_start,x
+-       lda ust+UST_DOM,x
         sta nowy,x
-        beq otworz_nowy
+        beq +
         inx
         bne -
++       jsr popraw_adres        ; moze tez zaczynac sie od https:// albo byc bez http://
+        bcc otworz_nowy
+        #kom t_zlyadr, CZERW
+        rts
 
 otworz_odn
         lda wyb
@@ -394,20 +399,30 @@ przez_posred
         beq +
         inx
         bne -
-+       cpx #250-POSDL
++       txa
+        clc
+        adc posdl
         bcs +
+        cmp #250
+        bcs +
+        tay
 -       lda nowy+8,x            ; od konca, bo obszary zachodza na siebie
-        sta nowy+POSDL,x
+        sta nowy,y
+        dey
         dex
         cpx #$ff
         bne -
-        ldx #POSDL-1
--       lda t_posred,x
-        sta nowy,x
-        dex
-        bpl -
+        jsr posr_nowy
         clc
 +       rts
+; adres posrednika na poczatek "nowy"
+posr_nowy
+        ldx posdl
+-       lda posr-1,x
+        sta nowy-1,x
+        dex
+        bne -
+        rts
 
         .include "nawigacja.asm"
         .include "ekran.asm"
@@ -421,6 +436,7 @@ przez_posred
         .include "bank1.asm"
         .include "obraz.asm"
         .include "zakladki.asm"
+        .include "ustaw.asm"
         .include "teksty.asm"
 koniec
         .cerror * > DANE, "program zachodzi na zmienne"
@@ -434,8 +450,12 @@ OBRAZ   .binary "ekran40.bin"
 adres   .fill 256               ; adres pokazanej strony
 nowy    .fill 256
 href    .fill 256
+ust     .fill 256               ; ustawienia: strona domowa, adres posrednika, jego haslo (ustaw.asm)
 rek     .fill 256               ; rekord zakladki z banku 1; takze wpisane haslo
 uhost   .fill 128
+posr    .fill 128               ; caly adres posrednika, zakonczony znakiem zapytania
+usttlo  .byte ?                 ; tlo strony na czas wpisywania ustawien
+posdl   .byte ?                 ; jego dlugosc
 alt     .fill 48
 nazwa   .fill 16
 atryb   .fill 16
@@ -544,7 +564,7 @@ dotyt   .byte ?
 tytn    .byte ?
 przes   .byte ?
 eddl    .byte ?
-edszuk  .byte ?                 ; 1 = wpisywane jest haslo do wyszukania
+edszuk  .byte ?                 ; 0 = adres, 1 = haslo do wyszukania, 2-4 = ustawienia
 w1      .byte ?
 w2      .byte ?
 w3      .byte ?
@@ -567,4 +587,4 @@ zakld   .byte ?
 DANEKON
         .endv
         .cerror DANEKON > ODNPULA, "zmienne zachodza na adresy odsylaczy"
-        .cerror (<adres) + (<nowy) + (<href) + (<rek) != 0, "bufory musza zaczynac sie od pelnej strony"
+        .cerror (<adres) + (<nowy) + (<href) + (<rek) + (<ust) != 0, "bufory musza zaczynac sie od pelnej strony"

@@ -1,9 +1,9 @@
 ; --- teksty ---------------------------------------------------------------------
         .include "znaki.asm"
 t_start .text ADRES_START, 0
-t_posred .text POSREDNIK
-POSDL   = * - t_posred
-        .cerror POSDL < 8 || POSDL > 120, "zla dlugosc adresu posrednika"
+        .cerror * - t_start > UST_POS, "za dlugi adres strony startowej"
+t_posred .text POSREDNIK, 0
+        .cerror * - t_posred < 9 || * - t_posred > 121, "zla dlugosc adresu posrednika"
         .enc "ekr"
 t_kart      .text "   U2+ WiC64"             ; wskaznik karty, po 6 znakow
 t_szukam    .text "Szukam karty sieciowej...", $ff
@@ -57,16 +57,47 @@ t_pomoc
         .text "L                          pokaż albo ukryj numery odsyłaczy", $ff
         .text "F                          szerokość strony: 80 albo 40 kolumn", $ff
         .text "N, P                       następna, poprzednia część długiej strony", $ff
-        .text "W                          karta sieciowa: Ultimate albo WiC64", $ff
+        .text "W, A                       karta sieciowa, ustawienia (strona domowa itp.)", $ff
         .text "X                          koniec (reset C128)", $ff
         .text "Strony https://, obrazki i wyszukiwanie obsługuje pośrednik na serwerze.", $ff
+t_ustaw
+        .text "USTAWIENIA", $ff
+        .byte $ff
+        .text "1  Strona domowa (klawisz H i start programu)", $ff
+        .byte $fe
+        .byte $ff
+        .text "2  Adres pośrednika", $ff
+        .byte $fe
+        .byte $ff
+        .text "3  Hasło pośrednika", $ff
+        .byte $fe
+        .byte $ff
+        .text "4  Ustaw pokazaną stronę jako domową", $ff
+        .text "5  Przywróć adresy, z którymi zbudowano tę dyskietkę", $ff
+        .byte $ff
+        .text "Pośrednik to program na serwerze. Otwiera strony https:// i obrazki,", $ff
+        .text "szuka też w Wikipedii. Jego adres musi zaczynać się od http://.", $ff
+        .text "Ustawienia zapisują się na dyskietce w pliku USTAWIENIA.", $ff
+        .byte $fd
+t_ustkl     .text "Naciśnij 1-5 albo ESC, żeby wrócić do strony.", $ff
+t_ustzap    .text "Zapisuję ustawienia na dyskietce...", $ff
+t_ustok     .text "Zapisane. Naciśnij 1-5 albo ESC, żeby wrócić do strony.", $ff
+t_ustcz     .text "Czytam ustawienia z dyskietki...", $ff
+t_ustbrak   .text "(bez hasła)", $ff
+t_usthttp   .text "Adres pośrednika musi zaczynać się od http://.", $ff
+t_ustdl     .text "Ten adres jest za długi.", $ff
+t_ustzn     .text "W haśle mogą być tylko litery (bez polskich), cyfry, minus i podkreślenie.", $ff
+t_ustzakl   .text "Tej strony nie da się ustawić jako domowej.", $ff
+t_e1        .text "Szukaj w Wikipedii: ", $ff
+t_e2        .text "Strona domowa: ", $ff
+t_e3        .text "Adres pośrednika: ", $ff
+t_e4        .text "Hasło pośrednika: ", $ff
 t_nr        .text "Odsyłacz numer: ", $ff
 t_obraz     .text "[Obraz", $ff
 t_obrpob    .text "Pobieram obrazek... (STOP przerywa, potem dowolny klawisz wraca)", $ff
 t_obrzly    .text "Nie da się pokazać tego obrazka, kod ", $ff
 OBRZLYDL = * - t_obrzly - 1
 t_obrucz    .text "Obrazek niepełny: pobieranie zostało przerwane.", $ff
-t_szukaj    .text "Szukaj w Wikipedii: ", $ff
 t_nropis    .text "RETURN otwiera, DEL kasuje, ESC rezygnuje", $ff
 t_nrzly     .text "W tej części strony nie ma odsyłacza o tym numerze.", $ff
 t_ztytul    .text "Zakładki", $ff

@@ -521,21 +521,7 @@ pom1    jsr pas_czysc
         sta w4
         bcc +
         inc w4+1
-+       ldy i1
-        jsr adrekr
-        jsr vadres
-        ldy #0
--       lda pas,y
-        jsr vpisz
-        iny
-        cpy #80
-        bne -
-        jsr naatr
-        lda #<(D_PUSTY+80)
-        sta skad
-        lda #>(D_PUSTY+80)
-        sta skad+1
-        jsr kopia80
++       jsr pas_wiersz
         inc i1
         lda i1
         cmp #WYS+1
@@ -549,6 +535,23 @@ pom1    jsr pas_czysc
         jsr pomtlo
         jsr rysuj
         jmp stan
+; "pas" jako zwykly wiersz nr i1 na ekranie
+pas_wiersz
+        ldy i1
+        jsr adrekr
+        jsr vadres
+        ldy #0
+-       lda pas,y
+        jsr vpisz
+        iny
+        cpy #80
+        bne -
+        jsr naatr
+        lda #<(D_PUSTY+80)
+        sta skad
+        lda #>(D_PUSTY+80)
+        sta skad+1
+        jmp kopia80
 pomtlo  sta ktlo
         jsr tlo_strony
         jmp pasek_gora
