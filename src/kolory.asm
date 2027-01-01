@@ -110,9 +110,17 @@ zfont   ldx fontn
         sta fbaz,x
         lda klnk
         sta flnk,x
+        lda duzy
+        sta fduz,x
 +       inc fontn
         bne +
         dec fontn
++       lda akol+4              ; size: od 5 duze litery
+        bmi +
+        cmp #5
+        lda #0
+        rol a
+        sta duzy
 +       lda akol
         bmi zfontw              ; bez koloru
         jsr kol_widac
@@ -137,6 +145,8 @@ zfontk  ldx fontn
         sta kbaz
         lda flnk,x
         sta klnk
+        lda fduz,x
+        sta duzy
         rts
 
 ; nazwa atrybutu w "atryb": jesli to kolor, w3 = 3 + jego numer
@@ -162,20 +172,47 @@ atrk1   ldy #0
         bne -
         inc w2
         lda w2
-        cmp #7
+        cmp #8
         bcc atrk1
         rts
-t_atrkol .text "color", 0, "bgcolor", 0, "text", 0, "link", 0
+t_atrkol .text "color", 0, "bgcolor", 0, "text", 0, "link", 0, "size", 0
 
 ; wartosc atrybutu: Y = dlugosc, w3 = 3 + numer koloru
 atr_kolzak
         lda #0
         sta kolnaz,y
+        lda w3
+        cmp #7
+        beq atr_wielk
         jsr kol_nazwa
         bcs +
         ldx w3
         sta akol-3,x
 +       rts
+; size: 1-7 albo wzgledem zwyklego 3: +1, -1; akol+4 = 0-7
+atr_wielk
+        ldx kolnaz
+        lda kolnaz+1
+        cpx #'+'
+        beq +
+        cpx #'-'
+        beq ++
+        txa                     ; sama cyfra
+        sec
+        sbc #'0'
+        bcc atrwn
+        cmp #10
+        bcs atrwn
+        bcc atrwz
++       sec
+        sbc #'0'-3
+        bcc atrwn
+        cmp #13
+        bcs atrwn
+        bcc atrwz
++       lda #2                  ; ujemne: mniejsze, czyli zwykle litery
+atrwz   sta akol+4
+atrwn   rts
 
 ; kolnaz: nazwa angielska, #rrggbb albo #rgb. C=0: A = kolor VDC
 kol_nazwa

@@ -61,10 +61,10 @@ Korzysta ze wspólnego pośrednika z limitem pobrań. Z [własnym pośrednikiem]
 
 ## Co działa
 
-- `br p b strong a ul ol li tr td th h1-h6 hr div center dl pre img(alt) title petscii font(color) body(bgcolor text link)`; reszta jest pomijana.
+- `br p b strong a ul ol li tr td th h1-h6 hr div center dl pre img(alt) title petscii font(color size) body(bgcolor text link)`; reszta jest pomijana.
 - Polskie litery (UTF-8) i encje, zwykłe pliki tekstowe, przekierowania.
 - Domyślne kolory jak w TeensyROM: `<b>` jest żółte, a po `</b>` i `</a>` tekst jest biały. `<strong>` jest jasnoczerwone.
-- Nagłówki różnią się wyglądem: `h1` to pasek przez cały ekran, `h2` ma kreskę pod spodem, `h3` jest żółty, a `h4`, `h5` i `h6` mają inne kolory. Na innym tle niż czarne program dobiera kolory, które na nim widać. Strona może podać [własne kolory](#kolory).
+- Nagłówki różnią się wyglądem: `h1` to duże litery na pasku przez cały ekran, `h2` ma kreskę pod spodem, `h3` jest żółty, a `h4`, `h5` i `h6` mają inne kolory. `<font size>` od 5 do 7 daje litery dwa razy większe. Na innym tle niż czarne program dobiera kolory, które na nim widać. Strona może podać [własne kolory](#kolory).
 - Wiersze z samą grafiką PETSCII (do 40 znaków) są wyśrodkowane.
 - Jedna część strony ma 320 wierszy. Klawisz N pobiera stronę od nowa i pokazuje następne.
 
@@ -184,6 +184,7 @@ Pliki `ustawienia.php`, `buduj-lokalne.php` i dyskietki są w `.gitignore`, bo m
 | `adres.asm` | składanie adresów względnych |
 | `html.asm` | znaczniki, UTF-8, PETSCII, łamanie wierszy |
 | `kolory.asm` | kolory z `<body>` i `<font>`, kolory pasków |
+| `duze.asm` | duże litery w `h1` i `<font size>`: składanie z ćwiartek znaków |
 | `ekran.asm` | VDC, paski, pomoc |
 | `nawigacja.asm` | przewijanie, odsyłacze, wpisywanie adresu i hasła do wyszukania |
 | `obraz.asm` | obrazki na pełnym ekranie |

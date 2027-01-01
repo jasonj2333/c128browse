@@ -678,7 +678,7 @@ pisz_numer
 -       ldx zakld
         lda pas,x
         sta gl
-        jsr wstaw
+        jsr wstaw1
         inc zakld
         lda zakld
         cmp nrile

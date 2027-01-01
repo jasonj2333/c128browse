@@ -329,6 +329,7 @@ strona('test-znaczniki.html','Test: znaczniki','''<h1>Nagłówek h1</h1>
 <h5>Nagłówek h5</h5>
 <h6>Nagłówek h6</h6>
 <p>Zwykły akapit. <b>Tekst w znaczniku b</b> i <strong>w znaczniku strong</strong>, a potem znowu zwykły.</p>
+<p>Zwykłe litery, <font size="7">duże Żółć</font> i znowu zwykłe.</p>
 <p>Małe litery: ą ć ę ł ń ó ś ź ż. Wielkie: Ą Ć Ę Ł Ń Ó Ś Ź Ż.<br>
 Zażółć gęślą jaźń. PCHNĄĆ W TĘ ŁÓDŹ JEŻA LUB OŚM SKRZYŃ FIG.</p>
 <p>Encje: &lt; &gt; &amp; &quot; &copy; &deg; &hellip; &bdquo;cudzysłów&rdquo; &ndash; myślnik, &#261; &#x142;. Znaki: @ # $ % ^ * ( ) [ ] { } \\ | ~ ` _</p>

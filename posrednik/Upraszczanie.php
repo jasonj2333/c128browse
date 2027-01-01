@@ -581,7 +581,8 @@ final class Upraszczanie
         if ($z > 'h3') {
             $h = str_replace('<b>', '', $h);    // żółty kolor po odsyłaczu pasuje tylko do h1-h3
         }
-        $this->dodaj("<$z>$h</$z>", intdiv($dl, 74) + 3, $ods, $baj);
+        // h1 ma litery dwa razy większe: 39 w wierszu, po dwa wiersze ekranu
+        $this->dodaj("<$z>$h</$z>", $z === 'h1' ? 2 * intdiv($dl, 35) + 4 : intdiv($dl, 74) + 3, $ods, $baj);
     }
 
     private function tabela(DOMElement $t): void

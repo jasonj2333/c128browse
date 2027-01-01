@@ -21,6 +21,7 @@ nowy_dokument
         sta baza+1
         sta numcz
         sta nagl
+        sta duzy
         jsr zeruj_odn
         lda #1
         sta ostpusta            ; bez pustych wierszy na poczatku
@@ -43,27 +44,44 @@ zeruj_odn
         rts
 
 ; wstawia znak gl/ga/gi; gdy wiersz jest pelny, najpierw go lamie
-wstaw   ldx kol
-        cpx maks
+; wstaw1: zawsze zwykla wielkosc; wstaw: wedlug gd, duzy znak zajmuje dwie kolumny
+wstaw1  lda #0
+        sta gd
+wstaw   lda kol
+        clc
+        adc gd
+        cmp maks
         bcc +
         jsr zawin
-        ldx kol
-+       lda gl
++       ldx kol
+        lda gd
+        jsr wstpol
+        lda gd
+        beq +
+        lda #2
+        jsr wstpol
++       stx kol
+        lda #1
+        sta bylo
+        rts
+
+wstpol  sta lin_du,x
+        lda gl
         sta lin_zn,x
         lda ga
         sta lin_at,x
         lda gi
         sta lin_ln,x
-        inc kol
-        lda #1
-        sta bylo
+        inx
         rts
 
 ; lamie wiersz za ostatnia spacja, a jej nie ma - w tym miejscu
 zawin   lda ostsp
-        beq wypchnij
+        beq zawbez
         cmp wciecie
-        beq wypchnij
+        bne +
+zawbez  jmp wypchnij
++
         sta w1
         tax                     ; slowo do przeniesienia
         ldy #0
@@ -75,13 +93,18 @@ zawin   lda ostsp
         sta prz_at,y
         lda lin_ln,x
         sta prz_ln,y
+        lda lin_du,x
+        sta prz_du,y
         inx
         iny
         bne -
 +       sty w2
         ldx w1                  ; bez spacji, na ktorej lamiemy
         dex
-        stx kol
+        lda lin_du,x
+        beq +
+        dex
++       stx kol
         lda #0
         sta odnzer
         jsr wypchnij
@@ -93,6 +116,8 @@ zawin   lda ostsp
         sta lin_zn,x
         lda prz_at,y
         sta lin_at,x
+        lda prz_du,y
+        sta lin_du,x
         lda prz_ln,y
         beq zaw1
         lda odnzer              ; po pominietym wierszu numeracja zaczela sie od nowa
@@ -128,6 +153,7 @@ wypchnij
         sta lin_at,x
         lda #0
         sta lin_ln,x
+        sta lin_du,x
         inx
         bne -
 +       stx kol
@@ -158,7 +184,20 @@ zapisz_wiersz
         lda nagl
         beq +
         jsr nag_wiersz
-+       lda pelne
++       ldx #0                  ; czy sa w nim duze litery
+-       cpx kol
+        bcs zaprz0
+        lda lin_du,x
+        bne +
+        inx
+        bne -
++       lda #1
+        jsr zaprzad
+        lda #2
+        .byte $2c               ; pomija lda #0
+zaprz0  lda #0
+zaprzad sta rzad
+        lda pelne
         bne zapk
         lda pomin
         ora pomin+1
@@ -188,11 +227,17 @@ zapisz_wiersz
         jmp dodaj_odn           ; odsylacz, ktory ciagnie sie do nastepnego wiersza
 zapk    rts
 
-zapw    lda dok+1
+zapw    lda dok
+        ldx rzad
+        dex
+        bne +
+        clc                     ; duze litery: oba rzedy w tej samej czesci strony
+        adc #1
++       tax
+        lda dok+1
         cmp #>DOKMAX
         bcc +
-        lda dok
-        cmp #<DOKMAX
+        cpx #<DOKMAX
         bcc +
 zappel  lda #1
         sta pelne
@@ -265,7 +310,7 @@ zapvdc  lda dok
         ldx #0
 -       cpx kol
         bcs +
-        lda lin_zn,x
+        jsr du_znak
         jsr vpisz
         inx
         bne -
@@ -286,7 +331,7 @@ zapvdc  lda dok
         ldx #0
 -       cpx kol
         bcs +
-        lda lin_at,x
+        jsr du_atr
         jsr vpisz
         inx
         bne -
@@ -344,8 +389,10 @@ tekst_zn
         sta spczeka
         lda bylo
         beq tekst1
-        ldx kol
-        cpx maks
+        lda kol
+        clc
+        adc spdu
+        cmp maks
         bcc +
         jsr wypchnij            ; spacja na koncu wiersza znika
         jmp tekst1
@@ -355,6 +402,8 @@ tekst_zn
         sta ga
         lda spln
         sta gi
+        lda spdu
+        sta gd
         jsr wstaw
         lda kol
         sta ostsp
@@ -367,6 +416,8 @@ tekst1  lda numcz
         sta ga
         lda lnk
         sta gi
+        lda duzy
+        sta gd
         jsr wstaw
         lda #1
         sta byltekst
@@ -396,8 +447,9 @@ odstepc ldx pre
 prenl   jmp nl
 pretab  lda #' '
         jsr tekst_zn
-        lda kol
-        and #7
+        lda duzy
+        eor #7                  ; duze litery ida co dwie kolumny
+        and kol
         bne pretab
         rts
 odstep  ldx pre
@@ -416,6 +468,8 @@ odstep  ldx pre
 +       sta spczeka
         jsr atrybut
         sta spat
+        lda duzy
+        sta spdu
         lda lnk
         sta spln
 odstk   rts
@@ -475,6 +529,8 @@ petzn   pha
         sta ga
         lda spln
         sta gi
+        lda spdu
+        sta gd
         jsr wstaw
 petz1   lda #0
         sta spczeka
@@ -504,7 +560,7 @@ petz1   lda #0
         sta gi
         lda #0                  ; grafiki nie lamiemy na spacjach
         sta ostsp
-        jsr wstaw
+        jsr wstaw1
         lda #1
         sta bylpet
 petk    rts
@@ -986,7 +1042,7 @@ atrybuty
         sta href
         sta alt
         lda #$ff
-        ldx #3
+        ldx #4
 -       sta akol,x
         dex
         bpl -
@@ -1194,18 +1250,23 @@ zhnr    pha
         sta nagl
         lda kbaz
         sta hbaz
+        lda duzy
+        sta hduz
         lda #0
+        sta duzy
         sta nagdl
         ldx ktlo
         ldy nagl
         dey
         bne +
+        sty lin_du
         sty lin_ln              ; h1: tekst odsuniety o jedna spacje od brzegu paska
         lda #' '
         sta lin_zn
         lda #MALE|BIALY
         sta lin_at
         iny
+        sty duzy
         sty wciecie
         sty kol
         sty ostsp
@@ -1244,7 +1305,7 @@ zhkon   lda nagl
         sta ga
         lda #0
         sta gi
-        jsr wstaw
+        jsr wstaw1
         jmp -
 +       jsr nl_m
         lda #1                  ; kreska zastepuje pusty wiersz pod naglowkiem
@@ -1256,7 +1317,9 @@ zhkon1  lda #0
         bne +
         sta wciecie
         sta kol
-+       lda hbaz
++       lda hduz
+        sta duzy
+        lda hbaz
         sta kbaz
         sta kolor
 zhkonk  rts
@@ -1289,6 +1352,7 @@ nag_wiersz
         sta lin_zn,y
         lda #0
         sta lin_ln,y
+        sta lin_du,y
         pla
         iny
         bne -
@@ -1316,7 +1380,7 @@ zli     lda #0
         lda #CIEMNY
         jsr kol_szary
         sta ga
-        jsr wstaw
+        jsr wstaw1
         ldx w3
         inx
         cpx #3
@@ -1345,7 +1409,7 @@ zhr     jsr nl_m
         sta ga
         lda #0
         sta gi
-        jsr wstaw
+        jsr wstaw1
         lda kol
         cmp maks
         bne -

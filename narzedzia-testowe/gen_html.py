@@ -117,9 +117,9 @@ a to jego drugi wiersz.</p>''') + '''
 <p>Ala     ma
 kota</p>''') + '''
 <h2>Nagłówki</h2>
-<p>Nagłówki to znaczniki od h1 (najważniejszy) do h6. W zwykłej przeglądarce różnią się wielkością. Na C128 litery mają jedną wielkość, więc każdy poziom wygląda inaczej:</p>
+<p>Nagłówki to znaczniki od h1 (najważniejszy) do h6. W zwykłej przeglądarce różnią się wielkością. C128 ma tylko dwie wielkości liter, więc poziomy różnią się też wyglądem:</p>
 <ul>
-<li><b>h1</b> to pasek przez cały ekran</li>
+<li><b>h1</b> to duże litery na pasku przez cały ekran</li>
 <li><b>h2</b> ma kreskę pod spodem</li>
 <li><b>h3</b> to żółty tekst</li>
 <li><b>h4</b>, <b>h5</b> i <b>h6</b> mają inne kolory: zielony, fioletowy i szary</li>
@@ -132,7 +132,17 @@ kota</p>''') + '''
 <h4>Dyskietki</h4>
 <h5>Gry</h5>
 <h6>Przygodowe</h6>''') + '''
-<p>Tytuł strony daj w h1, a jej części w h2. Poziomy wybieraj według ważności, a nie dla koloru.</p>
+<p>Tytuł strony daj w h1, a jej części w h2. Poziomy wybieraj według ważności, a nie dla wyglądu.</p>
+<p>W h1 mieści się w wierszu około 39 liter. Dłuższy tytuł przejdzie do następnego wiersza.</p>
+<h2>Duże litery</h2>
+<p>Dowolny tekst powiększysz znacznikiem <b>font</b> z atrybutem <b>size</b>. Liczby od 1 do 4 dają zwykłe litery, a od 5 do 7 litery dwa razy większe.</p>
+''' + pr('<p>Cena: <font size="7">100 zł</font> za sztukę</p>') + '''
+<ul>
+<li>Działa też size="+2", czyli o 2 więcej niż zwykłe 3.</li>
+<li>Można podać naraz wielkość i kolor: size="7" color="lime".</li>
+<li>Znaki z petscii zostają zwykłej wielkości.</li>
+<li>To stary HTML. Dziś wielkość ustawia się w CSS, własnością font-size.</li>
+</ul>
 <h2>Wyróżnienie</h2>
 <p>Znacznik <b>b</b> wyróżnia tekst kolorem żółtym, a <b>strong</b> jasnoczerwonym. Strong znaczy, że tekst jest naprawdę ważny, na przykład ostrzeżenie. W zwykłej przeglądarce oba są pogrubione.</p>
 ''' + pr('<p>Weź <b>dyskietkę</b>. <strong>Nie dotykaj krążka!</strong></p>') + '''
@@ -349,9 +359,9 @@ strona('html-sciaga.html', '''
 ''' + wiersze([('<title>...</title>', 'tytuł na górnym pasku, 46 znaków'), ('<body bgcolor text link>', 'kolory tła, tekstu i odsyłaczy'),
     ('<!-- ... -->', 'komentarz, niewidoczny'), ('<script>, <style>', 'pomijane razem z zawartością')]) + '''
 <h2>Tekst</h2>
-''' + wiersze([('<h1>...</h1>', 'nagłówek strony, pasek przez cały ekran'), ('<h2>...</h2>', 'nagłówek z kreską'), ('<h3>...</h3>', 'nagłówek żółty'),
+''' + wiersze([('<h1>...</h1>', 'tytuł strony, duże litery na pasku'), ('<h2>...</h2>', 'nagłówek z kreską'), ('<h3>...</h3>', 'nagłówek żółty'),
     ('<h4> <h5> <h6>', 'nagłówki zielony, fioletowy i szary'), ('<p>...</p>', 'akapit, pusty wiersz nad i pod nim'), ('<br>', 'nowy wiersz'),
-    ('<b>...</b>', 'wyróżnienie, żółte'), ('<strong>...</strong>', 'ważny tekst, jasnoczerwony'), ('<font color="...">', 'kolor tekstu, do </font>'),
+    ('<b>...</b>', 'wyróżnienie, żółte'), ('<strong>...</strong>', 'ważny tekst, jasnoczerwony'), ('<font color="...">', 'kolor tekstu, do </font>'), ('<font size="7">', 'duże litery, od size 5 do 7'),
     ('<div>...</div>', 'blok w nowym wierszu'), ('<center>...</center>', 'to samo co div, bez środkowania'),
     ('<pre>...</pre>', 'zostają wszystkie spacje i entery'), ('<hr>', 'linia przez cały ekran'), ('<petscii%xx%xx>', 'znaki i kolory PETSCII')]) + '''
 <h2>Listy i tabele</h2>
@@ -378,6 +388,7 @@ jedna część strony        320 wierszy (dalej klawisz N)
 cała strona               32 części
 odsyłacze                 250 w jednej części
 kolory                    16
+wielkości liter           2, duże zajmują dwa wiersze i dwie kolumny
 font w foncie             8 poziomów</pre>
 <h2>Gdy coś nie działa</h2>
 <ul>
@@ -425,8 +436,9 @@ strona('html-cwiczenia.html', '''
 <p><b>3. Dwie strony.</b> Zrób drugi plik i połącz oba odsyłaczami, tak żeby dało się wrócić.</p>
 <p><b>4. Tabela.</b> Pokaż plan lekcji na jeden dzień: raz znacznikiem table, a raz znacznikiem pre. Porównaj wynik.</p>
 <p><b>5. Kolory.</b> Ustaw jasne tło strony i dobierz kolor tekstu tak, żeby dobrze się go czytało.</p>
-<p><b>6. Znaki specjalne.</b> Wyświetl na stronie dokładnie taki napis: &lt;b&gt;Tom &amp; Jerry&lt;/b&gt;</p>
-<p><b>7. PETSCII.</b> Zrób zielony pasek z napisem GOTOWE i ramkę z cyframi roku.</p>
+<p><b>6. Cennik.</b> Zrób listę trzech rzeczy na sprzedaż. Ceny napisz dużymi, kolorowymi literami.</p>
+<p><b>7. Znaki specjalne.</b> Wyświetl na stronie dokładnie taki napis: &lt;b&gt;Tom &amp; Jerry&lt;/b&gt;</p>
+<p><b>8. PETSCII.</b> Zrób zielony pasek z napisem GOTOWE i ramkę z cyframi roku.</p>
 <h2>Znajdź błędy</h2>
 <p>W tym kodzie są trzy błędy:</p>
 ''' + kod('''
@@ -434,9 +446,9 @@ strona('html-cwiczenia.html', '''
 <p>Lubię <b>C128.</p>
 <a href="druga.html>Druga strona</a>''') + '''
 <h2>Odpowiedzi</h2>
-<p>Zadanie 6:</p>
+<p>Zadanie 7:</p>
 ''' + kod('&lt;b&gt;Tom &amp; Jerry&lt;/b&gt;') + '''
-<p>Zadanie 7, pasek:</p>
+<p>Zadanie 8, pasek:</p>
 ''' + kod('<petscii%99%12%20>GOTOWE<petscii%20%92%05>') + '''
 <p>Błędy: nagłówek h1 zamknięty znacznikiem /h2, brak &lt;/b&gt; po słowie C128 i brak cudzysłowu po druga.html.</p>
 ''')

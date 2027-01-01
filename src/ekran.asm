@@ -94,7 +94,7 @@ vig1    ldy #0
         inc zr+1
 +       dex
         bne vig1
-        rts
+        jmp duze_start
 
 ; A = strona ROM-u znakow, X = strona w pamieci VDC; 128 znakow po 16 bajtow
 zestaw_rom

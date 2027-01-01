@@ -8,10 +8,10 @@
 
 ; --- pamiec -------------------------------------------------------------
 ; $1c01  program
-; $7000  zmienne i bufory
+; $6c00  zmienne i bufory
 ; $8000  adresy odsylaczy z pokazanej czesci strony
 ; Zakladki i historia sa w drugim banku pamieci (bank1.asm).
-DANE    = $7000
+DANE    = $6c00
 ODNPULA    = $8000
 PULAKON = $bf                   ; od tej strony pamieci pula jest pelna
 
@@ -417,6 +417,7 @@ przez_posred
         .include "adres.asm"
         .include "html.asm"
         .include "kolory.asm"
+        .include "duze.asm"
         .include "bank1.asm"
         .include "obraz.asm"
         .include "zakladki.asm"
@@ -442,9 +443,12 @@ tytul   .fill 64
 lin_zn  .fill 80                ; skladany wiersz: znaki, atrybuty, numery odsylaczy
 lin_at  .fill 80
 lin_ln  .fill 80
+lin_du  .fill 80                ; 0 = zwykly znak, 1 i 2 = lewa i prawa polowa duzego
 prz_zn  .fill 80                ; slowo przenoszone do nastepnego wiersza
 prz_at  .fill 80
 prz_ln  .fill 80
+prz_du  .fill 80
+mapa_du .fill 4*DUZE            ; numery cwiartek duzych znakow: lewa i prawa gora, lewy i prawy dol
 odn_l   .fill 256               ; adresy odsylaczy 1-250
 odn_h   .fill 256
 seg_id  .fill 256               ; kawalki odsylaczy na stronie
@@ -516,15 +520,22 @@ knagl   .byte ?
 kbaz    .byte ?                 ; do tego koloru wraca </b>, </a> i </h1>
 nagl    .byte ?                 ; otwarty naglowek: 1-6, 0 = nie ma
 hbaz    .byte ?                 ; kbaz sprzed naglowka
+duzy    .byte ?                 ; 1 = duze litery (h1, font size od 5)
+hduz    .byte ?                 ; duzy sprzed naglowka
+spdu    .byte ?
+gd      .byte ?                 ; wielkosc wstawianego znaku
+rzad    .byte ?                 ; 0 = zwykly wiersz, 1 i 2 = gorny i dolny rzad duzego
+cwn     .byte ?                 ; ile jest cwiartek
 nagdl   .byte ?                 ; najdluzszy wiersz h2
 klnk    .byte ?                 ; kolor otwartego odsylacza
-akol    .fill 4                 ; z atrybutow znacznika: color, bgcolor, text, link; $ff = nie ma
+akol    .fill 5                 ; z atrybutow znacznika: color, bgcolor, text, link, size; $ff = nie ma
 kolnaz  .fill 16
 kolnaj  .byte ?
 fontn   .byte ?                 ; ile jest otwartych <font> i co bylo przed kazdym
 fkolor  .fill FONTILE
 fbaz    .fill FONTILE
 flnk    .fill FONTILE
+fduz    .fill FONTILE
 rvs     .byte ?
 zestaw  .byte ?
 lnk     .byte ?
