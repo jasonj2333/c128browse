@@ -107,6 +107,7 @@ idx='''<!doctype html>
 <h2>Polska telegazeta</h2>
 <ul>
 <li><a href="projekt.html">O projekcie</a></li>
+<li><a href="zrzuty.html">Zrzuty ekranu z programu</a></li>
 <li><a href="dzialanie.html">Jak to działa</a></li>
 <li><a href="c64.html">Wersja na C64</a></li>
 <li><a href="wlasna.html">Zrób własną telegazetę</a></li>
@@ -145,8 +146,9 @@ strona('kanal.html','O kanale',tekst('110'),nast=('filmy.html','Filmy'))
 strona('filmy.html','Filmy o Commodore 128',tekst('111'),nast=('tematy.html','Inne tematy'))
 strona('tematy.html','Co jeszcze na kanale',tekst('112'),nast=('vermeer.html','Vermeer'))
 p=tekst('120')
-p=re.sub(r'<p>Dalszy ciąg.*?</p>\n','',p); p=p.replace('<h1>O PROJEKCIE</h1>\n','')
+p=re.sub(r'<p>Dalszy ciąg.*?</p>\n','',p); p=p.replace('<h1>O PROJEKCIE</h1>\n','').replace('<h2>Co jest potrzebne</h2>','<p>Tak to wygląda: <a href="zrzuty.html">zrzuty ekranu z programu</a></p>\n<h2>Co jest potrzebne</h2>')
 strona('projekt.html','O projekcie','<h1>O PROJEKCIE</h1>\n'+p,nast=('dzialanie.html','Jak to działa'))
+# zrzuty.html (zrzuty telegazety) poprawia się ręcznie, ten skrypt jej nie tworzy
 strona('dzialanie.html','Jak to działa','''<h1>JAK TO DZIAŁA</h1>
 <pre><petscii%96%12> 1 NADAWCA   <petscii%92%05>   Strona telegazety leży w internecie jako obrazek.
 <petscii%9e>      |
@@ -160,7 +162,7 @@ strona('dzialanie.html','Jak to działa','''<h1>JAK TO DZIAŁA</h1>
 <p>Rozpoznawanie obrazka byłoby dla C128 bardzo powolne. Serwer robi to za niego i dla każdej strony przygotowuje osobny zestaw 256 znaków.</p>
 <h2>A w tej przeglądarce?</h2>
 <p>Tu serwer wysyła zwykłą stronę HTML, a znaczniki, kolory i łamanie wierszy opracowuje sam C128.</p>''',nast=('c64.html','Wersja na C64'))
-strona('c64.html','Wersja na C64',tekst('124'),nast=('wlasna.html','Zrób własną'))
+strona('c64.html','Wersja na C64',tekst('124').replace('<h2>Co jest potrzebne</h2>','<p><a href="zrzuty.html">Zrzuty ekranu z programu</a></p>\n<h2>Co jest potrzebne</h2>'),nast=('wlasna.html','Zrób własną'))
 strona('wlasna.html','Zrób własną telegazetę','''<h1>ZRÓB WŁASNĄ TELEGAZETĘ</h1>
 <p>Własna stacja to zwykłe pliki tekstowe w katalogu "strony" konwertera.</p>
 <p>1. Utwórz plik, na przykład 300.txt. Nazwa to numer strony.</p>
